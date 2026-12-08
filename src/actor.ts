@@ -282,7 +282,7 @@ export class Actor {
     this.hideProp();
     const sp = new Sprite(f.tex);
     sp.anchor.set(f.ax / f.w, f.ay / f.h);
-    const k = (this.env.heightAt(y) / this.sheet.stand) * this.scaleMul;
+    const k = (this.env.heightAt(y) / this.sheet.stand) * this.scaleMul * this.sizeOf(pose);
     sp.scale.set(mirror ? -k : k, k);
     sp.position.set(x, y);
     sp.zIndex = y;
@@ -300,7 +300,12 @@ export class Actor {
   poseScale: Record<string, number> = {};
 
   scale() {
-    return (this.env.heightAt(this.y) / this.sheet.stand) * this.scaleMul * (this.poseScale[this.poseName] ?? 1);
+    return (this.env.heightAt(this.y) / this.sheet.stand) * this.scaleMul * this.sizeOf(this.poseName) * (this.poseScale[this.poseName] ?? 1);
+  }
+
+  /** the art's own size factor for a pose (drawings whose face came out bigger or smaller than her standing one) */
+  sizeOf(pose: string) {
+    return this.sheet.poseScale?.[pose] ?? 1;
   }
 
   /** height of the sprite top above the floor point, in world px */

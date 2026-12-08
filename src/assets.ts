@@ -22,6 +22,10 @@ export interface Pose {
 export interface CharSheet {
   stand: number;
   poses: Record<string, Pose>;
+  /** per-pose size factors from the art data, so every pose shows the same face size (tall style) */
+  poseScale: Record<string, number>;
+  /** true when `stand` was set from her face size rather than her height */
+  faceSized: boolean;
 }
 
 export interface FurnFrame {
@@ -109,6 +113,8 @@ export function loadChar(id: string, style: string): Promise<CharSheet> {
       const data = (await (await fetch(`${BASE}${rel}`)).json()) as {
         pages: string[];
         stand: number;
+        poseScale?: Record<string, number>;
+        faceSized?: boolean;
         frames: Record<string, RawFrame>;
         poses: Record<string, { frames: string[]; fps: number }>;
       };
@@ -124,7 +130,7 @@ export function loadChar(id: string, style: string): Promise<CharSheet> {
       for (const [name, pz] of Object.entries(data.poses)) {
         poses[name] = { frames: pz.frames.map((n) => frames.get(n)!).filter(Boolean), fps: pz.fps };
       }
-      return { stand: data.stand, poses };
+      return { stand: data.stand, poses, poseScale: data.poseScale ?? {}, faceSized: !!data.faceSized };
     })();
     charCache.set(key, p);
   }

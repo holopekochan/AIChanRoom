@@ -383,16 +383,17 @@ export class Brain {
     if (this.c.wheelchair) return 0;
     const H = this.a.env.heightAt(st.y);
     const chibi = this.isChibi();
+    const poseName = this.a.has(st.pose) ? st.pose : "type_side";
     const hands = this.sideHands(st);
     if (hands) {
       // rest the lower hand on the table top, whatever the drawing's seat says
-      const s = (H / this.a.sheet.stand) * this.a.scaleMul;
+      const s = (H / this.a.sheet.stand) * this.a.scaleMul * this.a.sizeOf(poseName);
       return Math.max(-0.02 * H, Math.min(0.13 * H, st.topPx + 0.004 * H - hands[0] * s));
     }
-    const pose = this.a.sheet.poses[this.a.has(st.pose) ? st.pose : "type_side"];
+    const pose = this.a.sheet.poses[poseName];
     const f = pose?.frames[0];
     if (!f) return 0;
-    const s = (H / this.a.sheet.stand) * this.a.scaleMul;
+    const s = (H / this.a.sheet.stand) * this.a.scaleMul * this.a.sizeOf(poseName);
     if (f.hand != null) {
       const byHands = st.topPx + 0.005 * H - f.hand * s;
       const bySeat = f.seat != null ? st.seatPx - f.seat * s : byHands;
@@ -427,7 +428,7 @@ export class Brain {
       this.c.wheelchair && st.pose === "type_side"
         ? st.x + dir * 0.05 * H
         : hands && st.handX != null
-          ? st.handX - dir * hands[1] * (H / this.a.sheet.stand) * this.a.scaleMul
+          ? st.handX - dir * hands[1] * (H / this.a.sheet.stand) * this.a.scaleMul * this.a.sizeOf("type_side")
           : st.x;
     const targetY = this.c.wheelchair ? st.y + (st.pose === "type_back" ? 0.04 * ppm : st.pose === "type_front" ? -0.025 * ppm : 0) : st.y;
     const dx = ax - targetX;
@@ -1060,7 +1061,7 @@ export class Brain {
         const zBias = Math.max(0, fy + 6 - ty);
         this.a.setPose("sleep_lie", { mirror: !headLeft });
         // a bed seen from its foot or head end is narrower than she is long: fit her across the mattress
-        const lieW = (this.a.currentFrame?.w ?? 0) * (this.a.env.heightAt(ty) / this.a.sheet.stand) * this.a.scaleMul;
+        const lieW = (this.a.currentFrame?.w ?? 0) * (this.a.env.heightAt(ty) / this.a.sheet.stand) * this.a.scaleMul * this.a.sizeOf("sleep_lie");
         const bedW = b.x1 - b.x0;
         if (!side && lieW > 0) this.a.poseScale = { ...this.a.poseScale, sleep_lie: Math.min(1, (bedW * 0.98) / lieW) };
         const sx0 = this.a.x;

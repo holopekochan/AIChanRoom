@@ -841,7 +841,8 @@ export class Game implements World {
       const c = CAST_BY_ID[id];
       const nameLang = this.settings.charNameLang === "auto" ? this.settings.lang : this.settings.charNameLang;
       const a = new Actor(id, sheet, this.actorEnv(), c.color, charName(id, nameLang));
-      if (c.wheelchair) a.scaleMul = this.style === "chibi" ? 1.28 : 1.15;
+      // tall art is sized by face now, which already makes up for her sitting in the wheelchair
+      if (c.wheelchair) a.scaleMul = this.style === "chibi" ? 1.28 : sheet.faceSized ? 1 : 1.15;
       // the curled-up sleeping drawings fill the same height as standing, which makes the head and body far too big
       a.poseScale = c.wheelchair ? {} : { sleep: this.style === "chibi" ? 0.74 : 0.7 };
       (a as Actor & { style?: string; skin?: string }).style = this.style;
