@@ -1,12 +1,12 @@
 import json, os, sys
 
-sys.path.insert(0, "/home/cyrus/claude/ai-chan-art")
+sys.path.insert(0, os.path.expanduser("~/claude/ai-chan-art"))
 import gen
 import batch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
-SPR = "/home/cyrus/claude/ai-chan-art/repo/art/batch-p2/sprites/ernie"
+SPR = os.path.expanduser("~/claude/ai-chan-art/repo/art/batch-p2/sprites/ernie")
 gen.SPEND = os.path.join(HERE, "spend.json")
 gen.CAP = 1.00
 ESTIMATE_USD = 4 * 0.07

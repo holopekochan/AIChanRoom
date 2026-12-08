@@ -174,15 +174,6 @@ curl -X POST http://localhost:5173/api/aichan/status \
 
 ---
 
-## To-Do
-
-- [ ] 캐릭터 사운드 / 보이스
-- [ ] AI 짱 우클릭 컨텍스트 메뉴 옵션
-- [ ] 더 많은 가구
-- [ ] 더 많은 애니메이션
-
----
-
 ## 개발 노트
 
 - **기술 스택**: TypeScript, [PixiJS](https://pixijs.com) 8, 순수 HTML/CSS HUD, Vite.

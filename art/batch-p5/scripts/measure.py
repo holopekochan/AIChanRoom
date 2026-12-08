@@ -2,7 +2,7 @@ import json, sys, os
 import numpy as np
 from PIL import Image
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/home/cyrus/claude/ai-chan-art/repo/public/assets/chars"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/claude/ai-chan-art/repo/public/assets/chars")
 PAIRS = [("walk_back", "stand_back"), ("type_back", "type_front"), ("sit_type_back", "sit_type_front")]
 
 

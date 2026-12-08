@@ -2,13 +2,13 @@ import json, os, sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, "/home/cyrus/claude/ai-chan-art")
+sys.path.insert(0, os.path.expanduser("~/claude/ai-chan-art"))
 import gen
 import batch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
-ART = "/home/cyrus/claude/ai-chan-art/repo/art"
+ART = os.path.expanduser("~/claude/ai-chan-art/repo/art")
 gen.SPEND = os.path.join(HERE, "spend.json")
 gen.CAP = 3.00
 ESTIMATE_USD = 13 * 0.09

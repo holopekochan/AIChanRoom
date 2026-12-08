@@ -174,15 +174,6 @@ curl -X POST http://localhost:5173/api/aichan/status \
 
 ---
 
-## To-Do
-
-- [ ] キャラクターのサウンド／ボイス
-- [ ] AI ちゃんの右クリックメニュー
-- [ ] 家具の追加
-- [ ] アニメーションの追加
-
----
-
 ## 開発メモ
 
 - **技術構成**：TypeScript、[PixiJS](https://pixijs.com) 8、プレーン HTML/CSS HUD、Vite。

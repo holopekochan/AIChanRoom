@@ -1,9 +1,9 @@
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-BEFORE = "/home/cyrus/claude/ai-chan-art/repo/public/assets/chars"
-AFTER = sys.argv[1] if len(sys.argv) > 1 else "/home/cyrus/claude/ai-chan-art/chibiback/assets_test/chars"
-OUT = sys.argv[2] if len(sys.argv) > 2 else "/home/cyrus/claude/ai-chan-art/chibiback/review"
+BEFORE = os.path.expanduser("~/claude/ai-chan-art/repo/public/assets/chars")
+AFTER = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/claude/ai-chan-art/chibiback/assets_test/chars")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser("~/claude/ai-chan-art/chibiback/review")
 FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
 CELL_W, CELL_H, BASE = 240, 340, 320
 BG = (214, 208, 222, 255)

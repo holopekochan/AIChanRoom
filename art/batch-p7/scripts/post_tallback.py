@@ -3,8 +3,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-sys.path.insert(0, "/home/cyrus/claude/ai-chan-art")
-sys.path.insert(0, "/home/cyrus/claude/ai-chan-art/repo/tools")
+sys.path.insert(0, os.path.expanduser("~/claude/ai-chan-art"))
+sys.path.insert(0, os.path.expanduser("~/claude/ai-chan-art/repo/tools"))
 import artlib as al
 import pack_assets as pa
 

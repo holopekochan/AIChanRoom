@@ -176,15 +176,6 @@ curl -X POST http://localhost:5173/api/aichan/status \
 
 ---
 
-## To-Do
-
-- [ ] Character sounds / voice effects
-- [ ] Right-click context menu options for AI-chan characters
-- [ ] More furniture
-- [ ] More animations
-
----
-
 ## Development Notes
 
 - **Stack**: TypeScript, [PixiJS](https://pixijs.com) 8, plain HTML/CSS HUD, Vite.

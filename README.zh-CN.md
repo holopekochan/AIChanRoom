@@ -174,15 +174,6 @@ curl -X POST http://localhost:5173/api/aichan/status \
 
 ---
 
-## 待办计划（To-Do）
-
-- [ ] 角色音效 / 语音
-- [ ] AI 酱右键快捷菜单选项
-- [ ] 更多家具
-- [ ] 更多角色动画
-
----
-
 ## 开发说明
 
 - **技术栈**：TypeScript、[PixiJS](https://pixijs.com) 8、原生 HTML/CSS 界面、Vite。

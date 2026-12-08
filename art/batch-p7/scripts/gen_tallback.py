@@ -1,6 +1,6 @@
 import json, os, sys
 
-sys.path.insert(0, "/home/cyrus/claude/ai-chan-art")
+sys.path.insert(0, os.path.expanduser("~/claude/ai-chan-art"))
 import gen
 import batch
 

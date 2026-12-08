@@ -26,8 +26,8 @@ SPR = os.path.join(M4_DIR, "sprites")
 os.makedirs(RAW, exist_ok=True)
 os.makedirs(SPR, exist_ok=True)
 
-REF_CHIBI = "/home/cyrus/.gemini/antigravity/brain/fca079ee-ac97-4dc8-bff1-a65946d6eef0/.user_uploaded/media_1796729281134_e5cdf582.jpg"
-REF_FULL = "/home/cyrus/.gemini/antigravity/brain/fca079ee-ac97-4dc8-bff1-a65946d6eef0/.user_uploaded/media_1796729390084_ec393229.jpg"
+REF_CHIBI = os.path.expanduser("~/.gemini/antigravity/brain/fca079ee-ac97-4dc8-bff1-a65946d6eef0/.user_uploaded/media_1796729281134_e5cdf582.jpg")
+REF_FULL = os.path.expanduser("~/.gemini/antigravity/brain/fca079ee-ac97-4dc8-bff1-a65946d6eef0/.user_uploaded/media_1796729390084_ec393229.jpg")
 
 CHAR_DESC = (
     "MiniMax M4 anime girl: fluffy wavy coral-orange hair fading to pink tips, warm coral-red eyes, "

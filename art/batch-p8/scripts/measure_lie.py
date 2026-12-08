@@ -1,6 +1,7 @@
+import os
 import sys, numpy as np
 from PIL import Image
-sys.path.insert(0, '/home/cyrus/claude/ai-chan-art'); sys.path.insert(0, '/home/cyrus/claude/ai-chan-art/gptsize')
+sys.path.insert(0, os.path.expanduser('~/claude/ai-chan-art')); sys.path.insert(0, os.path.expanduser('~/claude/ai-chan-art/gptsize'))
 import artlib as al
 from headscale import gray, face_template
 from numpy.lib.stride_tricks import sliding_window_view as sw
