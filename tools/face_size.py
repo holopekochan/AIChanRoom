@@ -31,7 +31,8 @@ SIBLING = {
     "face2_walk_side": "walk_front", "face2_type_front": "type_front", "face2_dance": "dance",
 }
 SKIP = ("sleep", "chair_empty")
-# the detector reads a turned head or raised arms as a smaller face: never trust these
+# the detector reads a turned head or raised arms as a smaller face: never trust these,
+# nor any back or side view
 UNREADABLE = {"idle_look", "idle_stretch", "stand_side_left", "stand_back", "whiteboard", "water"}
 SIBLING_STAND = {"stand_back": "stand_front", "stand_side_left": "stand_front"}
 # ERNIE sits in her wheelchair in every pose: resizing a pose would make the chair grow and shrink
@@ -99,14 +100,14 @@ def main():
             if pn.startswith(SKIP):
                 continue
             m = med.get(pn)
-            if pn in UNREADABLE or m is None or not 0.8 <= m / ref <= 1.8:
+            if pn in UNREADABLE or "back" in pn or "side" in pn or m is None or not 0.8 <= m / ref <= 1.8:
                 continue
             noise = NOISE_LOOP if len(d["poses"][pn]["frames"]) > 1 else NOISE_SINGLE
             if abs(ref / m - 1) >= noise:
                 ks[pn] = ref / m
         for pn in d["poses"]:
             sib = SIBLING.get(pn) or SIBLING_STAND.get(pn)
-            if pn not in ks and not pn.startswith(SKIP) and sib in ks and (pn not in med or pn in UNREADABLE):
+            if pn not in ks and not pn.startswith(SKIP) and sib in ks and (pn not in med or pn in UNREADABLE or "back" in pn or "side" in pn):
                 ks[pn] = ks[sib]
         ks = {} if ch in SAME_SIZE_POSES else {p: round(k, 3) for p, k in ks.items()}
         plan[ch] = (ref, ks, med)
