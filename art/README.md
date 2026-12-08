@@ -13,6 +13,7 @@ All 2D art for the AI-chan room game: character sprites in two styles, rooms, fu
 | `batch-p6/` | ERNIE asleep lying down (`sleep_lie`, 4-frame breathing loop, no bed drawn) and her empty wheelchair (`chair_empty_front`, `chair_empty_side`), chibi and tall. Each sheet has her seated in her chair as the size reference | `manifest_p6.json` |
 | `batch-p7/` | Tall typing-from-behind loops (`type_back`) redrawn as straight back views for Claude, DeepSeek, GPT and MiniMax (M4), sized to each one's `sit_type_back` | `manifest_p7.json` |
 | `batch-p8/` | Tall lying-asleep loops (`sleep_lie`, 4 frames) for the 11 characters other than ERNIE, for napping in beds; each sheet has her standing as the size reference | `manifest_p8.json` |
+| `batch-p9/` | Chibi lying-asleep loops (`sleep_lie`, 4 frames) for the 11 characters other than ERNIE, for napping in beds; drawn from each chibi master, sized by the standing figure on the same sheet | `manifest_p9.json` |
 | `refs/` | Owner's Gemini three-views. `gemini_3view_v2.png` is the authority for Gemini | |
 
 Each batch folder has a `REPORT*.md` with what was made, the costs, the checks and the known issues, and a `scripts/` folder.
