@@ -1,0 +1,172 @@
+{
+ "characters": {
+  "claude": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/claude/full/type_back_1.png",
+       "sprites/claude/full/type_back_2.png",
+       "sprites/claude/full/type_back_3.png",
+       "sprites/claude/full/type_back_4.png"
+      ],
+      "fps": 10,
+      "width": 252,
+      "height": 616,
+      "stand_ref_px": 814.8,
+      "floor_y": 616,
+      "seat_h": 93,
+      "seat_cx": 124,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/deepseek/full/type_back_1.png",
+       "sprites/deepseek/full/type_back_2.png",
+       "sprites/deepseek/full/type_back_3.png",
+       "sprites/deepseek/full/type_back_4.png"
+      ],
+      "fps": 10,
+      "width": 260,
+      "height": 598,
+      "stand_ref_px": 750.5,
+      "floor_y": 598,
+      "seat_h": 125,
+      "seat_cx": 132,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "gpt": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/gpt/full/type_back_1.png",
+       "sprites/gpt/full/type_back_2.png",
+       "sprites/gpt/full/type_back_3.png",
+       "sprites/gpt/full/type_back_4.png"
+      ],
+      "fps": 10,
+      "width": 234,
+      "height": 517,
+      "stand_ref_px": 615.6,
+      "floor_y": 514,
+      "seat_h": 113,
+      "seat_cx": 109,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -6,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/minimax/full/type_back_1.png",
+       "sprites/minimax/full/type_back_2.png",
+       "sprites/minimax/full/type_back_3.png",
+       "sprites/minimax/full/type_back_4.png"
+      ],
+      "fps": 10,
+      "width": 274,
+      "height": 563,
+      "stand_ref_px": 678.2,
+      "floor_y": 563,
+      "seat_h": 94,
+      "seat_cx": 134,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ]
+     }
+    }
+   }
+  }
+ }
+}
