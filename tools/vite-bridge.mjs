@@ -1,0 +1,595 @@
+import { spawn, execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HOOK_SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "agy-hook.mjs");
+const MCP_SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "mcp-server.mjs");
+const HOOK_FILES = {
+  agy: path.join(os.homedir(), ".gemini", "config", "hooks.json"),
+  claude: path.join(os.homedir(), ".claude", "settings.json"),
+  codex: path.join(os.homedir(), ".codex", "config.toml"),
+};
+const MCP_FILES = {
+  agy: path.join(os.homedir(), ".gemini", "antigravity", "mcp_config.json"),
+  claude: path.join(os.homedir(), ".claude.json"),
+  codex: path.join(os.homedir(), ".codex", "config.toml"),
+};
+
+function readJsonFile(file) {
+  try {
+    if (!fs.existsSync(file)) return {};
+    const raw = fs.readFileSync(file, "utf8").trim();
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function hasHookInstalled(target) {
+  try {
+    const file = HOOK_FILES[target];
+    if (!file || !fs.existsSync(file)) return false;
+    return fs.readFileSync(file, "utf8").includes("agy-hook.mjs");
+  } catch {
+    return false;
+  }
+}
+
+function hookStatus() {
+  return { agy: hasHookInstalled("agy"), claude: hasHookInstalled("claude"), codex: hasHookInstalled("codex") };
+}
+
+function hasMcpInstalled(target) {
+  try {
+    const file = MCP_FILES[target];
+    if (!file || !fs.existsSync(file)) return false;
+    if (target === "codex") {
+      return fs.readFileSync(file, "utf8").includes("[mcp_servers.aichan-room]");
+    }
+    const data = readJsonFile(file);
+    return Boolean(data?.mcpServers?.["aichan-room"]);
+  } catch {
+    return false;
+  }
+}
+
+function mcpStatus() {
+  return { agy: hasMcpInstalled("agy"), claude: hasMcpInstalled("claude"), codex: hasMcpInstalled("codex") };
+}
+
+function installOrRemoveMcp(target, action = "install") {
+  const file = MCP_FILES[target];
+  if (!file) throw new Error(`Unsupported MCP target: ${target}`);
+  if (target === "codex") {
+    let raw = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+    // Strip any existing [mcp_servers.aichan-room] block
+    raw = raw.replace(/\n?# aichan-room MCP \(added by AI-chan Room\)\n\[mcp_servers\.aichan-room\][\s\S]*?(?=\n\[|\n*$)/g, "");
+    raw = raw.replace(/\n?\[mcp_servers\.aichan-room\][\s\S]*?(?=\n\[|\n*$)/g, "");
+    if (action === "install") {
+      const escaped = MCP_SCRIPT.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const block = `\n# aichan-room MCP (added by AI-chan Room)\n[mcp_servers.aichan-room]\ncommand = "node"\nargs = ["${escaped}"]\n`;
+      raw = raw.trimEnd() + "\n" + block;
+    }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, raw.trimStart(), "utf8");
+    return { file, mcp: mcpStatus() };
+  }
+  const data = readJsonFile(file);
+  if (!data.mcpServers || typeof data.mcpServers !== "object") data.mcpServers = {};
+  if (action === "install") {
+    data.mcpServers["aichan-room"] = { command: "node", args: [MCP_SCRIPT] };
+  } else {
+    delete data.mcpServers["aichan-room"];
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+  return { file, mcp: mcpStatus() };
+}
+
+function installOrRemoveHook(target, action = "install") {
+  const file = HOOK_FILES[target];
+  if (!file) throw new Error(`Unsupported hook target: ${target}`);
+  if (target === "codex") {
+    let raw = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+    raw = raw.replace(/^notify\s*=\s*\[[^\]]*agy-hook\.mjs[^\]]*\]\r?\n?/gm, "");
+    if (action === "install") {
+      const escaped = HOOK_SCRIPT.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+      const line = `notify = ["env", "AICHAN_CHARACTER=gpt", "node", "${escaped}", "Stop"]\n`;
+      // Top-level TOML key must appear before any [table] header
+      const firstTable = raw.search(/^\[/m);
+      if (firstTable === -1) raw = raw.trimEnd() + (raw.trim() ? "\n" : "") + line;
+      else raw = raw.slice(0, firstTable) + line + raw.slice(firstTable);
+    }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, raw, "utf8");
+    return { file, hooks: hookStatus() };
+  }
+  const data = readJsonFile(file);
+  if (!data.hooks || typeof data.hooks !== "object") data.hooks = {};
+
+  if (target === "agy") {
+    const events = ["PreInvocation", "PostToolUse", "Stop"];
+    for (const ev of events) {
+      const list = Array.isArray(data.hooks[ev]) ? data.hooks[ev] : [];
+      const filtered = list.filter((item) => !String(item?.command || "").includes("agy-hook.mjs"));
+      if (action === "install") {
+        filtered.push({ type: "command", command: `node ${HOOK_SCRIPT} ${ev}` });
+      }
+      if (filtered.length) data.hooks[ev] = filtered;
+      else delete data.hooks[ev];
+    }
+  } else if (target === "claude") {
+    const events = ["UserPromptSubmit", "PostToolUse", "Stop"];
+    for (const ev of events) {
+      const list = Array.isArray(data.hooks[ev]) ? data.hooks[ev] : [];
+      const filtered = list.filter((entry) => {
+        if (String(entry?.command || "").includes("agy-hook.mjs")) return false;
+        if (Array.isArray(entry?.hooks) && entry.hooks.some((h) => String(h?.command || "").includes("agy-hook.mjs"))) return false;
+        return true;
+      });
+      if (action === "install") {
+        filtered.push({ hooks: [{ type: "command", command: `AICHAN_CHARACTER=claude node ${HOOK_SCRIPT} ${ev}` }] });
+      }
+      if (filtered.length) data.hooks[ev] = filtered;
+      else delete data.hooks[ev];
+    }
+  }
+
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
+  return { file, hooks: hookStatus() };
+}
+
+const VALID_CHARS = new Set(["gpt", "claude", "gemini", "deepseek", "glm", "ernie", "qwen", "kimi", "doubao", "minimax", "grok"]);
+const VALID_STATUS = new Set(["working", "thinking", "done", "error", "idle", "wave", "cheer", "dance", "say"]);
+const ALLOWED_CLIS = new Set(["agy", "claude", "codex"]);
+
+function hasBin(name) {
+  try {
+    execFileSync("which", [name], { stdio: "ignore", timeout: 1500 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isLocalRequest(req) {
+  const addr = req.socket?.remoteAddress ?? "";
+  if (addr !== "127.0.0.1" && addr !== "::1" && addr !== "::ffff:127.0.0.1") return false;
+  const origin = req.headers?.origin;
+  if (!origin) return true;
+  try {
+    const u = new URL(origin);
+    return u.hostname === "localhost" || u.hostname === "127.0.0.1" || u.hostname === "[::1]";
+  } catch {
+    return false;
+  }
+}
+
+function readJson(req, maxBytes = 256_000) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on("data", (c) => {
+      total += c.length;
+      if (total > maxBytes) {
+        reject(new Error("Payload too large"));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => {
+      try {
+        const raw = Buffer.concat(chunks).toString("utf8").trim();
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (e) {
+        reject(e);
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function sendJson(res, status, body) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.end(JSON.stringify(body));
+}
+
+export function aichanBridgePlugin() {
+  const clients = new Set();
+  const activeExternal = new Map();
+  let latestRoomReport = { room: "wood", style: "full", characters: [] };
+  const clis = {
+    agy: hasBin("agy"),
+    claude: hasBin("claude"),
+    codex: hasBin("codex"),
+  };
+
+  const broadcast = (event) => {
+    const frame = `data: ${JSON.stringify(event)}\n\n`;
+    for (const c of clients) {
+      try {
+        c.write(frame);
+      } catch {
+        clients.delete(c);
+      }
+    }
+  };
+
+  const pruneExpired = () => {
+    const now = Date.now();
+    for (const [cid, st] of activeExternal) {
+      if (now >= st.expiresAt) {
+        activeExternal.delete(cid);
+        broadcast({ type: "status", character: cid, status: "idle", source: "ttl" });
+      }
+    }
+  };
+  const pruneTimer = setInterval(pruneExpired, 10_000);
+  pruneTimer.unref?.();
+
+  const applyStatus = (raw) => {
+    const character = String(raw?.character ?? "gemini").toLowerCase().trim();
+    if (!VALID_CHARS.has(character)) {
+      throw new Error(`Unknown character "${character}". Valid IDs: ${[...VALID_CHARS].join(", ")}`);
+    }
+    const status = String(raw?.status ?? "working").toLowerCase().trim();
+    if (!VALID_STATUS.has(status)) {
+      throw new Error(`Unknown status "${status}". Valid values: ${[...VALID_STATUS].join(", ")}`);
+    }
+    const message = typeof raw?.message === "string" ? raw.message.slice(0, 280) : undefined;
+    const streamText = typeof raw?.streamText === "string" ? raw.streamText.slice(0, 8000) : undefined;
+    const chatNote = typeof raw?.chatNote === "string" ? raw.chatNote.slice(0, 20000) : undefined;
+    const source = typeof raw?.source === "string" ? raw.source.slice(0, 60) : "mcp";
+    const ttlSec = typeof raw?.ttlSec === "number" && raw.ttlSec > 0 ? Math.min(3600, raw.ttlSec) : 180;
+
+    if (status === "working" || status === "thinking") {
+      activeExternal.set(character, {
+        character,
+        status,
+        message: message ?? "",
+        source,
+        updatedAt: Date.now(),
+        expiresAt: Date.now() + ttlSec * 1000,
+      });
+    } else if (status === "done" || status === "error" || status === "idle") {
+      activeExternal.delete(character);
+    }
+
+    const payload = { character, status, message, streamText, chatNote, source, ttlSec };
+    broadcast({ type: "status", ...payload });
+    return payload;
+  };
+
+  const mcpTools = [
+    {
+      name: "aichan_get_status",
+      description:
+        "Get the current live state of AI-chan Room: active room, style (full/chibi), music state, connected browser tabs, installed local CLIs, and each character's mode, pose, and desk status.",
+      inputSchema: { type: "object", properties: {} },
+    },
+    {
+      name: "aichan_set_status",
+      description:
+        "Control an AI-chan character's live working status and animation in the AI-chan Room web app. Use status='working' when starting or running work (e.g. Antigravity -> character='gemini') so she walks to her desk and types with live text on her PC monitor; use status='done' when finished so she presents with confetti; use 'idle' to stop quietly or 'error' on failure.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          character: {
+            type: "string",
+            description: "Character ID: gemini, claude, gpt, deepseek, glm, ernie, qwen, kimi, doubao, minimax, or grok.",
+            enum: [...VALID_CHARS],
+          },
+          status: {
+            type: "string",
+            description: "Target status or animation: working, thinking, done, error, idle, wave, cheer, dance, or say.",
+            enum: [...VALID_STATUS],
+          },
+          message: { type: "string", description: "Optional short speech bubble or status line shown over the character." },
+          streamText: { type: "string", description: "Optional code or progress text to stream onto the character's desk PC monitor while working." },
+          chatNote: { type: "string", description: "Optional Markdown summary saved into the character's in-game Chat log." },
+          source: { type: "string", description: "Optional caller label such as 'antigravity', 'claude-code', or 'codex'." },
+          ttlSec: { type: "number", description: "Seconds before a 'working' status auto-expires if no further update arrives (default 180)." },
+        },
+        required: ["character", "status"],
+      },
+    },
+  ];
+
+  const handleMcp = async (req, res) => {
+    if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+    if (req.method === "DELETE") {
+      res.statusCode = 204;
+      res.end();
+      return;
+    }
+    if (req.method === "GET") {
+      res.statusCode = 405;
+      res.setHeader("Allow", "POST, DELETE");
+      res.end();
+      return;
+    }
+    if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+
+    let body;
+    try {
+      body = await readJson(req);
+    } catch (e) {
+      return sendJson(res, 400, { jsonrpc: "2.0", id: null, error: { code: -32700, message: e.message } });
+    }
+
+    const handleOne = (msg) => {
+      const id = msg?.id;
+      const method = msg?.method;
+      if (id === undefined || id === null) return null;
+      if (method === "initialize") {
+        return {
+          jsonrpc: "2.0",
+          id,
+          result: {
+            protocolVersion: msg?.params?.protocolVersion || "2025-03-26",
+            capabilities: { tools: {} },
+            serverInfo: { name: "ai-chan-room", version: "0.1.0" },
+          },
+        };
+      }
+      if (method === "ping") return { jsonrpc: "2.0", id, result: {} };
+      if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: mcpTools } };
+      if (method === "tools/call") {
+        const name = msg?.params?.name;
+        const args = msg?.params?.arguments ?? {};
+        try {
+          if (name === "aichan_get_status") {
+            pruneExpired();
+            const state = {
+              connectedBrowserTabs: clients.size,
+              installedClis: clis,
+              activeExternal: [...activeExternal.values()],
+              room: latestRoomReport,
+            };
+            return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(state, null, 2) }] } };
+          }
+          if (name === "aichan_set_status") {
+            const applied = applyStatus(args);
+            return {
+              jsonrpc: "2.0",
+              id,
+              result: { content: [{ type: "text", text: JSON.stringify({ ok: true, connectedBrowserTabs: clients.size, applied }) }] },
+            };
+          }
+          return { jsonrpc: "2.0", id, error: { code: -32601, message: `Unknown tool: ${name}` } };
+        } catch (e) {
+          return { jsonrpc: "2.0", id, result: { isError: true, content: [{ type: "text", text: e.message }] } };
+        }
+      }
+      return { jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } };
+    };
+
+    if (Array.isArray(body)) {
+      const replies = body.map(handleOne).filter(Boolean);
+      if (!replies.length) {
+        res.statusCode = 202;
+        res.end();
+        return;
+      }
+      return sendJson(res, 200, replies);
+    }
+    const reply = handleOne(body);
+    if (!reply) {
+      res.statusCode = 202;
+      res.end();
+      return;
+    }
+    return sendJson(res, 200, reply);
+  };
+
+  const handleCli = async (req, res) => {
+    if (!isLocalRequest(req) || req.headers["x-aichan-local"] !== "1") {
+      return sendJson(res, 403, { error: "Local CLI bridge only accepts same-origin requests from the local AI-chan Room UI." });
+    }
+    if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+    let body;
+    try {
+      body = await readJson(req);
+    } catch (e) {
+      return sendJson(res, 400, { error: e.message });
+    }
+    const runner = String(body?.runner ?? "").trim();
+    if (!ALLOWED_CLIS.has(runner)) return sendJson(res, 400, { error: `Unsupported CLI runner: ${runner}` });
+    if (!hasBin(runner)) return sendJson(res, 404, { error: `Local CLI '${runner}' was not found on PATH.` });
+
+    const model = typeof body?.model === "string" ? body.model.trim() : "";
+    const system = typeof body?.system === "string" ? body.system.trim() : "";
+    const messages = Array.isArray(body?.messages) ? body.messages : [];
+    const transcript = messages.map((m) => `${m?.role === "assistant" ? "Assistant" : "User"}: ${String(m?.content ?? "")}`).join("\n\n");
+    const fullPrompt = system ? `${system}\n\n${transcript}` : transcript;
+
+    let args = [];
+    let useStdin = true;
+    if (runner === "agy") {
+      args = ["--sandbox", "--disable-slash-commands"];
+      if (model) args.push("--model", model);
+      args.push(`-p=${fullPrompt}`);
+      useStdin = false;
+    } else if (runner === "claude") {
+      args = ["-p", "--tools", ""];
+      if (model) args.push("--model", model);
+    } else {
+      args = ["exec", "--skip-git-repo-check", "-s", "read-only", "-"];
+      if (model) args.push("-c", `model=${JSON.stringify(model)}`);
+    }
+
+    res.statusCode = 200;
+    res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+    res.setHeader("Cache-Control", "no-cache, no-transform");
+    res.setHeader("Connection", "keep-alive");
+
+    const child = spawn(runner, args, {
+      stdio: [useStdin ? "pipe" : "ignore", "pipe", "pipe"],
+      env: { ...process.env, NO_COLOR: "1" },
+    });
+    if (useStdin && child.stdin) {
+      child.stdin.write(fullPrompt);
+      child.stdin.end();
+    }
+
+    let stderr = "";
+    let stdoutTail = "";
+    let closed = false;
+    const sendEvt = (ev) => {
+      if (closed) return;
+      res.write(`data: ${JSON.stringify(ev)}\n\n`);
+    };
+
+    child.stdout?.on("data", (chunk) => {
+      const s = chunk.toString("utf8");
+      stdoutTail = (stdoutTail + s).slice(-1000);
+      sendEvt({ type: "delta", text: s });
+    });
+    child.stderr?.on("data", (chunk) => {
+      stderr = (stderr + chunk.toString("utf8")).slice(-2000);
+    });
+    child.on("error", (err) => {
+      sendEvt({ type: "error", message: err.message });
+      if (!closed) {
+        closed = true;
+        res.end();
+      }
+    });
+    child.on("close", (code) => {
+      if (closed) return;
+      if (code && code !== 0) sendEvt({ type: "error", message: stderr.trim() || stdoutTail.trim() || `${runner} exited with code ${code}` });
+      else sendEvt({ type: "done" });
+      closed = true;
+      res.end();
+    });
+    res.on("close", () => {
+      closed = true;
+      if (!child.killed) child.kill("SIGTERM");
+    });
+  };
+
+  const attach = (middlewares) => {
+    middlewares.use("/proxy-ping", (_req, res) => res.end("ok"));
+    middlewares.use("/mcp", (req, res) => void handleMcp(req, res));
+    middlewares.use("/api/aichan/events", (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      pruneExpired();
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+      res.setHeader("Cache-Control", "no-cache, no-transform");
+      res.setHeader("Connection", "keep-alive");
+      res.write(`data: ${JSON.stringify({ type: "init", clis, hooks: hookStatus(), mcp: mcpStatus(), activeExternal: [...activeExternal.values()] })}\n\n`);
+      clients.add(res);
+      req.on("close", () => clients.delete(res));
+    });
+    middlewares.use("/api/aichan/state", (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      pruneExpired();
+      sendJson(res, 200, { connectedBrowserTabs: clients.size, clis, hooks: hookStatus(), mcp: mcpStatus(), activeExternal: [...activeExternal.values()], room: latestRoomReport });
+    });
+    middlewares.use("/api/aichan/mcp-install", async (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      if (req.method === "GET") return sendJson(res, 200, { mcp: mcpStatus() });
+      if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+      try {
+        const body = await readJson(req, 16_000);
+        const target = body?.target;
+        const action = body?.action === "remove" ? "remove" : "install";
+        if (target === "all") {
+          const targets = [clis.agy ? "agy" : null, clis.claude ? "claude" : null, clis.codex ? "codex" : null].filter(Boolean);
+          const files = [];
+          for (const t of targets) {
+            const r = installOrRemoveMcp(t, action);
+            files.push(r.file);
+          }
+          return sendJson(res, 200, { ok: true, installed: targets, files, mcp: mcpStatus() });
+        }
+        const result = installOrRemoveMcp(target, action);
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (e) {
+        sendJson(res, 400, { error: e.message });
+      }
+    });
+    middlewares.use("/api/aichan/hook", async (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      if (req.method === "GET") return sendJson(res, 200, { hooks: hookStatus() });
+      if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+      try {
+        const body = await readJson(req, 16_000);
+        const target = body?.target;
+        const action = body?.action === "remove" ? "remove" : "install";
+        if (target === "all") {
+          const targets = [clis.agy ? "agy" : null, clis.claude ? "claude" : null, clis.codex ? "codex" : null].filter(Boolean);
+          const files = [];
+          for (const t of targets) {
+            const r = installOrRemoveHook(t, action);
+            files.push(r.file);
+          }
+          return sendJson(res, 200, { ok: true, installed: targets, files, hooks: hookStatus() });
+        }
+        const result = installOrRemoveHook(target, action);
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (e) {
+        sendJson(res, 400, { error: e.message });
+      }
+    });
+    middlewares.use("/api/aichan/room-report", async (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+      try {
+        latestRoomReport = await readJson(req, 64_000);
+        sendJson(res, 200, { ok: true });
+      } catch (e) {
+        sendJson(res, 400, { error: e.message });
+      }
+    });
+    middlewares.use("/api/aichan/status", async (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
+      try {
+        const body = await readJson(req);
+        const applied = applyStatus(body);
+        sendJson(res, 200, { ok: true, connectedBrowserTabs: clients.size, applied });
+      } catch (e) {
+        sendJson(res, 400, { error: e.message });
+      }
+    });
+    middlewares.use("/api/aichan/cli-models", (req, res) => {
+      if (!isLocalRequest(req)) return sendJson(res, 403, { error: "Localhost only" });
+      const u = new URL(req.url || "/", "http://localhost");
+      const runner = (u.searchParams.get("runner") || "").trim();
+      if (!ALLOWED_CLIS.has(runner)) return sendJson(res, 400, { error: `Unsupported runner: ${runner}` });
+      if (runner === "agy" && clis.agy) {
+        try {
+          const out = execFileSync("agy", ["models"], { encoding: "utf8", timeout: 10000 });
+          const models = out
+            .split(/\r?\n/)
+            .map((l) => l.split("\t"))
+            .filter((parts) => parts.length >= 2 && parts[1].trim())
+            .map((parts) => parts[1].trim());
+          return sendJson(res, 200, { models });
+        } catch (e) {
+          return sendJson(res, 500, { error: e.message });
+        }
+      }
+      if (runner === "claude") return sendJson(res, 200, { models: ["sonnet", "opus", "haiku"] });
+      return sendJson(res, 200, { models: ["gpt-5-codex", "o3"] });
+    });
+    middlewares.use("/api/aichan/cli", (req, res) => void handleCli(req, res));
+  };
+
+  return {
+    name: "aichan-bridge",
+    configureServer(server) {
+      attach(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attach(server.middlewares);
+    },
+  };
+}

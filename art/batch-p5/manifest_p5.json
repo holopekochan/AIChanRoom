@@ -1,0 +1,496 @@
+{
+ "characters": {
+  "claude": {
+   "chibi": {
+    "sprites": {
+     "sit_type_back": {
+      "file": "sprites/claude/chibi/sit_type_back.png",
+      "width": 357,
+      "height": 677,
+      "feet_x": 167,
+      "stand_ref_px": 717,
+      "seat_h": 105,
+      "seat_cx": 173,
+      "seated_over_standing": 0.944
+     }
+    },
+    "loops": {
+     "walk_back": {
+      "frames": [
+       "sprites/claude/chibi/walk_back_1.png",
+       "sprites/claude/chibi/walk_back_2.png",
+       "sprites/claude/chibi/walk_back_3.png",
+       "sprites/claude/chibi/walk_back_4.png"
+      ],
+      "fps": 10,
+      "width": 302,
+      "height": 598,
+      "stand_ref_px": 598,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        -1
+       ],
+       [
+        2,
+        -1
+       ]
+      ],
+      "sheet": "claude_c_walkback5.png"
+     },
+     "type_back": {
+      "frames": [
+       "sprites/claude/chibi/type_back_1.png",
+       "sprites/claude/chibi/type_back_2.png",
+       "sprites/claude/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 362,
+      "height": 677,
+      "stand_ref_px": 717,
+      "floor_y": 677,
+      "seat_h": 105,
+      "seat_cx": 173,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -4,
+        0
+       ]
+      ],
+      "sheet": "claude_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "chibi": {
+    "sprites": {
+     "sit_type_back": {
+      "file": "sprites/deepseek/chibi/sit_type_back.png",
+      "width": 359,
+      "height": 701,
+      "feet_x": 180,
+      "stand_ref_px": 770,
+      "seat_h": 84,
+      "seat_cx": 181,
+      "seated_over_standing": 0.91
+     }
+    },
+    "loops": {
+     "walk_back": {
+      "frames": [
+       "sprites/deepseek/chibi/walk_back_1.png",
+       "sprites/deepseek/chibi/walk_back_2.png",
+       "sprites/deepseek/chibi/walk_back_3.png",
+       "sprites/deepseek/chibi/walk_back_4.png"
+      ],
+      "fps": 10,
+      "width": 291,
+      "height": 631,
+      "stand_ref_px": 629,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        -2
+       ]
+      ],
+      "sheet": "deepseek_c_walkback5.png"
+     },
+     "type_back": {
+      "frames": [
+       "sprites/deepseek/chibi/type_back_1.png",
+       "sprites/deepseek/chibi/type_back_2.png",
+       "sprites/deepseek/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 360,
+      "height": 701,
+      "stand_ref_px": 770,
+      "floor_y": 701,
+      "seat_h": 84,
+      "seat_cx": 181,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "deepseek_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "gemini": {
+   "chibi": {
+    "sprites": {},
+    "loops": {
+     "walk_back": {
+      "frames": [
+       "sprites/gemini/chibi/walk_back_1.png",
+       "sprites/gemini/chibi/walk_back_2.png",
+       "sprites/gemini/chibi/walk_back_3.png",
+       "sprites/gemini/chibi/walk_back_4.png"
+      ],
+      "fps": 10,
+      "width": 299,
+      "height": 652,
+      "stand_ref_px": 649,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "sheet": "gemini_c_walkback5.png"
+     },
+     "type_back": {
+      "frames": [
+       "sprites/gemini/chibi/type_back_1.png",
+       "sprites/gemini/chibi/type_back_2.png",
+       "sprites/gemini/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 381,
+      "height": 729,
+      "stand_ref_px": 810,
+      "floor_y": 729,
+      "seat_h": 187,
+      "seat_cx": 200,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        12,
+        0
+       ]
+      ],
+      "sheet": "gemini_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "glm": {
+   "chibi": {
+    "sprites": {
+     "sit_type_back": {
+      "file": "sprites/glm/chibi/sit_type_back.png",
+      "width": 360,
+      "height": 732,
+      "feet_x": 165,
+      "stand_ref_px": 732,
+      "seat_h": 112,
+      "seat_cx": 176,
+      "seated_over_standing": 1.0
+     }
+    },
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/glm/chibi/type_back_1.png",
+       "sprites/glm/chibi/type_back_2.png",
+       "sprites/glm/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 366,
+      "height": 732,
+      "stand_ref_px": 732,
+      "floor_y": 732,
+      "seat_h": 112,
+      "seat_cx": 176,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "sheet": "glm_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "gpt": {
+   "chibi": {
+    "sprites": {},
+    "loops": {
+     "walk_back": {
+      "frames": [
+       "sprites/gpt/chibi/walk_back_1.png",
+       "sprites/gpt/chibi/walk_back_2.png",
+       "sprites/gpt/chibi/walk_back_3.png",
+       "sprites/gpt/chibi/walk_back_4.png"
+      ],
+      "fps": 10,
+      "width": 299,
+      "height": 538,
+      "stand_ref_px": 539,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        -1,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "gpt_c_walkback5.png"
+     },
+     "type_back": {
+      "frames": [
+       "sprites/gpt/chibi/type_back_1.png",
+       "sprites/gpt/chibi/type_back_2.png",
+       "sprites/gpt/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 360,
+      "height": 639,
+      "stand_ref_px": 638,
+      "floor_y": 639,
+      "seat_h": 81,
+      "seat_cx": 173,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "gpt_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "kimi": {
+   "chibi": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/kimi/chibi/type_back_1.png",
+       "sprites/kimi/chibi/type_back_2.png",
+       "sprites/kimi/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 357,
+      "height": 606,
+      "stand_ref_px": 626,
+      "floor_y": 606,
+      "seat_h": 89,
+      "seat_cx": 177,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "kimi_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "minimax": {
+   "chibi": {
+    "sprites": {},
+    "loops": {
+     "type_back": {
+      "frames": [
+       "sprites/minimax/chibi/type_back_1.png",
+       "sprites/minimax/chibi/type_back_2.png",
+       "sprites/minimax/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 369,
+      "height": 762,
+      "stand_ref_px": 802,
+      "floor_y": 761,
+      "seat_h": 145,
+      "seat_cx": 183,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "minimax_c_typeback4.png"
+     }
+    }
+   }
+  },
+  "qwen": {
+   "chibi": {
+    "sprites": {},
+    "loops": {
+     "walk_back": {
+      "frames": [
+       "sprites/qwen/chibi/walk_back_1.png",
+       "sprites/qwen/chibi/walk_back_2.png",
+       "sprites/qwen/chibi/walk_back_3.png",
+       "sprites/qwen/chibi/walk_back_4.png"
+      ],
+      "fps": 10,
+      "width": 298,
+      "height": 596,
+      "stand_ref_px": 597,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        -9
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        -3
+       ]
+      ],
+      "sheet": "qwen_c_walkback5.png"
+     },
+     "type_back": {
+      "frames": [
+       "sprites/qwen/chibi/type_back_1.png",
+       "sprites/qwen/chibi/type_back_2.png",
+       "sprites/qwen/chibi/type_back_3.png"
+      ],
+      "fps": 10,
+      "width": 361,
+      "height": 662,
+      "stand_ref_px": 712,
+      "floor_y": 659,
+      "seat_h": 95,
+      "seat_cx": 187,
+      "hand_h": null,
+      "hand_x": null,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        -2
+       ],
+       [
+        6,
+        0
+       ]
+      ],
+      "sheet": "qwen_c_typeback4.png"
+     }
+    }
+   }
+  }
+ }
+}

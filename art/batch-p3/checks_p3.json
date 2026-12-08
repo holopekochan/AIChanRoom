@@ -1,0 +1,46 @@
+[
+ {
+  "id": "gpt_x_c_cheerwb",
+  "problem": "2 touching figure(s) split by a column cut"
+ },
+ {
+  "id": "claude_x_c_readwater",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "gemini_x_t_cheer",
+  "problem": "2 touching figure(s) split by a column cut"
+ },
+ {
+  "id": "glm_x_t_dance",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "glm_x_c_cheerwb",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "kimi_x_t_dance",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "doubao_x_c_dance",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "minimax_x_c_dance",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "minimax_x_c_cheerwb",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "apartment_x_big_plant",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "study_x_big_plant",
+  "problem": "hazy background removed in code"
+ }
+]

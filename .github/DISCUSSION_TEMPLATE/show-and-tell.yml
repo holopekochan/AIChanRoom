@@ -1,0 +1,25 @@
+title: "[Show] "
+labels: ["show-and-tell"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your room! Screenshots, group photos (📷), cozy layouts, funny moments, or how you use the AI-chans for your work.
+  - type: textarea
+    id: show
+    attributes:
+      label: What are you sharing?
+      description: Drag images or a short video here.
+    validations:
+      required: true
+  - type: input
+    id: room
+    attributes:
+      label: Room and style (optional)
+      placeholder: "e.g. Old wooden house, chibi, night"
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Sharing
+      options:
+        - label: I'm happy for this to be featured in the README or credits (with credit to me)

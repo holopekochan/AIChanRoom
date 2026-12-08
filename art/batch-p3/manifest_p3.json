@@ -1,0 +1,3682 @@
+{
+ "characters": {
+  "gpt": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/gpt/full/sit_relax.png",
+      "width": 471,
+      "height": 735,
+      "feet_x": 238,
+      "stand_ref_px": 835,
+      "sheet": "gpt_x_t_cheer"
+     },
+     "apose_front": {
+      "file": "sprites_p3/gpt/full/apose_front.png",
+      "width": 500,
+      "height": 905,
+      "feet_x": 290,
+      "stand_ref_px": 982,
+      "sheet": "gpt_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/gpt/full/apose_side_left.png",
+      "width": 357,
+      "height": 982,
+      "feet_x": 219,
+      "stand_ref_px": 982,
+      "sheet": "gpt_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/gpt/full/apose_back.png",
+      "width": 497,
+      "height": 921,
+      "feet_x": 279,
+      "stand_ref_px": 982,
+      "sheet": "gpt_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/gpt/full/dance_1.png",
+       "sprites_p3/gpt/full/dance_2.png",
+       "sprites_p3/gpt/full/dance_3.png",
+       "sprites_p3/gpt/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 388,
+      "height": 498,
+      "stand_ref_px": 498,
+      "offsets": [
+       [
+        0,
+        -3
+       ],
+       [
+        -25,
+        0
+       ],
+       [
+        -49,
+        -2
+       ],
+       [
+        -77,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/gpt/full/cheer_1.png",
+       "sprites_p3/gpt/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 449,
+      "height": 836,
+      "stand_ref_px": 835,
+      "offsets": [
+       [
+        0,
+        -78
+       ],
+       [
+        -7,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/gpt/full/read_1.png",
+       "sprites_p3/gpt/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 383,
+      "height": 450,
+      "stand_ref_px": 539,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_t_readwb",
+      "seat_h": 128
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/gpt/full/whiteboard_1.png",
+       "sprites_p3/gpt/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 318,
+      "height": 539,
+      "stand_ref_px": 539,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/gpt/full/water_1.png",
+       "sprites_p3/gpt/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 582,
+      "height": 1005,
+      "stand_ref_px": 1005,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        31,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/gpt/chibi/sit_relax.png",
+      "width": 685,
+      "height": 955,
+      "feet_x": 316,
+      "stand_ref_px": 1005.3,
+      "sheet": "gpt_x_c_relax",
+      "seat_h": 184
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/gpt/chibi/dance_1.png",
+       "sprites_p3/gpt/chibi/dance_2.png",
+       "sprites_p3/gpt/chibi/dance_3.png",
+       "sprites_p3/gpt/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 369,
+      "height": 554,
+      "stand_ref_px": 554,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        19,
+        -1
+       ],
+       [
+        45,
+        0
+       ],
+       [
+        14,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/gpt/chibi/cheer_1.png",
+       "sprites_p3/gpt/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 386,
+      "height": 640,
+      "stand_ref_px": 640,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        13,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/gpt/chibi/whiteboard_1.png",
+       "sprites_p3/gpt/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 381,
+      "height": 638,
+      "stand_ref_px": 640,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "sheet": "gpt_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/gpt/chibi/read_1.png",
+       "sprites_p3/gpt/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 326,
+      "height": 566,
+      "stand_ref_px": 574,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_c_readwater",
+      "seat_h": 55
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/gpt/chibi/water_1.png",
+       "sprites_p3/gpt/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 378,
+      "height": 574,
+      "stand_ref_px": 574,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        22,
+        0
+       ]
+      ],
+      "sheet": "gpt_x_c_readwater"
+     }
+    }
+   }
+  },
+  "claude": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/claude/full/sit_relax.png",
+      "width": 451,
+      "height": 765,
+      "feet_x": 181,
+      "stand_ref_px": 870,
+      "sheet": "claude_x_t_cheer",
+      "seat_h": 287
+     },
+     "apose_front": {
+      "file": "sprites_p3/claude/full/apose_front.png",
+      "width": 494,
+      "height": 940,
+      "feet_x": 262,
+      "stand_ref_px": 941,
+      "sheet": "claude_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/claude/full/apose_side_left.png",
+      "width": 390,
+      "height": 940,
+      "feet_x": 147,
+      "stand_ref_px": 941,
+      "sheet": "claude_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/claude/full/apose_back.png",
+      "width": 486,
+      "height": 941,
+      "feet_x": 252,
+      "stand_ref_px": 941,
+      "sheet": "claude_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/claude/full/dance_1.png",
+       "sprites_p3/claude/full/dance_2.png",
+       "sprites_p3/claude/full/dance_3.png",
+       "sprites_p3/claude/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 395,
+      "height": 492,
+      "stand_ref_px": 491,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -13,
+        0
+       ],
+       [
+        -49,
+        -1
+       ],
+       [
+        -68,
+        0
+       ]
+      ],
+      "sheet": "claude_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/claude/full/cheer_1.png",
+       "sprites_p3/claude/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 494,
+      "height": 907,
+      "stand_ref_px": 870,
+      "offsets": [
+       [
+        0,
+        -103
+       ],
+       [
+        21,
+        0
+       ]
+      ],
+      "sheet": "claude_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/claude/full/read_1.png",
+       "sprites_p3/claude/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 324,
+      "height": 466,
+      "stand_ref_px": 512,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "sheet": "claude_x_t_readwb",
+      "seat_h": 153
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/claude/full/whiteboard_1.png",
+       "sprites_p3/claude/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 274,
+      "height": 512,
+      "stand_ref_px": 512,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -10,
+        0
+       ]
+      ],
+      "sheet": "claude_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/claude/full/water_1.png",
+       "sprites_p3/claude/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 530,
+      "height": 957,
+      "stand_ref_px": 957,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "sheet": "claude_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/claude/chibi/sit_relax.png",
+      "width": 667,
+      "height": 954,
+      "feet_x": 331,
+      "stand_ref_px": 1004.2,
+      "sheet": "claude_x_c_relax",
+      "seat_h": 207
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/claude/chibi/dance_1.png",
+       "sprites_p3/claude/chibi/dance_2.png",
+       "sprites_p3/claude/chibi/dance_3.png",
+       "sprites_p3/claude/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 381,
+      "height": 592,
+      "stand_ref_px": 592,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        24,
+        0
+       ],
+       [
+        25,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "claude_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/claude/chibi/cheer_1.png",
+       "sprites_p3/claude/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 376,
+      "height": 671,
+      "stand_ref_px": 666,
+      "offsets": [
+       [
+        0,
+        -52
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "sheet": "claude_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/claude/chibi/whiteboard_1.png",
+       "sprites_p3/claude/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 371,
+      "height": 659,
+      "stand_ref_px": 666,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "sheet": "claude_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/claude/chibi/read_1.png",
+       "sprites_p3/claude/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 356,
+      "height": 562,
+      "stand_ref_px": 581,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        14,
+        0
+       ]
+      ],
+      "sheet": "claude_x_c_readwater",
+      "seat_h": 81
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/claude/chibi/water_1.png",
+       "sprites_p3/claude/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 357,
+      "height": 581,
+      "stand_ref_px": 581,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -4,
+        0
+       ]
+      ],
+      "sheet": "claude_x_c_readwater"
+     }
+    }
+   }
+  },
+  "gemini": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/gemini/full/sit_relax.png",
+      "width": 452,
+      "height": 870,
+      "feet_x": 123,
+      "stand_ref_px": 995,
+      "sheet": "gemini_x_t_cheer",
+      "seat_h": 352
+     },
+     "apose_front": {
+      "file": "sprites_p3/gemini/full/apose_front.png",
+      "width": 499,
+      "height": 986,
+      "feet_x": 234,
+      "stand_ref_px": 987,
+      "sheet": "gemini_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/gemini/full/apose_side_left.png",
+      "width": 365,
+      "height": 986,
+      "feet_x": 102,
+      "stand_ref_px": 987,
+      "sheet": "gemini_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/gemini/full/apose_back.png",
+      "width": 470,
+      "height": 987,
+      "feet_x": 198,
+      "stand_ref_px": 987,
+      "sheet": "gemini_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/gemini/full/dance_1.png",
+       "sprites_p3/gemini/full/dance_2.png",
+       "sprites_p3/gemini/full/dance_3.png",
+       "sprites_p3/gemini/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 386,
+      "height": 487,
+      "stand_ref_px": 487,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -8,
+        -5
+       ],
+       [
+        -32,
+        0
+       ],
+       [
+        -63,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/gemini/full/cheer_1.png",
+       "sprites_p3/gemini/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 586,
+      "height": 1002,
+      "stand_ref_px": 995,
+      "offsets": [
+       [
+        0,
+        -195
+       ],
+       [
+        50,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/gemini/full/read_1.png",
+       "sprites_p3/gemini/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 333,
+      "height": 465,
+      "stand_ref_px": 525,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        -1
+       ]
+      ],
+      "sheet": "gemini_x_t_readwb",
+      "seat_h": 169
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/gemini/full/whiteboard_1.png",
+       "sprites_p3/gemini/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 295,
+      "height": 525,
+      "stand_ref_px": 525,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -7,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/gemini/full/water_1.png",
+       "sprites_p3/gemini/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 571,
+      "height": 986,
+      "stand_ref_px": 986,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -19,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/gemini/chibi/sit_relax.png",
+      "width": 634,
+      "height": 967,
+      "feet_x": 311,
+      "stand_ref_px": 1017.9,
+      "sheet": "gemini_x_c_relax",
+      "seat_h": 232
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/gemini/chibi/dance_1.png",
+       "sprites_p3/gemini/chibi/dance_2.png",
+       "sprites_p3/gemini/chibi/dance_3.png",
+       "sprites_p3/gemini/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 387,
+      "height": 652,
+      "stand_ref_px": 652,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        -16,
+        -2
+       ]
+      ],
+      "sheet": "gemini_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/gemini/chibi/cheer_1.png",
+       "sprites_p3/gemini/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 377,
+      "height": 701,
+      "stand_ref_px": 696,
+      "offsets": [
+       [
+        0,
+        -56
+       ],
+       [
+        26,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/gemini/chibi/whiteboard_1.png",
+       "sprites_p3/gemini/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 389,
+      "height": 689,
+      "stand_ref_px": 696,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/gemini/chibi/read_1.png",
+       "sprites_p3/gemini/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 363,
+      "height": 657,
+      "stand_ref_px": 662,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_c_readwater",
+      "seat_h": 151
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/gemini/chibi/water_1.png",
+       "sprites_p3/gemini/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 389,
+      "height": 662,
+      "stand_ref_px": 662,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        26,
+        0
+       ]
+      ],
+      "sheet": "gemini_x_c_readwater"
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/deepseek/full/sit_relax.png",
+      "width": 479,
+      "height": 828,
+      "feet_x": 207,
+      "stand_ref_px": 883,
+      "sheet": "deepseek_x_t_cheer",
+      "seat_h": 209
+     },
+     "apose_front": {
+      "file": "sprites_p3/deepseek/full/apose_front.png",
+      "width": 504,
+      "height": 972,
+      "feet_x": 245,
+      "stand_ref_px": 972,
+      "sheet": "deepseek_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/deepseek/full/apose_side_left.png",
+      "width": 437,
+      "height": 971,
+      "feet_x": 151,
+      "stand_ref_px": 972,
+      "sheet": "deepseek_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/deepseek/full/apose_back.png",
+      "width": 471,
+      "height": 968,
+      "feet_x": 244,
+      "stand_ref_px": 972,
+      "sheet": "deepseek_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/deepseek/full/dance_1.png",
+       "sprites_p3/deepseek/full/dance_2.png",
+       "sprites_p3/deepseek/full/dance_3.png",
+       "sprites_p3/deepseek/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 374,
+      "height": 503,
+      "stand_ref_px": 502,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -8,
+        -1
+       ],
+       [
+        -38,
+        -1
+       ],
+       [
+        -73,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/deepseek/full/cheer_1.png",
+       "sprites_p3/deepseek/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 481,
+      "height": 888,
+      "stand_ref_px": 883,
+      "offsets": [
+       [
+        0,
+        -115
+       ],
+       [
+        16,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/deepseek/full/read_1.png",
+       "sprites_p3/deepseek/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 356,
+      "height": 482,
+      "stand_ref_px": 511,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_t_readwb",
+      "seat_h": 98
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/deepseek/full/whiteboard_1.png",
+       "sprites_p3/deepseek/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 265,
+      "height": 511,
+      "stand_ref_px": 511,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -5,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/deepseek/full/water_1.png",
+       "sprites_p3/deepseek/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 612,
+      "height": 956,
+      "stand_ref_px": 956,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        32,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/deepseek/chibi/sit_relax.png",
+      "width": 632,
+      "height": 998,
+      "feet_x": 307,
+      "stand_ref_px": 1050.5,
+      "sheet": "deepseek_x_c_relax",
+      "seat_h": 209
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/deepseek/chibi/dance_1.png",
+       "sprites_p3/deepseek/chibi/dance_2.png",
+       "sprites_p3/deepseek/chibi/dance_3.png",
+       "sprites_p3/deepseek/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 384,
+      "height": 643,
+      "stand_ref_px": 643,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        -16,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/deepseek/chibi/cheer_1.png",
+       "sprites_p3/deepseek/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 387,
+      "height": 701,
+      "stand_ref_px": 700,
+      "offsets": [
+       [
+        0,
+        -56
+       ],
+       [
+        21,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/deepseek/chibi/whiteboard_1.png",
+       "sprites_p3/deepseek/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 375,
+      "height": 700,
+      "stand_ref_px": 700,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/deepseek/chibi/read_1.png",
+       "sprites_p3/deepseek/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 347,
+      "height": 635,
+      "stand_ref_px": 636,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_c_readwater",
+      "seat_h": 94
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/deepseek/chibi/water_1.png",
+       "sprites_p3/deepseek/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 395,
+      "height": 636,
+      "stand_ref_px": 636,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "sheet": "deepseek_x_c_readwater"
+     }
+    }
+   }
+  },
+  "glm": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/glm/full/sit_relax.png",
+      "width": 486,
+      "height": 784,
+      "feet_x": 142,
+      "stand_ref_px": 866,
+      "sheet": "glm_x_t_cheer",
+      "seat_h": 168
+     },
+     "apose_front": {
+      "file": "sprites_p3/glm/full/apose_front.png",
+      "width": 490,
+      "height": 911,
+      "feet_x": 203,
+      "stand_ref_px": 927,
+      "sheet": "glm_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/glm/full/apose_side_left.png",
+      "width": 422,
+      "height": 927,
+      "feet_x": 139,
+      "stand_ref_px": 927,
+      "sheet": "glm_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/glm/full/apose_back.png",
+      "width": 474,
+      "height": 927,
+      "feet_x": 267,
+      "stand_ref_px": 927,
+      "sheet": "glm_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/glm/full/dance_1.png",
+       "sprites_p3/glm/full/dance_2.png",
+       "sprites_p3/glm/full/dance_3.png",
+       "sprites_p3/glm/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 373,
+      "height": 489,
+      "stand_ref_px": 489,
+      "offsets": [
+       [
+        0,
+        -4
+       ],
+       [
+        -4,
+        0
+       ],
+       [
+        -46,
+        0
+       ],
+       [
+        -47,
+        -1
+       ]
+      ],
+      "sheet": "glm_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/glm/full/cheer_1.png",
+       "sprites_p3/glm/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 484,
+      "height": 883,
+      "stand_ref_px": 866,
+      "offsets": [
+       [
+        0,
+        -95
+       ],
+       [
+        28,
+        0
+       ]
+      ],
+      "sheet": "glm_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/glm/full/read_1.png",
+       "sprites_p3/glm/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 341,
+      "height": 436,
+      "stand_ref_px": 527,
+      "offsets": [
+       [
+        0,
+        -2
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "sheet": "glm_x_t_readwb",
+      "seat_h": 55
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/glm/full/whiteboard_1.png",
+       "sprites_p3/glm/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 276,
+      "height": 527,
+      "stand_ref_px": 527,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -6,
+        0
+       ]
+      ],
+      "sheet": "glm_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/glm/full/water_1.png",
+       "sprites_p3/glm/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 660,
+      "height": 982,
+      "stand_ref_px": 981,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        29,
+        0
+       ]
+      ],
+      "sheet": "glm_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/glm/chibi/sit_relax.png",
+      "width": 671,
+      "height": 1007,
+      "feet_x": 297,
+      "stand_ref_px": 1060.0,
+      "sheet": "glm_x_c_relax",
+      "seat_h": 282
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/glm/chibi/dance_1.png",
+       "sprites_p3/glm/chibi/dance_2.png",
+       "sprites_p3/glm/chibi/dance_3.png",
+       "sprites_p3/glm/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 386,
+      "height": 623,
+      "stand_ref_px": 623,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -7,
+        0
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -26,
+        0
+       ]
+      ],
+      "sheet": "glm_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/glm/chibi/cheer_1.png",
+       "sprites_p3/glm/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 352,
+      "height": 632,
+      "stand_ref_px": 632,
+      "offsets": [
+       [
+        0,
+        -44
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "sheet": "glm_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/glm/chibi/whiteboard_1.png",
+       "sprites_p3/glm/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 356,
+      "height": 632,
+      "stand_ref_px": 632,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      "sheet": "glm_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/glm/chibi/read_1.png",
+       "sprites_p3/glm/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 355,
+      "height": 595,
+      "stand_ref_px": 650,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "sheet": "glm_x_c_readwater",
+      "seat_h": 85
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/glm/chibi/water_1.png",
+       "sprites_p3/glm/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 372,
+      "height": 650,
+      "stand_ref_px": 650,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -5,
+        0
+       ]
+      ],
+      "sheet": "glm_x_c_readwater"
+     }
+    }
+   }
+  },
+  "ernie": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/ernie/full/sit_relax.png",
+      "width": 497,
+      "height": 766,
+      "feet_x": 244,
+      "stand_ref_px": 1148.6,
+      "sheet": "ernie_x_t_cheer"
+     },
+     "apose_front": {
+      "file": "sprites_p3/ernie/full/apose_front.png",
+      "width": 470,
+      "height": 785,
+      "feet_x": 248,
+      "stand_ref_px": 1123.6,
+      "sheet": "ernie_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/ernie/full/apose_side_left.png",
+      "width": 476,
+      "height": 747,
+      "feet_x": 203,
+      "stand_ref_px": 1123.6,
+      "sheet": "ernie_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/ernie/full/apose_back.png",
+      "width": 472,
+      "height": 809,
+      "feet_x": 122,
+      "stand_ref_px": 1123.6,
+      "sheet": "ernie_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/ernie/full/dance_1.png",
+       "sprites_p3/ernie/full/dance_2.png",
+       "sprites_p3/ernie/full/dance_3.png",
+       "sprites_p3/ernie/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 424,
+      "height": 485,
+      "stand_ref_px": 673.6,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -25,
+        0
+       ],
+       [
+        -64,
+        0
+       ],
+       [
+        -71,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/ernie/full/cheer_1.png",
+       "sprites_p3/ernie/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 485,
+      "height": 827,
+      "stand_ref_px": 1148.6,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        21,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/ernie/full/read_1.png",
+       "sprites_p3/ernie/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 323,
+      "height": 481,
+      "stand_ref_px": 669.4,
+      "offsets": [
+       [
+        0,
+        -3
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_t_readwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/ernie/full/whiteboard_1.png",
+       "sprites_p3/ernie/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 415,
+      "height": 482,
+      "stand_ref_px": 669.4,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/ernie/full/water_1.png",
+       "sprites_p3/ernie/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 659,
+      "height": 932,
+      "stand_ref_px": 1294.4,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        24,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/ernie/chibi/sit_relax.png",
+      "width": 660,
+      "height": 980,
+      "feet_x": 302,
+      "stand_ref_px": 1361.1,
+      "sheet": "ernie_x_c_relax"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/ernie/chibi/dance_1.png",
+       "sprites_p3/ernie/chibi/dance_2.png",
+       "sprites_p3/ernie/chibi/dance_3.png",
+       "sprites_p3/ernie/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 388,
+      "height": 582,
+      "stand_ref_px": 808.3,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -13,
+        0
+       ],
+       [
+        -35,
+        0
+       ],
+       [
+        -15,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/ernie/chibi/cheer_1.png",
+       "sprites_p3/ernie/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 338,
+      "height": 580,
+      "stand_ref_px": 805.6,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        15,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/ernie/chibi/whiteboard_1.png",
+       "sprites_p3/ernie/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 363,
+      "height": 570,
+      "stand_ref_px": 805.6,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/ernie/chibi/read_1.png",
+       "sprites_p3/ernie/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 355,
+      "height": 637,
+      "stand_ref_px": 884.7,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_c_readwater"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/ernie/chibi/water_1.png",
+       "sprites_p3/ernie/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 381,
+      "height": 632,
+      "stand_ref_px": 884.7,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "sheet": "ernie_x_c_readwater"
+     }
+    }
+   }
+  },
+  "qwen": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/qwen/full/sit_relax.png",
+      "width": 452,
+      "height": 743,
+      "feet_x": 203,
+      "stand_ref_px": 853,
+      "sheet": "qwen_x_t_cheer",
+      "seat_h": 125
+     },
+     "apose_front": {
+      "file": "sprites_p3/qwen/full/apose_front.png",
+      "width": 470,
+      "height": 947,
+      "feet_x": 217,
+      "stand_ref_px": 947,
+      "sheet": "qwen_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/qwen/full/apose_side_left.png",
+      "width": 345,
+      "height": 943,
+      "feet_x": 121,
+      "stand_ref_px": 947,
+      "sheet": "qwen_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/qwen/full/apose_back.png",
+      "width": 471,
+      "height": 945,
+      "feet_x": 248,
+      "stand_ref_px": 947,
+      "sheet": "qwen_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/qwen/full/dance_1.png",
+       "sprites_p3/qwen/full/dance_2.png",
+       "sprites_p3/qwen/full/dance_3.png",
+       "sprites_p3/qwen/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 409,
+      "height": 498,
+      "stand_ref_px": 498,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        -5,
+        -2
+       ],
+       [
+        -51,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/qwen/full/cheer_1.png",
+       "sprites_p3/qwen/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 481,
+      "height": 889,
+      "stand_ref_px": 853,
+      "offsets": [
+       [
+        0,
+        -115
+       ],
+       [
+        30,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/qwen/full/read_1.png",
+       "sprites_p3/qwen/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 274,
+      "height": 447,
+      "stand_ref_px": 532,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_t_readwb",
+      "seat_h": 52
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/qwen/full/whiteboard_1.png",
+       "sprites_p3/qwen/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 257,
+      "height": 532,
+      "stand_ref_px": 532,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/qwen/full/water_1.png",
+       "sprites_p3/qwen/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 536,
+      "height": 949,
+      "stand_ref_px": 949,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        62,
+        -1
+       ]
+      ],
+      "sheet": "qwen_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/qwen/chibi/sit_relax.png",
+      "width": 621,
+      "height": 983,
+      "feet_x": 303,
+      "stand_ref_px": 1034.7,
+      "sheet": "qwen_x_c_relax",
+      "seat_h": 207
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/qwen/chibi/dance_1.png",
+       "sprites_p3/qwen/chibi/dance_2.png",
+       "sprites_p3/qwen/chibi/dance_3.png",
+       "sprites_p3/qwen/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 389,
+      "height": 627,
+      "stand_ref_px": 627,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        30,
+        0
+       ],
+       [
+        -13,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/qwen/chibi/cheer_1.png",
+       "sprites_p3/qwen/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 392,
+      "height": 665,
+      "stand_ref_px": 662,
+      "offsets": [
+       [
+        0,
+        -37
+       ],
+       [
+        27,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/qwen/chibi/whiteboard_1.png",
+       "sprites_p3/qwen/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 355,
+      "height": 659,
+      "stand_ref_px": 662,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/qwen/chibi/read_1.png",
+       "sprites_p3/qwen/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 332,
+      "height": 589,
+      "stand_ref_px": 597,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_c_readwater",
+      "seat_h": 117
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/qwen/chibi/water_1.png",
+       "sprites_p3/qwen/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 368,
+      "height": 597,
+      "stand_ref_px": 597,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "qwen_x_c_readwater"
+     }
+    }
+   }
+  },
+  "kimi": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/kimi/full/sit_relax.png",
+      "width": 475,
+      "height": 752,
+      "feet_x": 199,
+      "stand_ref_px": 866,
+      "sheet": "kimi_x_t_cheer",
+      "seat_h": 138
+     },
+     "apose_front": {
+      "file": "sprites_p3/kimi/full/apose_front.png",
+      "width": 474,
+      "height": 947,
+      "feet_x": 242,
+      "stand_ref_px": 950,
+      "sheet": "kimi_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/kimi/full/apose_side_left.png",
+      "width": 378,
+      "height": 946,
+      "feet_x": 133,
+      "stand_ref_px": 950,
+      "sheet": "kimi_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/kimi/full/apose_back.png",
+      "width": 473,
+      "height": 950,
+      "feet_x": 224,
+      "stand_ref_px": 950,
+      "sheet": "kimi_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/kimi/full/dance_1.png",
+       "sprites_p3/kimi/full/dance_2.png",
+       "sprites_p3/kimi/full/dance_3.png",
+       "sprites_p3/kimi/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 377,
+      "height": 503,
+      "stand_ref_px": 500,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        30,
+        -6
+       ],
+       [
+        -17,
+        0
+       ],
+       [
+        -18,
+        -3
+       ]
+      ],
+      "sheet": "kimi_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/kimi/full/cheer_1.png",
+       "sprites_p3/kimi/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 498,
+      "height": 891,
+      "stand_ref_px": 866,
+      "offsets": [
+       [
+        0,
+        -112
+       ],
+       [
+        22,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/kimi/full/read_1.png",
+       "sprites_p3/kimi/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 355,
+      "height": 440,
+      "stand_ref_px": 539,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_t_readwb",
+      "seat_h": 64
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/kimi/full/whiteboard_1.png",
+       "sprites_p3/kimi/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 293,
+      "height": 539,
+      "stand_ref_px": 539,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -4,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/kimi/full/water_1.png",
+       "sprites_p3/kimi/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 607,
+      "height": 973,
+      "stand_ref_px": 973,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        39,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/kimi/chibi/sit_relax.png",
+      "width": 699,
+      "height": 1005,
+      "feet_x": 343,
+      "stand_ref_px": 1057.9,
+      "sheet": "kimi_x_c_relax",
+      "seat_h": 862
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/kimi/chibi/dance_1.png",
+       "sprites_p3/kimi/chibi/dance_2.png",
+       "sprites_p3/kimi/chibi/dance_3.png",
+       "sprites_p3/kimi/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 359,
+      "height": 558,
+      "stand_ref_px": 558,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -17,
+        0
+       ],
+       [
+        -14,
+        0
+       ],
+       [
+        -16,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/kimi/chibi/cheer_1.png",
+       "sprites_p3/kimi/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 345,
+      "height": 650,
+      "stand_ref_px": 649,
+      "offsets": [
+       [
+        0,
+        -64
+       ],
+       [
+        -4,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/kimi/chibi/whiteboard_1.png",
+       "sprites_p3/kimi/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 370,
+      "height": 645,
+      "stand_ref_px": 649,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/kimi/chibi/read_1.png",
+       "sprites_p3/kimi/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 345,
+      "height": 605,
+      "stand_ref_px": 610,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_c_readwater",
+      "seat_h": 91
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/kimi/chibi/water_1.png",
+       "sprites_p3/kimi/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 376,
+      "height": 610,
+      "stand_ref_px": 610,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        15,
+        0
+       ]
+      ],
+      "sheet": "kimi_x_c_readwater",
+      "seat_h": 517
+     }
+    }
+   }
+  },
+  "doubao": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/doubao/full/sit_relax.png",
+      "width": 403,
+      "height": 732,
+      "feet_x": 192,
+      "stand_ref_px": 841,
+      "sheet": "doubao_x_t_cheer",
+      "seat_h": 285
+     },
+     "apose_front": {
+      "file": "sprites_p3/doubao/full/apose_front.png",
+      "width": 491,
+      "height": 903,
+      "feet_x": 235,
+      "stand_ref_px": 912,
+      "sheet": "doubao_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/doubao/full/apose_side_left.png",
+      "width": 280,
+      "height": 912,
+      "feet_x": 101,
+      "stand_ref_px": 912,
+      "sheet": "doubao_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/doubao/full/apose_back.png",
+      "width": 500,
+      "height": 903,
+      "feet_x": 272,
+      "stand_ref_px": 912,
+      "sheet": "doubao_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/doubao/full/dance_1.png",
+       "sprites_p3/doubao/full/dance_2.png",
+       "sprites_p3/doubao/full/dance_3.png",
+       "sprites_p3/doubao/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 382,
+      "height": 480,
+      "stand_ref_px": 480,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -16,
+        -4
+       ],
+       [
+        -38,
+        0
+       ],
+       [
+        -77,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/doubao/full/cheer_1.png",
+       "sprites_p3/doubao/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 440,
+      "height": 901,
+      "stand_ref_px": 841,
+      "offsets": [
+       [
+        0,
+        -110
+       ],
+       [
+        7,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/doubao/full/read_1.png",
+       "sprites_p3/doubao/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 273,
+      "height": 450,
+      "stand_ref_px": 500,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_t_readwb",
+      "seat_h": 161
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/doubao/full/whiteboard_1.png",
+       "sprites_p3/doubao/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 243,
+      "height": 500,
+      "stand_ref_px": 500,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -6,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/doubao/full/water_1.png",
+       "sprites_p3/doubao/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 465,
+      "height": 918,
+      "stand_ref_px": 918,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        43,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/doubao/chibi/sit_relax.png",
+      "width": 643,
+      "height": 986,
+      "feet_x": 307,
+      "stand_ref_px": 1037.9,
+      "sheet": "doubao_x_c_relax",
+      "seat_h": 267
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/doubao/chibi/dance_1.png",
+       "sprites_p3/doubao/chibi/dance_2.png",
+       "sprites_p3/doubao/chibi/dance_3.png",
+       "sprites_p3/doubao/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 372,
+      "height": 575,
+      "stand_ref_px": 575,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        11,
+        0
+       ],
+       [
+        21,
+        0
+       ],
+       [
+        3,
+        -1
+       ]
+      ],
+      "sheet": "doubao_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/doubao/chibi/cheer_1.png",
+       "sprites_p3/doubao/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 373,
+      "height": 625,
+      "stand_ref_px": 615,
+      "offsets": [
+       [
+        0,
+        -87
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/doubao/chibi/whiteboard_1.png",
+       "sprites_p3/doubao/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 361,
+      "height": 611,
+      "stand_ref_px": 615,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/doubao/chibi/read_1.png",
+       "sprites_p3/doubao/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 374,
+      "height": 624,
+      "stand_ref_px": 624,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        9,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_c_readwater",
+      "seat_h": 146
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/doubao/chibi/water_1.png",
+       "sprites_p3/doubao/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 397,
+      "height": 624,
+      "stand_ref_px": 624,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        39,
+        0
+       ]
+      ],
+      "sheet": "doubao_x_c_readwater"
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/minimax/full/sit_relax.png",
+      "width": 371,
+      "height": 818,
+      "feet_x": 180,
+      "stand_ref_px": 901,
+      "sheet": "minimax_x_t_cheer"
+     },
+     "apose_front": {
+      "file": "sprites_p3/minimax/full/apose_front.png",
+      "width": 484,
+      "height": 924,
+      "feet_x": 234,
+      "stand_ref_px": 933,
+      "sheet": "minimax_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/minimax/full/apose_side_left.png",
+      "width": 256,
+      "height": 931,
+      "feet_x": 102,
+      "stand_ref_px": 933,
+      "sheet": "minimax_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/minimax/full/apose_back.png",
+      "width": 480,
+      "height": 933,
+      "feet_x": 247,
+      "stand_ref_px": 933,
+      "sheet": "minimax_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/minimax/full/dance_1.png",
+       "sprites_p3/minimax/full/dance_2.png",
+       "sprites_p3/minimax/full/dance_3.png",
+       "sprites_p3/minimax/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 367,
+      "height": 477,
+      "stand_ref_px": 477,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        -66,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/minimax/full/cheer_1.png",
+       "sprites_p3/minimax/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 376,
+      "height": 922,
+      "stand_ref_px": 901,
+      "offsets": [
+       [
+        0,
+        -145
+       ],
+       [
+        24,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/minimax/full/read_1.png",
+       "sprites_p3/minimax/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 215,
+      "height": 443,
+      "stand_ref_px": 525,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_t_readwb",
+      "seat_h": 150
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/minimax/full/whiteboard_1.png",
+       "sprites_p3/minimax/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 235,
+      "height": 525,
+      "stand_ref_px": 525,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -4,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/minimax/full/water_1.png",
+       "sprites_p3/minimax/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 450,
+      "height": 962,
+      "stand_ref_px": 962,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        40,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/minimax/chibi/sit_relax.png",
+      "width": 484,
+      "height": 993,
+      "feet_x": 236,
+      "stand_ref_px": 1045.3,
+      "sheet": "minimax_x_c_relax",
+      "seat_h": 240
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/minimax/chibi/dance_1.png",
+       "sprites_p3/minimax/chibi/dance_2.png",
+       "sprites_p3/minimax/chibi/dance_3.png",
+       "sprites_p3/minimax/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 388,
+      "height": 692,
+      "stand_ref_px": 691,
+      "offsets": [
+       [
+        0,
+        -1
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        -4,
+        -1
+       ],
+       [
+        -50,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/minimax/chibi/cheer_1.png",
+       "sprites_p3/minimax/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 333,
+      "height": 768,
+      "stand_ref_px": 768,
+      "offsets": [
+       [
+        0,
+        -51
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/minimax/chibi/whiteboard_1.png",
+       "sprites_p3/minimax/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 341,
+      "height": 768,
+      "stand_ref_px": 768,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -1,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/minimax/chibi/read_1.png",
+       "sprites_p3/minimax/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 345,
+      "height": 730,
+      "stand_ref_px": 730,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_c_readwater",
+      "seat_h": 168
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/minimax/chibi/water_1.png",
+       "sprites_p3/minimax/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 401,
+      "height": 730,
+      "stand_ref_px": 730,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        13,
+        0
+       ]
+      ],
+      "sheet": "minimax_x_c_readwater"
+     }
+    }
+   }
+  },
+  "grok": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/grok/full/sit_relax.png",
+      "width": 464,
+      "height": 774,
+      "feet_x": 192,
+      "stand_ref_px": 895,
+      "sheet": "grok_x_t_cheer",
+      "seat_h": 115
+     },
+     "apose_front": {
+      "file": "sprites_p3/grok/full/apose_front.png",
+      "width": 492,
+      "height": 943,
+      "feet_x": 271,
+      "stand_ref_px": 944,
+      "sheet": "grok_x_apose"
+     },
+     "apose_side_left": {
+      "file": "sprites_p3/grok/full/apose_side_left.png",
+      "width": 336,
+      "height": 943,
+      "feet_x": 114,
+      "stand_ref_px": 944,
+      "sheet": "grok_x_apose"
+     },
+     "apose_back": {
+      "file": "sprites_p3/grok/full/apose_back.png",
+      "width": 494,
+      "height": 944,
+      "feet_x": 267,
+      "stand_ref_px": 944,
+      "sheet": "grok_x_apose"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/grok/full/dance_1.png",
+       "sprites_p3/grok/full/dance_2.png",
+       "sprites_p3/grok/full/dance_3.png",
+       "sprites_p3/grok/full/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 379,
+      "height": 494,
+      "stand_ref_px": 494,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        22,
+        -6
+       ],
+       [
+        -12,
+        0
+       ],
+       [
+        -16,
+        0
+       ]
+      ],
+      "sheet": "grok_x_t_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/grok/full/cheer_1.png",
+       "sprites_p3/grok/full/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 472,
+      "height": 914,
+      "stand_ref_px": 895,
+      "offsets": [
+       [
+        0,
+        -80
+       ],
+       [
+        -2,
+        0
+       ]
+      ],
+      "sheet": "grok_x_t_cheer"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/grok/full/read_1.png",
+       "sprites_p3/grok/full/read_2.png"
+      ],
+      "fps": 6,
+      "width": 332,
+      "height": 443,
+      "stand_ref_px": 510,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "grok_x_t_readwb",
+      "seat_h": 84
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/grok/full/whiteboard_1.png",
+       "sprites_p3/grok/full/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 326,
+      "height": 510,
+      "stand_ref_px": 510,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        -5,
+        0
+       ]
+      ],
+      "sheet": "grok_x_t_readwb"
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/grok/full/water_1.png",
+       "sprites_p3/grok/full/water_2.png"
+      ],
+      "fps": 6,
+      "width": 654,
+      "height": 938,
+      "stand_ref_px": 938,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        71,
+        0
+       ]
+      ],
+      "sheet": "grok_x_t_water"
+     }
+    }
+   },
+   "chibi": {
+    "sprites": {
+     "sit_relax": {
+      "file": "sprites_p3/grok/chibi/sit_relax.png",
+      "width": 666,
+      "height": 988,
+      "feet_x": 332,
+      "stand_ref_px": 1040.0,
+      "sheet": "grok_x_c_relax"
+     }
+    },
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites_p3/grok/chibi/dance_1.png",
+       "sprites_p3/grok/chibi/dance_2.png",
+       "sprites_p3/grok/chibi/dance_3.png",
+       "sprites_p3/grok/chibi/dance_4.png"
+      ],
+      "fps": 8,
+      "width": 384,
+      "height": 619,
+      "stand_ref_px": 619,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        15,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "grok_x_c_dance"
+     },
+     "cheer": {
+      "frames": [
+       "sprites_p3/grok/chibi/cheer_1.png",
+       "sprites_p3/grok/chibi/cheer_2.png"
+      ],
+      "fps": 6,
+      "width": 368,
+      "height": 625,
+      "stand_ref_px": 618,
+      "offsets": [
+       [
+        0,
+        -63
+       ],
+       [
+        18,
+        0
+       ]
+      ],
+      "sheet": "grok_x_c_cheerwb"
+     },
+     "whiteboard": {
+      "frames": [
+       "sprites_p3/grok/chibi/whiteboard_1.png",
+       "sprites_p3/grok/chibi/whiteboard_2.png"
+      ],
+      "fps": 6,
+      "width": 354,
+      "height": 618,
+      "stand_ref_px": 618,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "sheet": "grok_x_c_cheerwb"
+     },
+     "read": {
+      "frames": [
+       "sprites_p3/grok/chibi/read_1.png",
+       "sprites_p3/grok/chibi/read_2.png"
+      ],
+      "fps": 6,
+      "width": 367,
+      "height": 630,
+      "stand_ref_px": 630,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ]
+      ],
+      "sheet": "grok_x_c_readwater",
+      "seat_h": 91
+     },
+     "water": {
+      "frames": [
+       "sprites_p3/grok/chibi/water_1.png",
+       "sprites_p3/grok/chibi/water_2.png"
+      ],
+      "fps": 6,
+      "width": 369,
+      "height": 630,
+      "stand_ref_px": 630,
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        -1
+       ]
+      ],
+      "sheet": "grok_x_c_readwater"
+     }
+    }
+   }
+  }
+ },
+ "rooms": {
+  "wood": {
+   "furniture": {
+    "aquarium": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/aquarium_front.png",
+      "width": 474,
+      "height": 565
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/aquarium_back.png",
+      "width": 476,
+      "height": 565
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/aquarium_side.png",
+      "width": 212,
+      "height": 564
+     }
+    },
+    "beanbag": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/beanbag_front.png",
+      "width": 451,
+      "height": 354
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/beanbag_back.png",
+      "width": 472,
+      "height": 352
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/beanbag_side.png",
+      "width": 452,
+      "height": 356
+     }
+    },
+    "side_table": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/side_table_front.png",
+      "width": 389,
+      "height": 530
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/side_table_back.png",
+      "width": 389,
+      "height": 530
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/side_table_side.png",
+      "width": 281,
+      "height": 532
+     }
+    },
+    "coat_rack": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/coat_rack_front.png",
+      "width": 295,
+      "height": 935
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/coat_rack_back.png",
+      "width": 291,
+      "height": 935
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/coat_rack_side.png",
+      "width": 205,
+      "height": 932
+     }
+    },
+    "big_plant": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/big_plant_front.png",
+      "width": 466,
+      "height": 868
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/big_plant_back.png",
+      "width": 494,
+      "height": 869
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/big_plant_side.png",
+      "width": 407,
+      "height": 871
+     }
+    },
+    "small_bookcase": {
+     "front": {
+      "file": "sprites_p3/rooms/wood/small_bookcase_front.png",
+      "width": 484,
+      "height": 555
+     },
+     "back": {
+      "file": "sprites_p3/rooms/wood/small_bookcase_back.png",
+      "width": 480,
+      "height": 555
+     },
+     "side": {
+      "file": "sprites_p3/rooms/wood/small_bookcase_side.png",
+      "width": 236,
+      "height": 554
+     }
+    }
+   }
+  },
+  "loft": {
+   "furniture": {
+    "aquarium": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/aquarium_front.png",
+      "width": 510,
+      "height": 649
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/aquarium_back.png",
+      "width": 510,
+      "height": 649
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/aquarium_side.png",
+      "width": 210,
+      "height": 649
+     }
+    },
+    "beanbag": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/beanbag_front.png",
+      "width": 451,
+      "height": 359
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/beanbag_back.png",
+      "width": 461,
+      "height": 350
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/beanbag_side.png",
+      "width": 457,
+      "height": 361
+     }
+    },
+    "side_table": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/side_table_front.png",
+      "width": 360,
+      "height": 541
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/side_table_back.png",
+      "width": 362,
+      "height": 541
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/side_table_side.png",
+      "width": 346,
+      "height": 541
+     }
+    },
+    "coat_rack": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/coat_rack_front.png",
+      "width": 270,
+      "height": 963
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/coat_rack_back.png",
+      "width": 264,
+      "height": 963
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/coat_rack_side.png",
+      "width": 245,
+      "height": 964
+     }
+    },
+    "big_plant": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/big_plant_front.png",
+      "width": 449,
+      "height": 816
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/big_plant_back.png",
+      "width": 454,
+      "height": 817
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/big_plant_side.png",
+      "width": 388,
+      "height": 817
+     }
+    },
+    "small_bookcase": {
+     "front": {
+      "file": "sprites_p3/rooms/loft/small_bookcase_front.png",
+      "width": 491,
+      "height": 512
+     },
+     "back": {
+      "file": "sprites_p3/rooms/loft/small_bookcase_back.png",
+      "width": 488,
+      "height": 512
+     },
+     "side": {
+      "file": "sprites_p3/rooms/loft/small_bookcase_side.png",
+      "width": 229,
+      "height": 512
+     }
+    }
+   }
+  },
+  "apartment": {
+   "furniture": {
+    "aquarium": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/aquarium_front.png",
+      "width": 455,
+      "height": 607
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/aquarium_back.png",
+      "width": 457,
+      "height": 607
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/aquarium_side.png",
+      "width": 194,
+      "height": 608
+     }
+    },
+    "beanbag": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/beanbag_front.png",
+      "width": 454,
+      "height": 353
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/beanbag_back.png",
+      "width": 473,
+      "height": 354
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/beanbag_side.png",
+      "width": 453,
+      "height": 370
+     }
+    },
+    "side_table": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/side_table_front.png",
+      "width": 348,
+      "height": 463
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/side_table_back.png",
+      "width": 349,
+      "height": 463
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/side_table_side.png",
+      "width": 288,
+      "height": 464
+     }
+    },
+    "coat_rack": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/coat_rack_front.png",
+      "width": 287,
+      "height": 972
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/coat_rack_back.png",
+      "width": 296,
+      "height": 972
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/coat_rack_side.png",
+      "width": 232,
+      "height": 972
+     }
+    },
+    "big_plant": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/big_plant_front.png",
+      "width": 410,
+      "height": 802
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/big_plant_back.png",
+      "width": 411,
+      "height": 802
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/big_plant_side.png",
+      "width": 350,
+      "height": 802
+     }
+    },
+    "small_bookcase": {
+     "front": {
+      "file": "sprites_p3/rooms/apartment/small_bookcase_front.png",
+      "width": 423,
+      "height": 464
+     },
+     "back": {
+      "file": "sprites_p3/rooms/apartment/small_bookcase_back.png",
+      "width": 411,
+      "height": 467
+     },
+     "side": {
+      "file": "sprites_p3/rooms/apartment/small_bookcase_side.png",
+      "width": 202,
+      "height": 463
+     }
+    }
+   }
+  },
+  "study": {
+   "furniture": {
+    "aquarium": {
+     "front": {
+      "file": "sprites_p3/rooms/study/aquarium_front.png",
+      "width": 479,
+      "height": 743
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/aquarium_back.png",
+      "width": 482,
+      "height": 744
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/aquarium_side.png",
+      "width": 240,
+      "height": 744
+     }
+    },
+    "beanbag": {
+     "front": {
+      "file": "sprites_p3/rooms/study/beanbag_front.png",
+      "width": 468,
+      "height": 375
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/beanbag_back.png",
+      "width": 482,
+      "height": 369
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/beanbag_side.png",
+      "width": 466,
+      "height": 381
+     }
+    },
+    "side_table": {
+     "front": {
+      "file": "sprites_p3/rooms/study/side_table_front.png",
+      "width": 374,
+      "height": 603
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/side_table_back.png",
+      "width": 369,
+      "height": 597
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/side_table_side.png",
+      "width": 331,
+      "height": 608
+     }
+    },
+    "coat_rack": {
+     "front": {
+      "file": "sprites_p3/rooms/study/coat_rack_front.png",
+      "width": 291,
+      "height": 950
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/coat_rack_back.png",
+      "width": 296,
+      "height": 950
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/coat_rack_side.png",
+      "width": 251,
+      "height": 953
+     }
+    },
+    "big_plant": {
+     "front": {
+      "file": "sprites_p3/rooms/study/big_plant_front.png",
+      "width": 455,
+      "height": 736
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/big_plant_back.png",
+      "width": 452,
+      "height": 737
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/big_plant_side.png",
+      "width": 397,
+      "height": 725
+     }
+    },
+    "small_bookcase": {
+     "front": {
+      "file": "sprites_p3/rooms/study/small_bookcase_front.png",
+      "width": 467,
+      "height": 703
+     },
+     "back": {
+      "file": "sprites_p3/rooms/study/small_bookcase_back.png",
+      "width": 466,
+      "height": 701
+     },
+     "side": {
+      "file": "sprites_p3/rooms/study/small_bookcase_side.png",
+      "width": 239,
+      "height": 703
+     }
+    }
+   }
+  }
+ },
+ "notes": [],
+ "pet": {
+  "name": "cat",
+  "sprites": {
+   "turn_front": {
+    "file": "sprites_p3/pet/turn_front.png",
+    "width": 278,
+    "height": 590
+   },
+   "turn_side_left": {
+    "file": "sprites_p3/pet/turn_side_left.png",
+    "width": 744,
+    "height": 589
+   },
+   "turn_back": {
+    "file": "sprites_p3/pet/turn_back.png",
+    "width": 288,
+    "height": 622
+   },
+   "sit_front": {
+    "file": "sprites_p3/pet/sit_front.png",
+    "width": 212,
+    "height": 457
+   },
+   "stretch": {
+    "file": "sprites_p3/pet/stretch.png",
+    "width": 448,
+    "height": 422
+   },
+   "sleep_1": {
+    "file": "sprites_p3/pet/sleep_1.png",
+    "width": 315,
+    "height": 253
+   },
+   "sleep_2": {
+    "file": "sprites_p3/pet/sleep_2.png",
+    "width": 310,
+    "height": 259
+   }
+  },
+  "loops": {
+   "walk_side": {
+    "frames": [
+     "sprites_p3/pet/walk_side_1.png",
+     "sprites_p3/pet/walk_side_2.png",
+     "sprites_p3/pet/walk_side_3.png",
+     "sprites_p3/pet/walk_side_4.png",
+     "sprites_p3/pet/walk_side_5.png",
+     "sprites_p3/pet/walk_side_6.png"
+    ],
+    "fps": 10,
+    "width": 452,
+    "height": 335,
+    "offsets": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      0
+     ]
+    ]
+   },
+   "sleep": {
+    "frames": [
+     "sprites_p3/pet/sleep_1.png",
+     "sprites_p3/pet/sleep_2.png"
+    ],
+    "fps": 2
+   }
+  }
+ },
+ "title": "title/title_art_v2.png"
+}

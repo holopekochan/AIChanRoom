@@ -1,0 +1,220 @@
+{
+  "characters": {
+    "claude": {
+      "chibi": "chars/claude/chibi.json",
+      "full": "chars/claude/full.json"
+    },
+    "deepseek": {
+      "chibi": "chars/deepseek/chibi.json",
+      "full": "chars/deepseek/full.json"
+    },
+    "doubao": {
+      "chibi": "chars/doubao/chibi.json",
+      "full": "chars/doubao/full.json"
+    },
+    "ernie": {
+      "chibi": "chars/ernie/chibi.json",
+      "full": "chars/ernie/full.json"
+    },
+    "gemini": {
+      "chibi": "chars/gemini/chibi.json",
+      "full": "chars/gemini/full.json"
+    },
+    "glm": {
+      "chibi": "chars/glm/chibi.json",
+      "full": "chars/glm/full.json"
+    },
+    "gpt": {
+      "chibi": "chars/gpt/chibi.json",
+      "full": "chars/gpt/full.json"
+    },
+    "grok": {
+      "chibi": "chars/grok/chibi.json",
+      "full": "chars/grok/full.json"
+    },
+    "kimi": {
+      "chibi": "chars/kimi/chibi.json",
+      "full": "chars/kimi/full.json"
+    },
+    "minimax": {
+      "chibi": "chars/minimax/chibi.json",
+      "full": "chars/minimax/full.json"
+    },
+    "qwen": {
+      "chibi": "chars/qwen/chibi.json",
+      "full": "chars/qwen/full.json"
+    },
+    "minimax_classic": {
+      "chibi": "chars/minimax_classic/chibi.json",
+      "full": "chars/minimax_classic/full.json"
+    }
+  },
+  "rooms": {
+    "apartment": {
+      "furniture": "furniture/apartment.json",
+      "day": "rooms/apartment_day.webp",
+      "night": "rooms/apartment_night.webp"
+    },
+    "loft": {
+      "furniture": "furniture/loft.json",
+      "day": "rooms/loft_day.webp",
+      "night": "rooms/loft_night.webp"
+    },
+    "study": {
+      "furniture": "furniture/study.json",
+      "day": "rooms/study_day.webp",
+      "night": "rooms/study_night.webp"
+    },
+    "wood": {
+      "furniture": "furniture/wood.json",
+      "day": "rooms/wood_day.webp",
+      "night": "rooms/wood_night.webp"
+    }
+  },
+  "portraits": {
+    "claude": {
+      "calm": "portraits/claude/calm.webp",
+      "giggle": "portraits/claude/giggle.webp",
+      "pout": "portraits/claude/pout.webp",
+      "serious": "portraits/claude/serious.webp",
+      "shy": "portraits/claude/shy.webp",
+      "smile": "portraits/claude/smile.webp",
+      "surprised": "portraits/claude/surprised.webp",
+      "upset": "portraits/claude/upset.webp"
+    },
+    "deepseek": {
+      "calm": "portraits/deepseek/calm.webp",
+      "giggle": "portraits/deepseek/giggle.webp",
+      "pout": "portraits/deepseek/pout.webp",
+      "serious": "portraits/deepseek/serious.webp",
+      "shy": "portraits/deepseek/shy.webp",
+      "smile": "portraits/deepseek/smile.webp",
+      "surprised": "portraits/deepseek/surprised.webp",
+      "upset": "portraits/deepseek/upset.webp"
+    },
+    "doubao": {
+      "calm": "portraits/doubao/calm.webp",
+      "giggle": "portraits/doubao/giggle.webp",
+      "pout": "portraits/doubao/pout.webp",
+      "serious": "portraits/doubao/serious.webp",
+      "shy": "portraits/doubao/shy.webp",
+      "smile": "portraits/doubao/smile.webp",
+      "surprised": "portraits/doubao/surprised.webp",
+      "upset": "portraits/doubao/upset.webp"
+    },
+    "ernie": {
+      "calm": "portraits/ernie/calm.webp",
+      "giggle": "portraits/ernie/giggle.webp",
+      "pout": "portraits/ernie/pout.webp",
+      "serious": "portraits/ernie/serious.webp",
+      "shy": "portraits/ernie/shy.webp",
+      "smile": "portraits/ernie/smile.webp",
+      "surprised": "portraits/ernie/surprised.webp",
+      "upset": "portraits/ernie/upset.webp"
+    },
+    "gemini": {
+      "calm": "portraits/gemini/calm.webp",
+      "giggle": "portraits/gemini/giggle.webp",
+      "pout": "portraits/gemini/pout.webp",
+      "serious": "portraits/gemini/serious.webp",
+      "shy": "portraits/gemini/shy.webp",
+      "smile": "portraits/gemini/smile.webp",
+      "surprised": "portraits/gemini/surprised.webp",
+      "upset": "portraits/gemini/upset.webp"
+    },
+    "glm": {
+      "calm": "portraits/glm/calm.webp",
+      "giggle": "portraits/glm/giggle.webp",
+      "pout": "portraits/glm/pout.webp",
+      "serious": "portraits/glm/serious.webp",
+      "shy": "portraits/glm/shy.webp",
+      "smile": "portraits/glm/smile.webp",
+      "surprised": "portraits/glm/surprised.webp",
+      "upset": "portraits/glm/upset.webp"
+    },
+    "gpt": {
+      "calm": "portraits/gpt/calm.webp",
+      "giggle": "portraits/gpt/giggle.webp",
+      "pout": "portraits/gpt/pout.webp",
+      "serious": "portraits/gpt/serious.webp",
+      "shy": "portraits/gpt/shy.webp",
+      "smile": "portraits/gpt/smile.webp",
+      "surprised": "portraits/gpt/surprised.webp",
+      "upset": "portraits/gpt/upset.webp"
+    },
+    "grok": {
+      "calm": "portraits/grok/calm.webp",
+      "giggle": "portraits/grok/giggle.webp",
+      "pout": "portraits/grok/pout.webp",
+      "serious": "portraits/grok/serious.webp",
+      "shy": "portraits/grok/shy.webp",
+      "smile": "portraits/grok/smile.webp",
+      "surprised": "portraits/grok/surprised.webp",
+      "upset": "portraits/grok/upset.webp"
+    },
+    "kimi": {
+      "calm": "portraits/kimi/calm.webp",
+      "giggle": "portraits/kimi/giggle.webp",
+      "pout": "portraits/kimi/pout.webp",
+      "serious": "portraits/kimi/serious.webp",
+      "shy": "portraits/kimi/shy.webp",
+      "smile": "portraits/kimi/smile.webp",
+      "surprised": "portraits/kimi/surprised.webp",
+      "upset": "portraits/kimi/upset.webp"
+    },
+    "minimax": {
+      "calm": "portraits/minimax/calm.webp",
+      "giggle": "portraits/minimax/giggle.webp",
+      "pout": "portraits/minimax/pout.webp",
+      "serious": "portraits/minimax/serious.webp",
+      "shy": "portraits/minimax/shy.webp",
+      "smile": "portraits/minimax/smile.webp",
+      "surprised": "portraits/minimax/surprised.webp",
+      "upset": "portraits/minimax/upset.webp"
+    },
+    "qwen": {
+      "calm": "portraits/qwen/calm.webp",
+      "giggle": "portraits/qwen/giggle.webp",
+      "pout": "portraits/qwen/pout.webp",
+      "serious": "portraits/qwen/serious.webp",
+      "shy": "portraits/qwen/shy.webp",
+      "smile": "portraits/qwen/smile.webp",
+      "surprised": "portraits/qwen/surprised.webp",
+      "upset": "portraits/qwen/upset.webp"
+    },
+    "minimax_classic": {
+      "calm": "portraits/minimax_classic/calm.webp",
+      "giggle": "portraits/minimax_classic/giggle.webp",
+      "pout": "portraits/minimax_classic/pout.webp",
+      "serious": "portraits/minimax_classic/serious.webp",
+      "shy": "portraits/minimax_classic/shy.webp",
+      "smile": "portraits/minimax_classic/smile.webp",
+      "surprised": "portraits/minimax_classic/surprised.webp",
+      "upset": "portraits/minimax_classic/upset.webp"
+    }
+  },
+  "title": "title.webp",
+  "pet": {
+    "cat": "chars/pet/cat.json",
+    "bunny": "chars/pet/bunny.json",
+    "shiba": "chars/pet/shiba.json",
+    "penguin": "chars/pet/penguin.json",
+    "fox": "chars/pet/fox.json"
+  },
+  "desk_fit": {
+    "chibi": {
+      "type_front_seat": 0.1836,
+      "type_side_seat": 0.1799,
+      "type_side_hand": 0.3408,
+      "type_side_hx": -0.2578,
+      "type_back_seat": 0.1869
+    },
+    "full": {
+      "type_front_seat": 0.1804,
+      "type_side_seat": 0.2059,
+      "type_side_hand": 0.3926,
+      "type_side_hx": -0.2249,
+      "type_back_seat": 0.1699
+    }
+  }
+}

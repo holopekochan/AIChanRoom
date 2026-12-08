@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1626" />
+    <meta name="description" content="A free, non-commercial cozy virtual room that visualizes your AI coding agents' live working status (Claude Code, Codex, Antigravity, and any MCP-compatible agent)." />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>AI-chan Room</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+      <div id="hud">
+        <div id="roster" class="roster"></div>
+        <div id="topright" class="topright"></div>
+        <div id="dock" class="dock"></div>
+        <div id="card" class="card" hidden></div>
+        <div id="edit-bar" class="edit-bar" hidden></div>
+        <aside id="chat" class="chat" hidden></aside>
+        <div id="meeting" class="modal" hidden></div>
+        <div id="settings" class="modal" hidden></div>
+        <div id="radio" class="modal" hidden></div>
+        <div id="break-overlay" class="modal" hidden></div>
+        <div id="music-bar" class="music-bar" hidden></div>
+        <div id="yt-dock" class="yt-dock" hidden></div>
+        <span id="ctx-anchor" class="menu-anchor" aria-hidden="true"></span>
+        <div id="ctx-menu" class="ctx-menu" popover="auto" role="menu"></div>
+        <div id="toasts" class="toasts"></div>
+      </div>
+      <div id="loading">
+        <img id="title-img" alt="" />
+        <div class="load-box">
+          <h1>AI-chan Room</h1>
+          <p class="sub">an unofficial fan game</p>
+          <div class="load-track"><div id="load-bar"></div></div>
+          <p id="load-msg">Loading…</p>
+          <button id="start-btn" class="btn primary big" disabled>Loading…</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

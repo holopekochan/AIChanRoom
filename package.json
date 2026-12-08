@@ -1,0 +1,23 @@
+{
+  "name": "ai-chan-room",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A free, non-commercial cozy virtual room that visualizes your AI coding agents' live working status (Claude Code, Codex, Antigravity, and any MCP-compatible agent).",
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "pack-assets": "python3 tools/pack_assets.py public/assets"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "pixi.js": "8.23.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

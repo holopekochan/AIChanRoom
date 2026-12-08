@@ -1,0 +1,376 @@
+{
+ "gpt": [
+  {
+   "file": "portraits/gpt/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/gpt/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/gpt/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/gpt/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/gpt/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/gpt/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/gpt/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/gpt/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "deepseek": [
+  {
+   "file": "portraits/deepseek/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/deepseek/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/deepseek/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/deepseek/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/deepseek/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/deepseek/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/deepseek/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/deepseek/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "gemini": [
+  {
+   "file": "portraits/gemini/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/gemini/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/gemini/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/gemini/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/gemini/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/gemini/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/gemini/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/gemini/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "claude": [
+  {
+   "file": "portraits/claude/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/claude/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/claude/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/claude/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/claude/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/claude/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/claude/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/claude/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "glm": [
+  {
+   "file": "portraits/glm/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/glm/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/glm/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/glm/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/glm/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/glm/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/glm/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/glm/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "ernie": [
+  {
+   "file": "portraits/ernie/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/ernie/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/ernie/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/ernie/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/ernie/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/ernie/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/ernie/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/ernie/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "qwen": [
+  {
+   "file": "portraits/qwen/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/qwen/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/qwen/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/qwen/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/qwen/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/qwen/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/qwen/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/qwen/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "kimi": [
+  {
+   "file": "portraits/kimi/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/kimi/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/kimi/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/kimi/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/kimi/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/kimi/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/kimi/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/kimi/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "doubao": [
+  {
+   "file": "portraits/doubao/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/doubao/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/doubao/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/doubao/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/doubao/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/doubao/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/doubao/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/doubao/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "minimax": [
+  {
+   "file": "portraits/minimax/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/minimax/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/minimax/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/minimax/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/minimax/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/minimax/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/minimax/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/minimax/upset.png",
+   "expression": "upset"
+  }
+ ],
+ "grok": [
+  {
+   "file": "portraits/grok/smile.png",
+   "expression": "smile"
+  },
+  {
+   "file": "portraits/grok/calm.png",
+   "expression": "calm"
+  },
+  {
+   "file": "portraits/grok/surprised.png",
+   "expression": "surprised"
+  },
+  {
+   "file": "portraits/grok/shy.png",
+   "expression": "shy"
+  },
+  {
+   "file": "portraits/grok/pout.png",
+   "expression": "pout"
+  },
+  {
+   "file": "portraits/grok/giggle.png",
+   "expression": "giggle"
+  },
+  {
+   "file": "portraits/grok/serious.png",
+   "expression": "serious"
+  },
+  {
+   "file": "portraits/grok/upset.png",
+   "expression": "upset"
+  }
+ ]
+}

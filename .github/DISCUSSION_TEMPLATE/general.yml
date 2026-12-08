@@ -1,0 +1,12 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Chat about **AI-chan Room** and the AI-chan characters. Be kind: this is a free, non-commercial fan project.
+        Bugs go to Issues, ideas to the Ideas category, and questions to Q&A.
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+    validations:
+      required: true

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "glm_t_seat",
+  "problem": "2 touching figure(s) split by a column cut"
+ },
+ {
+  "id": "glm_c_seat",
+  "problem": "sit_type_front seated/standing 0.97 > 0.9"
+ },
+ {
+  "id": "glm_c_seat",
+  "problem": "sit_type_back seated/standing 0.94 > 0.9"
+ },
+ {
+  "id": "glm_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.99 > 0.9"
+ },
+ {
+  "id": "ernie_t_static3",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "qwen_t_seat",
+  "problem": "sit_type_front seated/standing 0.83 > 0.81"
+ },
+ {
+  "id": "qwen_t_seat",
+  "problem": "sit_type_back seated/standing 0.82 > 0.81"
+ },
+ {
+  "id": "qwen_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.82 > 0.81"
+ },
+ {
+  "id": "qwen_c_seat",
+  "problem": "sit_type_front seated/standing 0.99 > 0.9"
+ },
+ {
+  "id": "qwen_c_seat",
+  "problem": "sit_type_back seated/standing 0.99 > 0.9"
+ },
+ {
+  "id": "qwen_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.99 > 0.9"
+ },
+ {
+  "id": "kimi_t_seat",
+  "problem": "sit_type_front seated/standing 0.83 > 0.81"
+ },
+ {
+  "id": "kimi_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "kimi_c_seat",
+  "problem": "sit_type_front seated/standing 0.97 > 0.9"
+ },
+ {
+  "id": "kimi_c_seat",
+  "problem": "sit_type_back seated/standing 0.97 > 0.9"
+ },
+ {
+  "id": "kimi_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.97 > 0.9"
+ },
+ {
+  "id": "doubao_t_seat",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "doubao_c_seat",
+  "problem": "sit_type_front seated/standing 0.94 > 0.9"
+ },
+ {
+  "id": "doubao_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.95 > 0.9"
+ },
+ {
+  "id": "doubao_c_static3",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "minimax_c_seat",
+  "problem": "sit_type_front seated/standing 0.94 > 0.9"
+ },
+ {
+  "id": "minimax_c_seat",
+  "problem": "sit_type_back seated/standing 0.94 > 0.9"
+ },
+ {
+  "id": "minimax_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.94 > 0.9"
+ },
+ {
+  "id": "minimax_t_typefront",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "grok_t_seat",
+  "problem": "sit_type_front seated/standing 0.82 > 0.81"
+ },
+ {
+  "id": "grok_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.82 > 0.81"
+ },
+ {
+  "id": "grok_c_seat",
+  "problem": "sit_type_front seated/standing 1.00 > 0.9"
+ },
+ {
+  "id": "grok_c_seat",
+  "problem": "sit_type_back seated/standing 0.99 > 0.9"
+ },
+ {
+  "id": "grok_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.99 > 0.9"
+ }
+]

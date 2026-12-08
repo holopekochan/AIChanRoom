@@ -1,0 +1,78 @@
+[
+ {
+  "id": "gpt_t_seat",
+  "problem": "sit_type_front seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "gpt_t_seat",
+  "problem": "sit_type_back seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "gpt_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "gpt_c_seat",
+  "problem": "sit_type_front seated/standing 0.96 > 0.9"
+ },
+ {
+  "id": "gpt_c_seat",
+  "problem": "sit_type_back seated/standing 0.96 > 0.9"
+ },
+ {
+  "id": "gpt_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.96 > 0.9"
+ },
+ {
+  "id": "gpt_c_typeback",
+  "problem": "sheet mirrored so the back ornaments sit on the side the tall back view shows"
+ },
+ {
+  "id": "claude_t_seat",
+  "problem": "sit_type_front seated/standing 0.83 > 0.81"
+ },
+ {
+  "id": "claude_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.83 > 0.81"
+ },
+ {
+  "id": "claude_t_typeback",
+  "problem": "hazy background removed in code"
+ },
+ {
+  "id": "gemini_t_seat",
+  "problem": "sit_type_front seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "gemini_t_seat",
+  "problem": "sit_type_back seated/standing 0.84 > 0.81"
+ },
+ {
+  "id": "gemini_t_seat",
+  "problem": "sit_type_side_left seated/standing 0.83 > 0.81"
+ },
+ {
+  "id": "gemini_c_seat",
+  "problem": "sit_type_front seated/standing 0.92 > 0.9"
+ },
+ {
+  "id": "gemini_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.92 > 0.9"
+ },
+ {
+  "id": "gemini_t_typeback",
+  "problem": "frame 1 has no magenta box"
+ },
+ {
+  "id": "deepseek_c_seat",
+  "problem": "sit_type_front seated/standing 0.96 > 0.9"
+ },
+ {
+  "id": "deepseek_c_seat",
+  "problem": "sit_type_back seated/standing 0.96 > 0.9"
+ },
+ {
+  "id": "deepseek_c_seat",
+  "problem": "sit_type_side_left seated/standing 0.97 > 0.9"
+ }
+]
