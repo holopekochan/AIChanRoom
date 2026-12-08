@@ -65,7 +65,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  style: "full",
+  style: "chibi",
   room: "wood",
   time: "auto",
   roster: [...MAIN_FOUR],
