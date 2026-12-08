@@ -1,0 +1,224 @@
+{
+ "characters": {
+  "claude": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/claude/full/sleep_lie_1.png",
+       "sprites/claude/full/sleep_lie_2.png",
+       "sprites/claude/full/sleep_lie_3.png",
+       "sprites/claude/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 463,
+      "height": 158,
+      "stand_ref_px": 543.5,
+      "floor_y": 158
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/deepseek/full/sleep_lie_1.png",
+       "sprites/deepseek/full/sleep_lie_2.png",
+       "sprites/deepseek/full/sleep_lie_3.png",
+       "sprites/deepseek/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 479,
+      "height": 164,
+      "stand_ref_px": 563.5,
+      "floor_y": 164
+     }
+    }
+   }
+  },
+  "doubao": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/doubao/full/sleep_lie_1.png",
+       "sprites/doubao/full/sleep_lie_2.png",
+       "sprites/doubao/full/sleep_lie_3.png",
+       "sprites/doubao/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 468,
+      "height": 161,
+      "stand_ref_px": 543.5,
+      "floor_y": 161
+     }
+    }
+   }
+  },
+  "gemini": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/gemini/full/sleep_lie_1.png",
+       "sprites/gemini/full/sleep_lie_2.png",
+       "sprites/gemini/full/sleep_lie_3.png",
+       "sprites/gemini/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 456,
+      "height": 177,
+      "stand_ref_px": 535.3,
+      "floor_y": 177
+     }
+    }
+   }
+  },
+  "glm": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/glm/full/sleep_lie_1.png",
+       "sprites/glm/full/sleep_lie_2.png",
+       "sprites/glm/full/sleep_lie_3.png",
+       "sprites/glm/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 480,
+      "height": 154,
+      "stand_ref_px": 563.5,
+      "floor_y": 154
+     }
+    }
+   }
+  },
+  "gpt": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/gpt/full/sleep_lie_1.png",
+       "sprites/gpt/full/sleep_lie_2.png",
+       "sprites/gpt/full/sleep_lie_3.png",
+       "sprites/gpt/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 508,
+      "height": 179,
+      "stand_ref_px": 578.8,
+      "floor_y": 179
+     }
+    }
+   }
+  },
+  "grok": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/grok/full/sleep_lie_1.png",
+       "sprites/grok/full/sleep_lie_2.png",
+       "sprites/grok/full/sleep_lie_3.png",
+       "sprites/grok/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 480,
+      "height": 151,
+      "stand_ref_px": 554.1,
+      "floor_y": 151
+     }
+    }
+   }
+  },
+  "kimi": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/kimi/full/sleep_lie_1.png",
+       "sprites/kimi/full/sleep_lie_2.png",
+       "sprites/kimi/full/sleep_lie_3.png",
+       "sprites/kimi/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 505,
+      "height": 161,
+      "stand_ref_px": 551.8,
+      "floor_y": 161
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/minimax/full/sleep_lie_1.png",
+       "sprites/minimax/full/sleep_lie_2.png",
+       "sprites/minimax/full/sleep_lie_3.png",
+       "sprites/minimax/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 473,
+      "height": 203,
+      "stand_ref_px": 543.5,
+      "floor_y": 203
+     }
+    }
+   }
+  },
+  "minimax_classic": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/minimax_classic/full/sleep_lie_1.png",
+       "sprites/minimax_classic/full/sleep_lie_2.png",
+       "sprites/minimax_classic/full/sleep_lie_3.png",
+       "sprites/minimax_classic/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 473,
+      "height": 166,
+      "stand_ref_px": 552.9,
+      "floor_y": 166
+     }
+    }
+   }
+  },
+  "qwen": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/qwen/full/sleep_lie_1.png",
+       "sprites/qwen/full/sleep_lie_2.png",
+       "sprites/qwen/full/sleep_lie_3.png",
+       "sprites/qwen/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 461,
+      "height": 170,
+      "stand_ref_px": 541.2,
+      "floor_y": 170
+     }
+    }
+   }
+  }
+ }
+}
