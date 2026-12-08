@@ -273,8 +273,11 @@ export class Actor {
     return this.frame();
   }
 
+  /** Poses drawn at a different size from the standing pose, scaled so the head matches the standing one. */
+  poseScale: Record<string, number> = {};
+
   scale() {
-    return (this.env.heightAt(this.y) / this.sheet.stand) * this.scaleMul;
+    return (this.env.heightAt(this.y) / this.sheet.stand) * this.scaleMul * (this.poseScale[this.poseName] ?? 1);
   }
 
   /** height of the sprite top above the floor point, in world px */

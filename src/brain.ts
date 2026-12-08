@@ -532,7 +532,7 @@ export class Brain {
       [working ? 8 : 0, () => this.peek()],
       [3, () => this.showAndTell()],
       [w.canStartMusic() ? 3 : 0, () => this.playMusic()],
-      [this.w.isNight() ? 14 : 5, () => this.takeNap()],
+      [this.freeSpots(["sleep", "relax"]).length ? (this.w.isNight() ? 14 : 5) : 0, () => this.takeNap()],
     ];
     if (w.cat) opts.push([5, () => this.petCat()]);
     const total = opts.reduce((s, o) => s + Math.max(0, o[0]), 0);
@@ -995,29 +995,45 @@ export class Brain {
     this.interrupt(this.takeNap(true), "nap");
   }
 
-  /** Nap on a bed, nap mat, sofa/beanbag, or curl up on the floor with floating Zzz. */
+  /** Nap on a bed, nap mat or sofa/beanbag with floating Zzz; never on the floor. */
   private *takeNap(force = false): Co {
     const sleepPose = this.a.has("sleep") ? "sleep" : this.a.has("sleepy") ? "sleepy" : null;
     if (!sleepPose) return yield* this.fidget();
     const beds = this.freeSpots(["sleep"]);
     const sofas = this.freeSpots(["relax"]);
-    const choice = beds.length ? pick(beds) : sofas.length ? pick(sofas) : null;
-    if (choice) {
+    // beds first, then sofas; a piece blocked in by other furniture is reached from its ends, or skipped
+    const order = [...beds.sort(() => Math.random() - 0.5), ...sofas.sort(() => Math.random() - 0.5)];
+    for (const choice of order) {
       const { f, s } = choice;
+      if (s.taken) continue;
+      const fl = this.w.floor;
+      const fy = f.data.y;
+      const ppm = fl.ppm(fy);
+      const footY = Math.min(fl.walkBottom, fy + 8);
+      const tries: [number, number][] = [
+        [s.x, footY],
+        fl.clamp(f.bounds.x0 - 0.3 * ppm, Math.min(fl.walkBottom, fy + 6)),
+        fl.clamp(f.bounds.x1 + 0.3 * ppm, Math.min(fl.walkBottom, fy + 6)),
+      ];
+      // when other furniture hems it in, stand at the nearest reachable point next to it (within about a metre)
+      for (let r = 0.35; r <= 1.2; r += 0.2)
+        for (let k = 0; k < 8; k++) {
+          const ang = (k / 8) * Math.PI * 2;
+          tries.push(fl.clamp(s.x + Math.cos(ang) * r * ppm, fy + 6 + Math.abs(Math.sin(ang)) * r * ppm * 0.7));
+        }
+      const reach = tries.find(([px, py]) => this.w.nav.freeAt(px, py) && !!this.w.path(this.a.x, this.a.y, px, py));
+      if (!reach) continue;
       this.claim(s);
       try {
-        const fl = this.w.floor;
-        const fy = f.data.y;
-        const footY = Math.min(fl.walkBottom, fy + 8);
-        const ok = yield* this.walk(s.x, footY, "front");
-        if (!ok) return;
+        const ok = yield* this.walk(reach[0], reach[1], "front");
+        if (!ok) continue;
         this.a.setPose(sleepPose, { mirror: s.face === "left" });
         const H = this.a.env.heightAt(this.a.y);
         const seatPx = s.seatPx ?? 0;
         const sx0 = this.a.x;
         const sy0 = this.a.y;
         const tx = f.type.startsWith("bed") || f.type === "mat" ? f.data.x : s.x;
-        const ty = f.type.startsWith("bed") || f.type === "mat" ? fy : sy0;
+        const ty = f.type.startsWith("bed") || f.type === "mat" ? fy : Math.min(sy0, footY);
         const lift = this.c.wheelchair
           ? 0
           : f.type === "mat"
@@ -1073,26 +1089,9 @@ export class Brain {
       }
       return;
     }
-    // Nap right on a roomy floor spot
-    const p = this.roomyPoint(2.5);
-    if (p) {
-      const ok = yield* this.walk(p[0], p[1], "front");
-      if (!ok) return;
-    }
-    this.a.setPose(sleepPose, { mirror: false });
-    this.say("Zzz…", 2.2);
-    const dur = (force ? rand(20, 36) : rand(15, 28)) * this.activityMul();
-    let el = 0;
-    let zt = 0.6;
-    while (el < dur) {
-      const dt = yield;
-      el += dt;
-      zt -= dt;
-      if (zt <= 0) {
-        zt = rand(1.1, 1.8);
-        this.w.fx.zzz(this.a.x + 12, this.a.headY() - 4);
-      }
-    }
+    // Nobody sleeps on the floor: with no free bed or sofa, just a yawn (or a line when asked to nap)
+    if (force) this.say("No free bed or sofa…", 2.2);
+    if (this.a.has("sleepy")) yield* this.pose("sleepy", 1.8, { line: force ? undefined : actionLine("yawn") });
     this.standPose("front");
   }
 
