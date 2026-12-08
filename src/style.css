@@ -631,6 +631,7 @@ body.chat-open .card {
 .modal-card textarea,
 .modal-card input[type="text"],
 .modal-card input[type="password"],
+.modal-card input[type="number"],
 .modal-card select {
   width: 100%;
   border: 1.5px solid var(--line);
@@ -645,6 +646,15 @@ body.chat-open .card {
 .modal-card textarea:focus,
 .modal-card input:focus {
   border-color: var(--accent);
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 .picks {
   display: flex;
@@ -2064,4 +2074,123 @@ body.chat-open .card {
   color: var(--accent);
   line-height: 1.1;
   padding: 8px 0 4px;
+}
+.seg-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: text;
+  transition: background 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.seg-custom.on,
+.seg-custom:focus-within {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(34, 20, 68, 0.12);
+}
+.seg-custom .seg-num-input {
+  width: 36px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  padding: 2px 2px !important;
+  background: transparent !important;
+  font: inherit !important;
+  font-weight: 800 !important;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+}
+.seg-unit {
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+
+/* ---------------------------------------------------------------- furniture picker popover */
+.furn-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.12), rgba(255, 122, 182, 0.12));
+  border: 1.5px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  font-weight: 800;
+}
+.furn-add-btn:hover {
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(255, 122, 182, 0.2));
+}
+.furn-caret {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.furn-menu {
+  margin: 0;
+  inset: auto;
+  padding: 12px;
+  width: min(340px, calc(100vw - 20px));
+  max-height: min(420px, calc(100vh - 110px));
+  overflow-y: auto;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: 22px;
+  background: rgba(255, 253, 255, 0.97);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(24, 16, 48, 0.28);
+  color: var(--ink);
+  font: inherit;
+  z-index: 45;
+  animation: ctxPop 0.14s ease-out;
+}
+.furn-menu:not(:popover-open):not([hidden]) {
+  position: fixed;
+}
+.furn-head {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  padding: 0 4px 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.furn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.furn-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.furn-item:hover,
+.furn-item:focus-visible {
+  border-color: var(--accent);
+  background: rgba(124, 92, 255, 0.09);
+  transform: translateY(-1px);
+  outline: none;
+}
+.furn-item:active {
+  transform: scale(0.97);
+}
+.furn-ico {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.furn-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
