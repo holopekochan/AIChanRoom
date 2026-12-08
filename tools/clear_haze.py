@@ -4,7 +4,7 @@ A pixel is haze when it is light, nearly grey and partly transparent (alpha < 20
 or almost invisible (alpha < 40), AND it touches the transparent outside through
 other haze pixels. Light parts inside a drawing (white hair, veils) are kept.
 
-usage: python tools/clear_haze.py [char ...]   (default: every character)
+usage: python tools/clear_haze.py [char or char/style ...]   (default: every character)
 """
 import glob, json, sys
 from collections import deque
@@ -28,17 +28,21 @@ def haze_mask(a):
 
 chars = sys.argv[1:] or sorted({p.split('/')[-2] for p in glob.glob('public/assets/chars/*/*.json')})
 for c in chars:
-    for jf in sorted(glob.glob(f'public/assets/chars/{c}/*.json')):
+    c, _, style = c.partition('/')
+    for jf in sorted(glob.glob(f'public/assets/chars/{c}/{style or "*"}.json')):
         j = json.load(open(jf))
         if 'pages' not in j: continue
         d = jf.rsplit('/', 1)[0]
         pages = [np.array(Image.open(f'{d}/{p}').convert('RGBA')) for p in j['pages']]
+        touched = set()
         n = 0
         for fr in j['frames'].values():
             pg, x, y, w, h = fr[:5]
             a = pages[pg][y:y + h, x:x + w]
             m = haze_mask(a); n += int(m.sum())
+            if m.any(): touched.add(pg)
             a[..., 3][m] = 0
-        for p, arr in zip(j['pages'], pages):
+        for i, (p, arr) in enumerate(zip(j['pages'], pages)):
+            if i not in touched: continue
             Image.fromarray(arr).save(f'{d}/{p}', quality=92, method=6, alpha_quality=100)
         print(jf, 'cleared', n)
