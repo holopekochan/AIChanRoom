@@ -1,8 +1,9 @@
 """Clear the pale haze left around character drawings by background removal.
 
-A pixel is haze when it is light, nearly grey and partly transparent (alpha < 200),
-or almost invisible (alpha < 40), AND it touches the transparent outside through
-other haze pixels. Light parts inside a drawing (white hair, veils) are kept.
+A pixel is haze when it is partly transparent (alpha < 190, or a light grey with
+alpha < 235) AND it touches the transparent outside through other haze pixels.
+Opaque or inner parts of a drawing are kept. GPT-chan keeps her see-through veil
+and wings: for her only light grey haze is cleared.
 
 usage: python tools/clear_haze.py [char or char/style ...]   (default: every character)
 """
@@ -11,10 +12,13 @@ from collections import deque
 import numpy as np
 from PIL import Image
 
-def haze_mask(a):
+def haze_mask(a, strong=True):
     rgb = a[..., :3].astype(int); al = a[..., 3].astype(int)
     sat = rgb.max(-1) - rgb.min(-1); val = rgb.min(-1)
-    cand = ((al < 200) & (sat < 45) & (val > 150)) | ((al > 0) & (al < 40))
+    cand = ((al < 235) & (sat < 45) & (val > 150)) | ((al > 0) & (al < 40))
+    if strong:
+        # the soft shadowy glow (any colour) that fades out from the outline
+        cand |= (al > 0) & (al < 190)
     h, w = al.shape
     seen = al == 0
     out = np.zeros((h, w), bool)
@@ -39,7 +43,7 @@ for c in chars:
         for fr in j['frames'].values():
             pg, x, y, w, h = fr[:5]
             a = pages[pg][y:y + h, x:x + w]
-            m = haze_mask(a); n += int(m.sum())
+            m = haze_mask(a, strong=(c != 'gpt')); n += int(m.sum())
             if m.any(): touched.add(pg)
             a[..., 3][m] = 0
         for i, (p, arr) in enumerate(zip(j['pages'], pages)):

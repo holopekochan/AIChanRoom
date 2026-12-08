@@ -1019,7 +1019,7 @@ export class Brain {
     this.interrupt(this.takeNap(true), "nap");
   }
 
-  /** ERNIE: park the wheelchair beside a free bed, lie down on it, then get back in the chair. False if no bed can be reached. */
+  /** Lie down along a free bed (ERNIE parks her wheelchair beside it first), then get up again. False if no bed can be reached. */
   private *napInBed(force: boolean): Co<boolean> {
     const beds = this.freeSpots(["sleep"])
       .filter(({ f }) => f.type.startsWith("bed"))
@@ -1049,7 +1049,7 @@ export class Brain {
         const ok = yield* this.walk(px, py, leftOfBed ? "right" : "left");
         if (!ok || s.taken !== this.a.id) continue;
         // the empty chair stays where she parked it, seen from the side and facing the bed
-        this.a.showProp("chair_empty_side", px, py, leftOfBed);
+        if (this.c.wheelchair) this.a.showProp("chair_empty_side", px, py, leftOfBed);
         const H = this.a.env.heightAt(fy);
         const seatPx = s.seatPx ?? 0;
         const lift = Math.max(0, Math.min(0.32 * H, seatPx * (side ? 0.62 : 0.5)));
@@ -1153,6 +1153,8 @@ export class Brain {
       this.standPose("front");
       return;
     }
+    // a character with a lying-down drawing lies along a bed; the curled-up nap is for sofas (and beds otherwise)
+    if (this.a.has("sleep_lie") && (yield* this.napInBed(force))) return;
     const beds = this.freeSpots(["sleep"]);
     const sofas = this.freeSpots(["relax"]);
     // beds first, then sofas; a piece blocked in by other furniture is reached from its ends, or skipped
