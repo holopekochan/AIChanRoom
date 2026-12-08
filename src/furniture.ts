@@ -61,6 +61,8 @@ export interface Seat {
   mirror: boolean;
   seatPx: number; // seat height in px the figure should sit at
   topPx: number; // table-top height in px (where the keyboard is)
+  /** side desks: x where the typing fingertips should land (on the keyboard) */
+  handX?: number;
   approach: [number, number];
   /** set by the game when no free floor leads to the chair */
   off?: boolean;
@@ -197,7 +199,7 @@ export class Furniture {
         this.screen = new ScreenFx(ds, dv, true);
         this.sprites.push(this.screen.g);
       }
-      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
+      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, handX: hx, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
       const xa = Math.min(tableX - tW / 2, chairX - chairW / 2);
       const xb = Math.max(tableX + tW / 2, chairX + chairW / 2);
       this.footprint.push({ x0: xa, x1: xb, y0: y - depthPx, y1: y + 6 });

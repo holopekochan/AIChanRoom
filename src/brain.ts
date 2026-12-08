@@ -7,6 +7,7 @@ import type { Furniture, Spot } from "./furniture";
 import type { Floor, NavGrid } from "./room";
 import type { Settings } from "./store";
 import type { Task } from "./tasks";
+import { SIDE_TYPE_HANDS_FULL } from "./handfit";
 
 type Co<R = boolean | void> = Generator<void, R, number>;
 
@@ -368,11 +369,25 @@ export class Brain {
     return Math.random() < 0.8 ? idleLineFor(this.a.id) : actionLine("generic");
   }
 
+  /** measured resting hand of a tall character's side typing drawing, if known */
+  private sideHands(st: { pose: string }): [number, number] | null {
+    if (st.pose !== "type_side" || this.c.wheelchair || this.isChibi() || !this.a.has("type_side")) return null;
+    const skin = (this.a as Actor & { skin?: string }).skin;
+    const id = this.a.id === "minimax" && skin === "classic" ? "minimax_classic" : this.a.id;
+    return SIDE_TYPE_HANDS_FULL[id] ?? null;
+  }
+
   seatLift(desk: Furniture) {
     const st = desk.seat!;
     if (this.c.wheelchair) return 0;
     const H = this.a.env.heightAt(st.y);
     const chibi = this.isChibi();
+    const hands = this.sideHands(st);
+    if (hands) {
+      // rest the lower hand on the table top, whatever the drawing's seat says
+      const s = (H / this.a.sheet.stand) * this.a.scaleMul;
+      return Math.max(-0.02 * H, Math.min(0.13 * H, st.topPx + 0.004 * H - hands[0] * s));
+    }
     const pose = this.a.sheet.poses[this.a.has(st.pose) ? st.pose : "type_side"];
     const f = pose?.frames[0];
     if (!f) return 0;
@@ -404,7 +419,15 @@ export class Brain {
     // walk the last steps beside the chair, then sit down into it
     const ppm = this.w.floor.ppm(st.y);
     const H = this.a.env.heightAt(st.y);
-    const targetX = this.c.wheelchair && st.pose === "type_side" ? st.x + (st.mirror ? -1 : 1) * 0.05 * H : st.x;
+    const hands = this.sideHands(st);
+    const dir = st.mirror ? -1 : 1;
+    // slide along the chair so this drawing's fingertips land on the keyboard
+    const targetX =
+      this.c.wheelchair && st.pose === "type_side"
+        ? st.x + dir * 0.05 * H
+        : hands && st.handX != null
+          ? st.handX - dir * hands[1] * (H / this.a.sheet.stand) * this.a.scaleMul
+          : st.x;
     const targetY = this.c.wheelchair ? st.y + (st.pose === "type_back" ? 0.04 * ppm : st.pose === "type_front" ? -0.025 * ppm : 0) : st.y;
     const dx = ax - targetX;
     const dy = ay - targetY;
