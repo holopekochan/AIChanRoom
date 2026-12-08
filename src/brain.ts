@@ -1155,7 +1155,8 @@ export class Brain {
     }
     // a character with a lying-down drawing lies along a bed; the curled-up nap is for sofas (and beds otherwise)
     if (this.a.has("sleep_lie") && (yield* this.napInBed(force))) return;
-    const beds = this.freeSpots(["sleep"]);
+    // with a lying drawing, never curl up on a bed: if no bed could be reached, only sofas are left
+    const beds = this.a.has("sleep_lie") ? [] : this.freeSpots(["sleep"]);
     const sofas = this.freeSpots(["relax"]);
     // beds first, then sofas; a piece blocked in by other furniture is reached from its ends, or skipped
     const order = [...beds.sort(() => Math.random() - 0.5), ...sofas.sort(() => Math.random() - 0.5)];

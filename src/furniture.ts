@@ -319,7 +319,7 @@ export class Furniture {
     const isMat = this.type === "mat";
     let hPx = sp.h * tallCrest * ppm * fs;
     if (side && (isBed || isMat)) {
-      const targetSideW = (isMat ? 1.35 : 1.65) * ppm * fs;
+      const targetSideW = (isMat ? 1.35 : 1.95) * ppm * fs;
       hPx = Math.min(hPx, targetSideW * (f.h / Math.max(1, f.w)));
     }
     const s = this.place(f, x, y, hPx, mirror, y);
