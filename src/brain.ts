@@ -1054,11 +1054,13 @@ export class Brain {
         if (this.c.wheelchair) this.a.showProp("chair_empty_side", px, py, leftOfBed);
         const H = this.a.env.heightAt(fy);
         const seatPx = s.seatPx ?? 0;
-        const lift = Math.max(0, Math.min(0.32 * H, seatPx * (side ? 0.62 : 0.5)));
+        // lie on top of the mattress: her lowest point rests on its top front edge (seat height), sunk in just a little
+        const backPx = (side ? 0.12 : 0.3) * ppm * 0.7;
+        const lift = Math.max(0, Math.min(0.45 * H, seatPx - backPx - 0.015 * H));
         // head toward the pillow end: lying drawings have the head on the left
         const headLeft = rot === 3 ? false : rot === 1 ? true : leftOfBed;
         const tx = f.data.x + (side ? 0 : (headLeft ? 1 : -1) * 0.04 * ppm);
-        const ty = fy - (side ? 0.12 : 0.3) * ppm * 0.7;
+        const ty = fy - backPx;
         const zBias = Math.max(0, fy + 6 - ty);
         this.a.setPose("sleep_lie", { mirror: !headLeft });
         // a bed seen from its foot or head end is narrower than she is long: fit her across the mattress
