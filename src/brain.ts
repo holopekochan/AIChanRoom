@@ -1023,7 +1023,8 @@ export class Brain {
   /** Lie down along a free bed (ERNIE parks her wheelchair beside it first), then get up again. False if no bed can be reached. */
   private *napInBed(force: boolean): Co<boolean> {
     const beds = this.freeSpots(["sleep"])
-      .filter(({ f }) => f.type.startsWith("bed"))
+      // the lying drawings are side views: they only fit a bed turned sideways (seen along its length)
+      .filter(({ f }) => f.type.startsWith("bed") && (f.data.rot === 1 || f.data.rot === 3))
       .sort(() => Math.random() - 0.5);
     const fl = this.w.floor;
     for (const { f, s } of beds) {
