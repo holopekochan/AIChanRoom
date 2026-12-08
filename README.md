@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icon.png" width="128" height="128" alt="AI-chan Room icon" />
+<img src="docs/readme_icon.png" width="128" height="128" alt="AI-chan Room icon" />
 
 # AI-chan Room
 
@@ -16,7 +16,7 @@ A free, non-commercial cozy virtual room that visualizes your AI coding agents' 
 
 <br />
 
-<img src="public/assets/title.webp" width="90%" alt="AI-chan Room showcase" />
+<img src="docs/readme_title.webp" width="90%" alt="AI-chan Room showcase" />
 
 </div>
 

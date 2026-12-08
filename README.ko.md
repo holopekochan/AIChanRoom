@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icon.png" width="128" height="128" alt="AI-chan Room 아이콘" />
+<img src="docs/readme_icon.png" width="128" height="128" alt="AI-chan Room 아이콘" />
 
 # AI-chan Room (AI 짱의 방)
 
@@ -16,7 +16,7 @@ Claude Code, Codex, Antigravity 및 모든 MCP 호환 AI 코딩 에이전트의 
 
 <br />
 
-<img src="public/assets/title.webp" width="90%" alt="AI-chan Room 프리뷰" />
+<img src="docs/readme_title.webp" width="90%" alt="AI-chan Room 프리뷰" />
 
 </div>
 
