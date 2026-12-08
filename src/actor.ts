@@ -273,6 +273,29 @@ export class Actor {
     return this.frame();
   }
 
+  /** a still drawing of hers left on the floor at (x, y), e.g. ERNIE's empty wheelchair parked beside a bed */
+  prop: Sprite | null = null;
+  showProp(pose: string, x: number, y: number, mirror = false) {
+    const f = this.sheet.poses[pose]?.frames[0];
+    const parent = this.root.parent;
+    if (!f || !parent) return;
+    this.hideProp();
+    const sp = new Sprite(f.tex);
+    sp.anchor.set(f.ax / f.w, f.ay / f.h);
+    const k = (this.env.heightAt(y) / this.sheet.stand) * this.scaleMul;
+    sp.scale.set(mirror ? -k : k, k);
+    sp.position.set(x, y);
+    sp.zIndex = y;
+    sp.eventMode = "none";
+    sp.alpha = 0;
+    parent.addChild(sp);
+    this.prop = sp;
+  }
+  hideProp() {
+    this.prop?.destroy();
+    this.prop = null;
+  }
+
   /** Poses drawn at a different size from the standing pose, scaled so the head matches the standing one. */
   poseScale: Record<string, number> = {};
 

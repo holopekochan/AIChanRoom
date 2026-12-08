@@ -154,6 +154,7 @@ export class Brain {
     this.leavePartner();
     this.a.lift = 0;
     this.a.zBias = 0;
+    this.a.hideProp();
     this.a.visible = true;
     this.away = false;
     this.standPose("front");
@@ -1018,12 +1019,123 @@ export class Brain {
     this.interrupt(this.takeNap(true), "nap");
   }
 
+  /** ERNIE: park the wheelchair beside a free bed, lie down on it, then get back in the chair. False if no bed can be reached. */
+  private *napInBed(force: boolean): Co<boolean> {
+    const beds = this.freeSpots(["sleep"])
+      .filter(({ f }) => f.type.startsWith("bed"))
+      .sort(() => Math.random() - 0.5);
+    const fl = this.w.floor;
+    for (const { f, s } of beds) {
+      if (s.taken) continue;
+      const rot = f.data.rot;
+      const side = rot === 1 || rot === 3;
+      const fy = f.data.y;
+      const ppm = fl.ppm(fy);
+      const b = f.bounds;
+      const midY = Math.min(fl.walkBottom, fy + 6);
+      // park at either end of the bed (side view) or beside it (front/back view), close enough to slide across
+      const ends: [number, number, boolean][] = [];
+      for (const yy of [midY, Math.min(fl.walkBottom, fy + 0.3 * ppm * 0.7)])
+        for (const d of [0.32, 0.5, 0.7]) {
+          ends.push([...fl.clamp(b.x0 - d * ppm, yy), true] as [number, number, boolean]);
+          ends.push([...fl.clamp(b.x1 + d * ppm, yy), false] as [number, number, boolean]);
+        }
+      if (!side) ends.sort(() => Math.random() - 0.5);
+      const reach = ends.find(([px, py]) => this.w.nav.freeAt(px, py) && !!this.w.path(this.a.x, this.a.y, px, py));
+      if (!reach) continue;
+      const [px, py, leftOfBed] = reach;
+      this.claim(s);
+      try {
+        const ok = yield* this.walk(px, py, leftOfBed ? "right" : "left");
+        if (!ok || s.taken !== this.a.id) continue;
+        // the empty chair stays where she parked it, seen from the side and facing the bed
+        this.a.showProp("chair_empty_side", px, py, leftOfBed);
+        const H = this.a.env.heightAt(fy);
+        const seatPx = s.seatPx ?? 0;
+        const lift = Math.max(0, Math.min(0.32 * H, seatPx * (side ? 0.62 : 0.5)));
+        // head toward the pillow end: lying drawings have the head on the left
+        const headLeft = rot === 3 ? false : rot === 1 ? true : leftOfBed;
+        const tx = f.data.x + (side ? 0 : (headLeft ? 1 : -1) * 0.04 * ppm);
+        const ty = fy - (side ? 0.12 : 0.3) * ppm * 0.7;
+        const zBias = Math.max(0, fy + 6 - ty);
+        this.a.setPose("sleep_lie", { mirror: !headLeft });
+        // a bed seen from its foot or head end is narrower than she is long: fit her across the mattress
+        const lieW = (this.a.currentFrame?.w ?? 0) * (this.a.env.heightAt(ty) / this.a.sheet.stand) * this.a.scaleMul;
+        const bedW = b.x1 - b.x0;
+        if (!side && lieW > 0) this.a.poseScale = { ...this.a.poseScale, sleep_lie: Math.min(1, (bedW * 0.98) / lieW) };
+        const sx0 = this.a.x;
+        const sy0 = this.a.y;
+        let t = 0;
+        while (t < 0.45) {
+          t += yield;
+          const e = Math.min(1, t / 0.45);
+          const k = e * e * (3 - 2 * e);
+          this.a.x = sx0 + (tx - sx0) * k;
+          this.a.y = sy0 + (ty - sy0) * k;
+          this.a.lift = lift * k;
+          this.a.zBias = zBias * k;
+          if (this.a.prop) this.a.prop.alpha = e;
+        }
+        this.a.x = tx;
+        this.a.y = ty;
+        this.a.lift = lift;
+        this.a.zBias = zBias;
+        if (this.a.prop) this.a.prop.alpha = 1;
+        this.a.snapDepth();
+        this.say("Zzz…", 2.2);
+        const dur = (force ? rand(24, 42) : rand(18, 34)) * this.activityMul();
+        let el = 0;
+        let zt = 0.6;
+        while (el < dur) {
+          const dt = yield;
+          el += dt;
+          zt -= dt;
+          if (zt <= 0) {
+            zt = rand(1.1, 1.8);
+            this.w.fx.zzz(this.a.x + (headLeft ? -0.25 : 0.25) * H, this.a.y - this.a.lift - 0.2 * H);
+          }
+        }
+        // back into the chair
+        this.standPose(leftOfBed ? "right" : "left");
+        t = 0;
+        while (t < 0.4) {
+          t += yield;
+          const e = Math.min(1, t / 0.4);
+          const k = e * e * (3 - 2 * e);
+          this.a.x = tx + (px - tx) * k;
+          this.a.y = ty + (py - ty) * k;
+          this.a.lift = lift * (1 - k);
+          this.a.zBias = zBias * (1 - k);
+          if (this.a.prop) this.a.prop.alpha = 1 - e;
+        }
+        this.a.x = px;
+        this.a.y = py;
+        this.a.lift = 0;
+        this.a.zBias = 0;
+        this.a.hideProp();
+        this.a.snapDepth();
+        this.standPose("front");
+        return true;
+      } finally {
+        this.a.hideProp();
+        if (this.a.poseScale.sleep_lie !== undefined) {
+          const { sleep_lie: _, ...rest } = this.a.poseScale;
+          this.a.poseScale = rest;
+        }
+        if (s.taken === this.a.id) s.taken = undefined;
+        if (this.spot === s) this.spot = null;
+      }
+    }
+    return false;
+  }
+
   /** Nap on a bed, nap mat or sofa/beanbag with floating Zzz; never on the floor. */
   private *takeNap(force = false): Co {
     const sleepPose = this.a.has("sleep") ? "sleep" : this.a.has("sleepy") ? "sleepy" : null;
     if (!sleepPose) return yield* this.fidget();
-    // ERNIE never leaves her wheelchair: she dozes off where she is, in her chair
+    // ERNIE rolls up to a free bed, parks her wheelchair beside it and lies down; with no bed she dozes in her chair
     if (this.c.wheelchair) {
+      if (this.a.has("sleep_lie") && (yield* this.napInBed(force))) return;
       this.a.setPose(sleepPose, { mirror: false });
       this.say("Zzz…", 2.2);
       const dur = (force ? rand(20, 36) : rand(15, 28)) * this.activityMul();
