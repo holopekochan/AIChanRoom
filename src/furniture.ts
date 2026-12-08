@@ -194,12 +194,15 @@ export class Furniture {
       const tableTop = y + 2 - (t.h - (t.top ?? 0)) * tk;
       const dv = it[device].side_turned;
       const devX = tableX + m * tW * (device === "desktop_pc" ? 0.04 : 0.02);
-      const ds = this.place(dv, devX, tableTop + 3, devK * topPx, m < 0, y + 3);
+      // tall: just behind the sitter (z = y) so her typing hands are drawn over the keyboard, not under it
+      // (chibi sit closer, and their hair would cover the keyboard)
+      const tall = ctx.style !== "chibi";
+      const ds = this.place(dv, devX, tableTop + (tall ? 1 : 3), devK * topPx, m < 0, tall ? y - 0.5 : y + 3);
       if (dv.screen) {
         this.screen = new ScreenFx(ds, dv, true);
         this.sprites.push(this.screen.g);
       }
-      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, handX: hx, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
+      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, handX: hx + m * 0.03 * H, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
       const xa = Math.min(tableX - tW / 2, chairX - chairW / 2);
       const xb = Math.max(tableX + tW / 2, chairX + chairW / 2);
       this.footprint.push({ x0: xa, x1: xb, y0: y - depthPx, y1: y + 6 });
