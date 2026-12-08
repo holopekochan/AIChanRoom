@@ -638,6 +638,8 @@ export class Game implements World {
     const known = new Set(Object.keys(this.sheet!.items));
     for (const it of items) {
       if (it.type !== "desk" && !known.has(it.type)) continue;
+      // beds only stand sideways: the lying-asleep drawings are side views (older layouts get turned)
+      if (it.type.startsWith("bed") && it.rot % 2 === 0) it.rot = it.rot === 2 ? 3 : 1;
       const f = new Furniture(it);
       f.build(ctx);
       this.addFurnitureSprites(f);
@@ -1247,7 +1249,7 @@ export class Game implements World {
     const [cx, cy] = this.viewCentre();
     const c = this.nav.nearestFree(cx, cy);
     const p: [number, number] = c ? this.nav.center(c[0], c[1]) : (this.nav.randomFree() ?? [768, 800]);
-    const data: PlacedFurniture = { id: newId(), type, x: p[0], y: p[1], rot: 0, device: type === "desk" ? "desktop_pc" : undefined };
+    const data: PlacedFurniture = { id: newId(), type, x: p[0], y: p[1], rot: type.startsWith("bed") ? 1 : 0, device: type === "desk" ? "desktop_pc" : undefined };
     if (type === "rug") data.y = Math.max(this.floor.walkTop + 120, p[1]);
     if (specFor(type).onWall) data.y = this.floor.g.backY + 22;
     const f = new Furniture(data);
@@ -1305,7 +1307,8 @@ export class Game implements World {
   rotateSelected() {
     const f = this.editSel;
     if (!f) return;
-    f.data.rot = (f.data.rot + 1) % 4;
+    // beds flip between their two sideways turns only
+    f.data.rot = f.type.startsWith("bed") ? (f.data.rot === 1 ? 3 : 1) : (f.data.rot + 1) % 4;
     this.rebuildPiece(f);
     this.saveLayout();
     this.emit("editSelect", f);
