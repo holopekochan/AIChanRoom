@@ -43,7 +43,7 @@ export class Game implements World {
   clockFace: WallClock | null = null;
 
   roomId = "wood";
-  style: Style = "full";
+  style: Style = "chibi";
   floor = new Floor(ROOMS.wood);
   nav!: NavGrid;
   sheet: FurnSheet | null = null;

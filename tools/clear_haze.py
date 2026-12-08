@@ -1,0 +1,44 @@
+"""Clear the pale haze left around character drawings by background removal.
+
+A pixel is haze when it is light, nearly grey and partly transparent (alpha < 200),
+or almost invisible (alpha < 40), AND it touches the transparent outside through
+other haze pixels. Light parts inside a drawing (white hair, veils) are kept.
+
+usage: python tools/clear_haze.py [char ...]   (default: every character)
+"""
+import glob, json, sys
+from collections import deque
+import numpy as np
+from PIL import Image
+
+def haze_mask(a):
+    rgb = a[..., :3].astype(int); al = a[..., 3].astype(int)
+    sat = rgb.max(-1) - rgb.min(-1); val = rgb.min(-1)
+    cand = ((al < 200) & (sat < 45) & (val > 150)) | ((al > 0) & (al < 40))
+    h, w = al.shape
+    seen = al == 0
+    out = np.zeros((h, w), bool)
+    q = deque(zip(*np.where(seen)))
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and cand[ny, nx]:
+                seen[ny, nx] = True; out[ny, nx] = True; q.append((ny, nx))
+    return out
+
+chars = sys.argv[1:] or sorted({p.split('/')[-2] for p in glob.glob('public/assets/chars/*/*.json')})
+for c in chars:
+    for jf in sorted(glob.glob(f'public/assets/chars/{c}/*.json')):
+        j = json.load(open(jf))
+        if 'pages' not in j: continue
+        d = jf.rsplit('/', 1)[0]
+        pages = [np.array(Image.open(f'{d}/{p}').convert('RGBA')) for p in j['pages']]
+        n = 0
+        for fr in j['frames'].values():
+            pg, x, y, w, h = fr[:5]
+            a = pages[pg][y:y + h, x:x + w]
+            m = haze_mask(a); n += int(m.sum())
+            a[..., 3][m] = 0
+        for p, arr in zip(j['pages'], pages):
+            Image.fromarray(arr).save(f'{d}/{p}', quality=92, method=6, alpha_quality=100)
+        print(jf, 'cleared', n)
