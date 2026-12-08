@@ -1,0 +1,72 @@
+{
+ "characters": {
+  "ernie": {
+   "chibi": {
+    "sprites": {
+     "chair_empty_front": {
+      "file": "sprites/ernie/chibi/chair_empty_front.png",
+      "width": 392,
+      "height": 425,
+      "feet_x": 195,
+      "stand_ref_px": 1126.4
+     },
+     "chair_empty_side": {
+      "file": "sprites/ernie/chibi/chair_empty_side.png",
+      "width": 420,
+      "height": 423,
+      "feet_x": 253,
+      "stand_ref_px": 1126.4
+     }
+    },
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/ernie/chibi/sleep_lie_1.png",
+       "sprites/ernie/chibi/sleep_lie_2.png",
+       "sprites/ernie/chibi/sleep_lie_3.png",
+       "sprites/ernie/chibi/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 483,
+      "height": 247,
+      "stand_ref_px": 683.3,
+      "floor_y": 247
+     }
+    }
+   },
+   "full": {
+    "sprites": {
+     "chair_empty_front": {
+      "file": "sprites/ernie/full/chair_empty_front.png",
+      "width": 429,
+      "height": 615,
+      "feet_x": 215,
+      "stand_ref_px": 1176.4
+     },
+     "chair_empty_side": {
+      "file": "sprites/ernie/full/chair_empty_side.png",
+      "width": 503,
+      "height": 552,
+      "feet_x": 297,
+      "stand_ref_px": 1176.4
+     }
+    },
+    "loops": {
+     "sleep_lie": {
+      "frames": [
+       "sprites/ernie/full/sleep_lie_1.png",
+       "sprites/ernie/full/sleep_lie_2.png",
+       "sprites/ernie/full/sleep_lie_3.png",
+       "sprites/ernie/full/sleep_lie_4.png"
+      ],
+      "fps": 2,
+      "width": 486,
+      "height": 155,
+      "stand_ref_px": 536.7,
+      "floor_y": 155
+     }
+    }
+   }
+  }
+ }
+}

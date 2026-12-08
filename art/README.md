@@ -10,6 +10,7 @@ All 2D art for the AI-chan room game: character sprites in two styles, rooms, fu
 | `batch-p2/` | GLM, ERNIE, Qwen, Kimi, Doubao Seed, MiniMax, Grok (tall + chibi); cozy apartment and magic study (day/night + furniture) | `manifest_p2.json` |
 | `batch-p3/` | New actions for all 11 characters (dance, cheer, read, sit_relax, whiteboard, water); A-pose turnarounds; 6 extra furniture pieces per room; pet cat; clean title art (`title/title_art_v2.png`) | `manifest_p3.json` |
 | `batch-p5/` | Chibi back views redrawn at the right size: walk_back (gpt, claude, gemini, deepseek, qwen), type_back (gpt, claude, gemini, deepseek, glm, qwen, kimi, minimax classic), sit_type_back (claude, glm, deepseek). Each sheet has a standing back figure as its size reference | `manifest_p5.json` |
+| `batch-p6/` | ERNIE asleep lying down (`sleep_lie`, 4-frame breathing loop, no bed drawn) and her empty wheelchair (`chair_empty_front`, `chair_empty_side`), chibi and tall. Each sheet has her seated in her chair as the size reference | `manifest_p6.json` |
 | `refs/` | Owner's Gemini three-views. `gemini_3view_v2.png` is the authority for Gemini | |
 
 Each batch folder has a `REPORT*.md` with what was made, the costs, the checks and the known issues, and a `scripts/` folder.
