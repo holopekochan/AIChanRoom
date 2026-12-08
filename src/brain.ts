@@ -532,7 +532,7 @@ export class Brain {
       [working ? 8 : 0, () => this.peek()],
       [3, () => this.showAndTell()],
       [w.canStartMusic() ? 3 : 0, () => this.playMusic()],
-      [this.freeSpots(["sleep", "relax"]).length ? (this.w.isNight() ? 14 : 5) : 0, () => this.takeNap()],
+      [this.c.wheelchair || this.freeSpots(["sleep", "relax"]).length ? (this.w.isNight() ? 14 : 5) : 0, () => this.takeNap()],
     ];
     if (w.cat) opts.push([5, () => this.petCat()]);
     const total = opts.reduce((s, o) => s + Math.max(0, o[0]), 0);
@@ -999,6 +999,25 @@ export class Brain {
   private *takeNap(force = false): Co {
     const sleepPose = this.a.has("sleep") ? "sleep" : this.a.has("sleepy") ? "sleepy" : null;
     if (!sleepPose) return yield* this.fidget();
+    // ERNIE never leaves her wheelchair: she dozes off where she is, in her chair
+    if (this.c.wheelchair) {
+      this.a.setPose(sleepPose, { mirror: false });
+      this.say("Zzz…", 2.2);
+      const dur = (force ? rand(20, 36) : rand(15, 28)) * this.activityMul();
+      let el = 0;
+      let zt = 0.6;
+      while (el < dur) {
+        const dt = yield;
+        el += dt;
+        zt -= dt;
+        if (zt <= 0) {
+          zt = rand(1.1, 1.8);
+          this.w.fx.zzz(this.a.x + 12, this.a.headY() - 4);
+        }
+      }
+      this.standPose("front");
+      return;
+    }
     const beds = this.freeSpots(["sleep"]);
     const sofas = this.freeSpots(["relax"]);
     // beds first, then sofas; a piece blocked in by other furniture is reached from its ends, or skipped
