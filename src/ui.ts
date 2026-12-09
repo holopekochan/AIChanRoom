@@ -2091,13 +2091,21 @@ export class UI {
             ["🍙", "Onigiri"],
             ["🍓", "Strawberry"],
           ]
-        : [
-            ["🍰", "Cake"],
-            ["🍵", "Tea"],
-            ["🍙", "Onigiri"],
-            ["🍓", "Strawberry"],
-            ["🍚", "Rice bowl"],
-          ];
+        : info.id === "gemini"
+          ? [
+              ["🍌", "Banana"],
+              ["🍰", "Cake"],
+              ["🍵", "Tea"],
+              ["🍙", "Onigiri"],
+              ["🍓", "Strawberry"],
+            ]
+          : [
+              ["🍰", "Cake"],
+              ["🍵", "Tea"],
+              ["🍙", "Onigiri"],
+              ["🍓", "Strawberry"],
+              ["🍌", "Banana"],
+            ];
 
     const gifts = isPet
       ? [
