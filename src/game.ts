@@ -835,9 +835,8 @@ export class Game implements World {
     // remove characters no longer wanted, or drawn in the other style / skin
     for (const [id, b] of this.brainMap) {
       const aMeta = b.a as Actor & { style?: string; skin?: string };
-      const skinChanged =
-        (id === "minimax" && aMeta.skin !== this.settings.minimaxSkin) ||
-        (id === "claude" && aMeta.skin !== this.settings.claudeSkin);
+      const wantSkin = id === "minimax" ? this.settings.minimaxSkin : (this.settings.tallSkins[id] ?? "tall");
+      const skinChanged = aMeta.skin !== wantSkin;
       if (!want.includes(id) || aMeta.style !== this.style || skinChanged) this.removeBrain(id);
     }
     want.forEach((id, i) => {
@@ -851,8 +850,8 @@ export class Game implements World {
       // the curled-up sleeping drawings fill the same height as standing, which makes the head and body far too big
       a.poseScale = c.wheelchair ? {} : { sleep: this.style === "chibi" ? 0.74 : 0.7 };
       (a as Actor & { style?: string; skin?: string }).style = this.style;
-      if (id === "minimax") (a as Actor & { style?: string; skin?: string }).skin = this.settings.minimaxSkin;
-      if (id === "claude") (a as Actor & { style?: string; skin?: string }).skin = this.settings.claudeSkin;
+      (a as Actor & { style?: string; skin?: string }).skin =
+        id === "minimax" ? this.settings.minimaxSkin : (this.settings.tallSkins[id] ?? "tall");
       const prev = this.lastPos.get(id);
       const p = prev && this.nav.freeAt(prev[0], prev[1]) ? prev : this.nav.randomFree();
       if (p) [a.x, a.y] = p;

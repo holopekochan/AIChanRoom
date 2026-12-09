@@ -125,11 +125,10 @@ async function boot() {
       }, 1500);
           if (!st.sounds) sound.stopMusic();
         } else if (k === "pet" || k === "petType") await game.syncCat();
-        else if (k === "minimaxSkin" || k === "claudeSkin") {
+        else if (k === "minimaxSkin" || k === "tallSkins") {
           await game.syncCast();
           ui.renderRoster();
-          if (k === "minimaxSkin" && game.selected === "minimax") ui.renderCard("minimax");
-          if (k === "claudeSkin" && game.selected === "claude") ui.renderCard("claude");
+          if (game.selected) ui.renderCard(game.selected);
         }
       }
     });

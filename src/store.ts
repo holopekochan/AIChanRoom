@@ -9,7 +9,7 @@ function mockOn() {
     return false;
   }
 }
-import { setClaudeSkin, setMinimaxSkin } from "./assets";
+import { setMinimaxSkin, setTallSkins } from "./assets";
 import { CAST, MAIN_FOUR, PRESETS } from "./cast";
 import { detectLang, setLang, type Lang } from "./i18n";
 
@@ -18,7 +18,7 @@ export type TimeMode = "day" | "night" | "auto";
 export type PetType = "cat" | "shiba" | "bunny" | "fox" | "penguin";
 const PET_TYPES: readonly PetType[] = ["cat", "shiba", "bunny", "fox", "penguin"];
 export type MinimaxSkin = "m4" | "classic";
-export type ClaudeSkin = "tall" | "cute";
+export type TallSkin = "tall" | "cute";
 
 function detectBgAspect(): "16:9" | "16:10" | "21:9" {
   if (typeof window === "undefined") return "16:9";
@@ -47,7 +47,7 @@ export interface Settings {
   pet: boolean;
   petType: PetType;
   minimaxSkin: MinimaxSkin;
-  claudeSkin: ClaudeSkin;
+  tallSkins: Record<string, TallSkin>;
   view: "fill" | "whole";
   bgAspect: "16:9" | "16:10" | "21:9";
   showFps: boolean;
@@ -85,7 +85,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pet: true,
   petType: "cat",
   minimaxSkin: "m4",
-  claudeSkin: "tall",
+  tallSkins: {},
   view: "whole",
   bgAspect: detectBgAspect(),
   showFps: false,
@@ -170,7 +170,17 @@ function cleanSettings(raw: unknown): Partial<Settings> {
   }
   if (out.petType && !PET_TYPES.includes(out.petType as PetType)) delete out.petType;
   if (out.minimaxSkin && out.minimaxSkin !== "m4" && out.minimaxSkin !== "classic") delete out.minimaxSkin;
-  if (out.claudeSkin && out.claudeSkin !== "tall" && out.claudeSkin !== "cute") delete out.claudeSkin;
+  if (isObj(raw.tallSkins)) {
+    const cleanMap: Record<string, TallSkin> = {};
+    for (const [id, v] of Object.entries(raw.tallSkins)) {
+      if (v === "tall" || v === "cute") cleanMap[id] = v;
+    }
+    out.tallSkins = cleanMap;
+  } else if (raw.claudeSkin === "cute") {
+    out.tallSkins = { claude: "cute" };
+  } else {
+    delete out.tallSkins;
+  }
   if (typeof out.breakIntervalMin === "number") out.breakIntervalMin = Math.max(1, Math.min(240, Math.round(out.breakIntervalMin)));
   if (typeof out.breakDurationMin === "number") out.breakDurationMin = Math.max(1, Math.min(60, Math.round(out.breakDurationMin)));
   return out as Partial<Settings>;
@@ -218,7 +228,7 @@ class Store {
     if ((this.settings.bgAspect as string) === "auto") this.settings.bgAspect = detectBgAspect();
     setLang(this.settings.lang);
     setMinimaxSkin(this.settings.minimaxSkin);
-    setClaudeSkin(this.settings.claudeSkin);
+    setTallSkins(this.settings.tallSkins);
     this.settings.roster = this.settings.roster.filter((id) => CAST.some((c) => c.id === id));
     this.keys = DEMO ? {} : cleanKeys(load<unknown>(K.keys, {}));
     this.chats = cleanChats(load<unknown>(K.chats, {}));
@@ -251,7 +261,7 @@ class Store {
     this.settings[key] = value;
     if (key === "lang") setLang(this.settings.lang);
     if (key === "minimaxSkin") setMinimaxSkin(this.settings.minimaxSkin);
-    if (key === "claudeSkin") setClaudeSkin(this.settings.claudeSkin);
+    if (key === "tallSkins") setTallSkins(this.settings.tallSkins);
     save(K.settings, this.settings);
     for (const l of this.listeners) l(this.settings, [key]);
   }
@@ -374,7 +384,7 @@ class Store {
     if ((this.settings.bgAspect as string) === "auto") this.settings.bgAspect = detectBgAspect();
         setLang(this.settings.lang);
     setMinimaxSkin(this.settings.minimaxSkin);
-    setClaudeSkin(this.settings.claudeSkin);
+    setTallSkins(this.settings.tallSkins);
         save(K.settings, this.settings);
       }
       if (isObj(data.layouts)) {

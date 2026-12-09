@@ -52,16 +52,19 @@ export interface Index {
 
 let index: Index | null = null;
 let minimaxSkin: "m4" | "classic" = "m4";
-let claudeSkin: "tall" | "cute" = "tall";
+let tallSkins: Record<string, "tall" | "cute"> = {};
 export function setMinimaxSkin(s: "m4" | "classic") {
   minimaxSkin = s;
 }
-export function setClaudeSkin(s: "tall" | "cute") {
-  claudeSkin = s;
+export function setTallSkins(skins: Record<string, "tall" | "cute">) {
+  tallSkins = { ...skins };
+}
+export function hasCuteLook(id: string): boolean {
+  return !!index?.characters[`${id}_cute`]?.full;
 }
 function resolveCharId(id: string): string {
   if (id === "minimax" && minimaxSkin === "classic") return "minimax_classic";
-  if (id === "claude" && claudeSkin === "cute") return "claude_cute";
+  if (tallSkins[id] === "cute" && index?.characters[`${id}_cute`]?.full) return `${id}_cute`;
   return id;
 }
 const charCache = new Map<string, Promise<CharSheet>>();

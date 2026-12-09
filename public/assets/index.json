@@ -51,6 +51,10 @@
     "claude_cute": {
       "chibi": "chars/claude/chibi.json",
       "full": "chars/claude/full_cute.json"
+    },
+    "qwen_cute": {
+      "chibi": "chars/qwen/chibi.json",
+      "full": "chars/qwen/full_cute.json"
     }
   },
   "rooms": {

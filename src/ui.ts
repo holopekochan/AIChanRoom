@@ -1,6 +1,6 @@
 // Everything drawn in HTML on top of the room: character chips, chat, meetings, settings, edit bar, toasts.
 import { detectProxy, listModels, modelLabel, proxyAvailable, testKey } from "./ai";
-import { getIndex, portraitUrl } from "./assets";
+import { getIndex, hasCuteLook, portraitUrl } from "./assets";
 import { bridgeState } from "./bridge";
 import { CAST, CAST_BY_ID, charName, MAIN_FOUR, PRESETS } from "./cast";
 import { specFor, type Furniture } from "./furniture";
@@ -2220,7 +2220,7 @@ export class UI {
             h("span", {}, t("ctx.switchSkin")),
             h("span", { class: "ctx-pts" }, store.settings.minimaxSkin === "m4" ? t("ctx.skinClassic") : t("ctx.skinM4")),
           )
-        : !isPet && info.id === "claude" && store.settings.style === "full"
+        : !isPet && store.settings.style === "full" && hasCuteLook(info.id)
           ? h(
               "button",
               {
@@ -2229,12 +2229,13 @@ export class UI {
                 style: "margin-top:8px",
                 role: "menuitem",
                 onclick: () => {
-                  store.set("claudeSkin", store.settings.claudeSkin === "tall" ? "cute" : "tall");
+                  const cur = store.settings.tallSkins[info.id] ?? "tall";
+                  store.set("tallSkins", { ...store.settings.tallSkins, [info.id]: cur === "tall" ? "cute" : "tall" });
                   this.closeContextMenu();
                 },
               },
               h("span", {}, t("ctx.switchSkin")),
-              h("span", { class: "ctx-pts" }, store.settings.claudeSkin === "tall" ? t("ctx.skinCute") : t("ctx.skinTall")),
+              h("span", { class: "ctx-pts" }, (store.settings.tallSkins[info.id] ?? "tall") === "tall" ? t("ctx.skinCute") : t("ctx.skinTall")),
             )
           : null;
 
