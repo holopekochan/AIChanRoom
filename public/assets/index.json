@@ -59,6 +59,18 @@
     "kimi_cute": {
       "chibi": "chars/kimi/chibi.json",
       "full": "chars/kimi/full_cute.json"
+    },
+    "doubao_cute": {
+      "chibi": "chars/doubao/chibi.json",
+      "full": "chars/doubao/full_cute.json"
+    },
+    "glm_cute": {
+      "chibi": "chars/glm/chibi.json",
+      "full": "chars/glm/full_cute.json"
+    },
+    "grok_cute": {
+      "chibi": "chars/grok/chibi.json",
+      "full": "chars/grok/full_cute.json"
     }
   },
   "rooms": {
