@@ -18,3 +18,18 @@ export const SIDE_TYPE_HANDS_FULL: Record<string, [number, number]> = {
   minimax: [150, -67],
   minimax_classic: [150, -88],
 };
+
+// The same for the chibi side typing drawings (standing height 300), measured by eye on frame 0.
+export const SIDE_TYPE_HANDS_CHIBI: Record<string, [number, number]> = {
+  claude: [110, -82],
+  deepseek: [111, -84],
+  doubao: [113, -77],
+  gemini: [98, -80],
+  glm: [101, -67],
+  gpt: [98, -78],
+  grok: [98, -80],
+  kimi: [102, -80],
+  qwen: [107, -92],
+  minimax: [103, -67],
+  minimax_classic: [98, -67],
+};
