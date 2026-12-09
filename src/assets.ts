@@ -52,11 +52,17 @@ export interface Index {
 
 let index: Index | null = null;
 let minimaxSkin: "m4" | "classic" = "m4";
+let claudeSkin: "tall" | "cute" = "tall";
 export function setMinimaxSkin(s: "m4" | "classic") {
   minimaxSkin = s;
 }
+export function setClaudeSkin(s: "tall" | "cute") {
+  claudeSkin = s;
+}
 function resolveCharId(id: string): string {
-  return id === "minimax" && minimaxSkin === "classic" ? "minimax_classic" : id;
+  if (id === "minimax" && minimaxSkin === "classic") return "minimax_classic";
+  if (id === "claude" && claudeSkin === "cute") return "claude_cute";
+  return id;
 }
 const charCache = new Map<string, Promise<CharSheet>>();
 const furnCache = new Map<string, Promise<FurnSheet>>();

@@ -47,6 +47,10 @@
     "minimax_classic": {
       "chibi": "chars/minimax_classic/chibi.json",
       "full": "chars/minimax_classic/full.json"
+    },
+    "claude_cute": {
+      "chibi": "chars/claude/chibi.json",
+      "full": "chars/claude/full_cute.json"
     }
   },
   "rooms": {

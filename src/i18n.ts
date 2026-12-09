@@ -86,6 +86,8 @@ const DICT: Record<string, Record<Lang, string>> = {
   "ctx.switchSkin": { en: "🎨 Switch look", "zh-CN": "🎨 切换形象", "zh-TW": "🎨 切換形象", ja: "🎨 衣装を切替", ko: "🎨 의상 변경" },
   "ctx.skinM4": { en: "M4", "zh-CN": "M4 新版", "zh-TW": "M4 新版", ja: "M4 新版", ko: "M4 신버전" },
   "ctx.skinClassic": { en: "Classic", "zh-CN": "经典版", "zh-TW": "經典版", ja: "クラシック", ko: "클래식" },
+  "ctx.skinTall": { en: "Sleek", "zh-CN": "修长版", "zh-TW": "修長版", ja: "スリム", ko: "슬림" },
+  "ctx.skinCute": { en: "Cute", "zh-CN": "可爱版", "zh-TW": "可愛版", ja: "キュート", ko: "큐트" },
   "ctx.nap": { en: "💤 Take a nap", "zh-CN": "💤 睡个午觉", "zh-TW": "💤 睡個午覺", ja: "💤 お昼寝する", ko: "💤 낮잠 자기" },
   "card.chat": { en: "💬 Chat", "zh-CN": "💬 聊天", "zh-TW": "💬 聊天", ja: "💬 チャット", ko: "💬 채팅" },
   "card.addKey": { en: "🔑 Add key", "zh-CN": "🔑 添加密钥", "zh-TW": "🔑 新增金鑰", ja: "🔑 キーを追加", ko: "🔑 키 추가" },

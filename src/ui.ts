@@ -2212,7 +2212,23 @@ export class UI {
             h("span", {}, t("ctx.switchSkin")),
             h("span", { class: "ctx-pts" }, store.settings.minimaxSkin === "m4" ? t("ctx.skinClassic") : t("ctx.skinM4")),
           )
-        : null;
+        : !isPet && info.id === "claude" && store.settings.style === "full"
+          ? h(
+              "button",
+              {
+                type: "button",
+                class: "ctx-item",
+                style: "margin-top:8px",
+                role: "menuitem",
+                onclick: () => {
+                  store.set("claudeSkin", store.settings.claudeSkin === "tall" ? "cute" : "tall");
+                  this.closeContextMenu();
+                },
+              },
+              h("span", {}, t("ctx.switchSkin")),
+              h("span", { class: "ctx-pts" }, store.settings.claudeSkin === "tall" ? t("ctx.skinCute") : t("ctx.skinTall")),
+            )
+          : null;
 
     menu.setAttribute("aria-label", title);
     menu.style.setProperty("--ctx-c", accent);
