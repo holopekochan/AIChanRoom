@@ -16,6 +16,7 @@ import { historyFor, Task } from "./tasks";
 type Handler = (data: any) => void;
 
 const MAX_VERTICAL_OVERSCAN = 1.65;
+const PET_SIZE: Record<string, number> = { penguin: 1.4 };
 
 export class Game implements World {
   app = new Application();
@@ -813,7 +814,7 @@ export class Game implements World {
   // ---------------------------------------------------------------- characters
   actorEnv(cat = false): ActorEnv {
     return {
-      heightAt: (y) => (cat ? this.floor.ppm(y) * 0.34 * (this.style === "chibi" ? 0.95 : 1) : this.charH(y)),
+      heightAt: (y) => (cat ? this.floor.ppm(y) * 0.34 * (this.style === "chibi" ? 0.95 : 1) * (PET_SIZE[this.settings.petType] ?? 1) : this.charH(y)),
       ppm: (y) => this.floor.ppm(y),
       reduceMotion: () => this.settings.reduceMotion,
       uiScale: () => Math.min(2.2, Math.max(1, 0.62 / this.cam.s)),

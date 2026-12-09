@@ -692,11 +692,92 @@ export class UI {
 
   // ---------------------------------------------------------------- edit mode
   toggleEdit(on: boolean) {
+    this.closeFurnMenu();
     this.closeAll();
     this.g.select(null);
     this.g.setEditMode(on);
     document.body.classList.toggle("editing", on);
     this.renderEditBar(null);
+  }
+
+  private closeFurnMenu() {
+    const m = document.getElementById("furn-menu") as (HTMLElement & { hidePopover?: () => void }) | null;
+    if (!m) return;
+    if (typeof m.hidePopover === "function" && m.matches(":popover-open")) {
+      try {
+        m.hidePopover();
+      } catch {}
+    }
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) m.hidden = true;
+  }
+
+  private openFurnMenu(btn: HTMLElement, items: string[]) {
+    const m = document.getElementById("furn-menu") as (HTMLElement & { showPopover?: () => void; hidePopover?: () => void }) | null;
+    if (!m) return;
+    if (typeof m.hidePopover === "function" && m.matches(":popover-open")) {
+      this.closeFurnMenu();
+      return;
+    }
+    const icons: Record<string, string> = {
+      desk: "🖥️",
+      bed: "🛏️",
+      bed_pink: "🎀",
+      bed_blue: "☁️",
+      bed_cat: "🐱",
+      mat: "🛌",
+      sofa: "🛋️",
+      beanbag: "🫘",
+      bookshelf: "📚",
+      whiteboard: "📋",
+      plant: "🪴",
+      big_plant: "🌿",
+      large_plant: "🌿",
+      floor_lamp: "💡",
+      aquarium: "🐠",
+      small_bookcase: "📻",
+      record_shelf: "📻",
+      side_table: "🍵",
+      snack_table: "🍵",
+      rug: "🧶",
+      coat_rack: "🧥",
+      meeting_table: "🪑",
+    };
+    const labelOf = (k: string) => {
+      const tr = t(`furn.${k}`);
+      return tr !== `furn.${k}` ? tr : specFor(k).label;
+    };
+    m.replaceChildren(
+      h("div", { class: "furn-head" }, t("edit.add")),
+      h(
+        "div",
+        { class: "furn-grid" },
+        ...items.map((k) =>
+          h(
+            "button",
+            {
+              type: "button",
+              class: "furn-item",
+              role: "menuitem",
+              onclick: () => {
+                this.g.addFurniture(k);
+                this.closeFurnMenu();
+              },
+            },
+            h("span", { class: "furn-ico" }, icons[k] ?? "🪑"),
+            h("span", { class: "furn-lbl" }, labelOf(k)),
+          ),
+        ),
+      ),
+    );
+    if (typeof m.showPopover === "function") m.showPopover();
+    else m.hidden = false;
+    const br = btn.getBoundingClientRect();
+    const mr = m.getBoundingClientRect();
+    const pad = 10;
+    const left = Math.min(Math.max(pad, br.left + br.width / 2 - mr.width / 2), Math.max(pad, window.innerWidth - mr.width - pad));
+    const top = Math.max(pad, br.top - mr.height - 10);
+    m.style.left = `${left}px`;
+    m.style.top = `${top}px`;
   }
 
   private renderEditBar(f: Furniture | null) {
@@ -706,14 +787,17 @@ export class UI {
       return;
     }
     const items = ["desk", ...Object.keys(this.g.sheet?.items ?? {}).filter((k) => !["work_table", "chair", "desktop_pc", "laptop", "drink"].includes(k))];
-    const add = h("select", {
-      class: "sel",
-      onchange: (e: Event) => {
-        const v = (e.target as HTMLSelectElement).value;
-        if (v) this.g.addFurniture(v);
-        (e.target as HTMLSelectElement).value = "";
+    const add = h(
+      "button",
+      {
+        type: "button",
+        class: "btn furn-add-btn",
+        "aria-haspopup": "menu",
+        onclick: (e: MouseEvent) => this.openFurnMenu(e.currentTarget as HTMLElement, items),
       },
-    }, h("option", { value: "" }, t("edit.add")), ...items.map((k) => h("option", { value: k }, specFor(k).label)));
+      t("edit.add"),
+      h("span", { class: "furn-caret" }, "▴"),
+    );
     bar.replaceChildren(
       h("b", {}, f ? `✎ ${specFor(f.type).label}` : t("edit.title")),
       h("small", { class: "muted" }, f ? t("edit.drag") : t("edit.tap")),
@@ -846,13 +930,14 @@ export class UI {
   private breakTab(b: HTMLElement) {
     const minsRow = (label: string, key: "breakIntervalMin" | "breakDurationMin", presets: number[], min: number, max: number) => {
       const cur = store.settings[key];
+      const isCustom = !presets.includes(cur);
       const inp = h("input", {
         type: "number",
         min: String(min),
         max: String(max),
         value: String(cur),
-        style: "width:72px;text-align:center;padding:6px 8px",
-        "aria-label": `${label} (min)`,
+        class: "seg-num-input",
+        "aria-label": `${label} (${t("break.minUnit")})`,
         onchange: (e: Event) => {
           const n = Math.max(min, Math.min(max, Math.round(Number((e.target as HTMLInputElement).value) || cur)));
           store.set(key, n);
@@ -865,16 +950,11 @@ export class UI {
         h("div", { class: "set-label" }, label),
         h(
           "div",
-          { class: "row", style: "gap:6px;flex-wrap:wrap;justify-content:flex-end" },
-          h(
-            "div",
-            { class: "seg" },
-            ...presets.map((v) =>
-              h("button", { class: cur === v ? "on" : "", onclick: () => (store.set(key, v), this.renderSettings()) }, `${v}m`),
-            ),
+          { class: "seg" },
+          ...presets.map((v) =>
+            h("button", { type: "button", class: cur === v ? "on" : "", onclick: () => (store.set(key, v), this.renderSettings()) }, `${v}${t("break.minUnit")}`),
           ),
-          inp,
-          h("span", { class: "muted", style: "font-size:12px" }, "min"),
+          h("label", { class: `seg-custom${isCustom ? " on" : ""}`, title: label }, "✎", inp, h("span", { class: "seg-unit" }, t("break.minUnit"))),
         ),
       );
     };
@@ -2284,6 +2364,7 @@ export class UI {
   // ---------------------------------------------------------------- misc
   closeModals() {
     this.closeContextMenu();
+    this.closeFurnMenu();
     $("break-overlay").hidden = true;
     $("settings").hidden = true;
     $("radio").hidden = true;

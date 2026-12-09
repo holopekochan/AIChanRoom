@@ -1,8 +1,21 @@
 // Furniture pieces, including desk sets (table + chair + PC/laptop) that rotate in quarter turns.
-import { Container, Graphics, PerspectiveMesh, Sprite, Texture } from "pixi.js";
+import { Container, Graphics, PerspectiveMesh, Rectangle, Sprite, Texture } from "pixi.js";
 import type { FurnFrame, FurnSheet } from "./assets";
 import { FORESHORTEN, type Floor, type Rect } from "./room";
 import type { PlacedFurniture, Style } from "./store";
+
+const partCache = new WeakMap<Texture, Map<number, Texture>>();
+/** the same picture from row `cut` down */
+function partBelow(tex: Texture, cut: number): Texture {
+  let m = partCache.get(tex);
+  if (!m) partCache.set(tex, (m = new Map()));
+  let t = m.get(cut);
+  if (!t || t.destroyed) {
+    t = new Texture({ source: tex.source, frame: new Rectangle(tex.frame.x, tex.frame.y + cut, tex.frame.width, tex.frame.height - cut) });
+    m.set(cut, t);
+  }
+  return t;
+}
 
 export interface Spec {
   h: number; // height in metres
@@ -61,6 +74,8 @@ export interface Seat {
   mirror: boolean;
   seatPx: number; // seat height in px the figure should sit at
   topPx: number; // table-top height in px (where the keyboard is)
+  /** side desks: height in px of the keys the hands rest on */
+  keysPx?: number;
   /** side desks: x where the typing fingertips should land (on the keyboard) */
   handX?: number;
   approach: [number, number];
@@ -171,7 +186,9 @@ export class Furniture {
     const device = this.data.device ?? "desktop_pc";
     const devK = device === "desktop_pc" ? 0.46 : 0.35;
     const topPx = (ctx.style === "chibi" ? 0.58 : 0.485) * H;
-    const seatForChair = (f: FurnFrame) => (f.seat && f.seat > f.h * 0.58 ? 0.55 : 0.6) * topPx;
+    // side view in chibi: their hands are only ~0.14 of their height above their seat, so the chair has to be higher under the same
+    // table or they float above it. (Front and back views hide the seat, and a bigger chair back would hide the sitter.)
+    const seatForChair = (f: FurnFrame, side = false) => (side && ctx.style === "chibi" ? 0.725 : f.seat && f.seat > f.h * 0.58 ? 0.55 : 0.6) * topPx;
     const chairFit = (f: FurnFrame, seatPx: number) => (f.h * seatPx) / Math.max(1, f.h - (f.seat ?? f.h * 0.53));
     const depthPx = 0.55 * ppm * FORESHORTEN;
     let chairW = 0;
@@ -179,7 +196,7 @@ export class Furniture {
     if (rot === 1 || rot === 3) {
       const m = rot === 3 ? -1 : 1;
       const ch = it.chair.side_left;
-      const seatPx = seatForChair(ch);
+      const seatPx = seatForChair(ch, true);
       const chH = chairFit(ch, seatPx);
       chairW = (ch.w * chH) / ch.h;
       const seatX = x + m * 0.11 * H;
@@ -190,19 +207,23 @@ export class Furniture {
       const tk = topPx / (t.h - (t.top ?? 0));
       tW = t.w * tk;
       const tableX = hx + m * 0.015 * H;
-      this.place(t, tableX, y + 2, t.h * tk, m < 0, y + 2);
+      // The end view shows the table top from slightly above. Layers, back to front: whole table, computer standing on
+      // that top, the sitter (so her hands are over the keyboard), then the table again from the top's near edge down
+      // (so her legs stay under it).
+      const surf = 0.08 * topPx; // how far down the picture the visible top reaches
+      this.place(t, tableX, y + 2, t.h * tk, m < 0, y - 2);
       const tableTop = y + 2 - (t.h - (t.top ?? 0)) * tk;
+      const cut = Math.round((t.top ?? 0) + surf / tk);
+      this.place({ ...t, tex: partBelow(t.tex, cut), h: t.h - cut }, tableX, y + 2, (t.h - cut) * tk, m < 0, y + 2);
       const dv = it[device].side_turned;
       const devX = tableX + m * tW * (device === "desktop_pc" ? 0.04 : 0.02);
-      // tall: just behind the sitter (z = y) so her typing hands are drawn over the keyboard, not under it
-      // (chibi sit closer, and their hair would cover the keyboard)
-      const tall = ctx.style !== "chibi";
-      const ds = this.place(dv, devX, tableTop + (tall ? 1 : 3), devK * topPx, m < 0, tall ? y - 0.5 : y + 3);
+      const ds = this.place(dv, devX, tableTop + surf, devK * topPx, m < 0, y - 0.5);
       if (dv.screen) {
         this.screen = new ScreenFx(ds, dv, true);
         this.sprites.push(this.screen.g);
       }
-      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, handX: hx + m * 0.03 * H, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
+      // the keyboard lies on the top, a little below its far edge
+      this.seat = { x: seatX, y, z: y, pose: "type_side", mirror: m < 0, seatPx, topPx, keysPx: topPx - 0.035 * topPx, handX: hx + m * 0.03 * H, approach: [chairX + m * (chairW / 2 + 0.25 * ppm), y + 4] };
       const xa = Math.min(tableX - tW / 2, chairX - chairW / 2);
       const xb = Math.max(tableX + tW / 2, chairX + chairW / 2);
       this.footprint.push({ x0: xa, x1: xb, y0: y - depthPx, y1: y + 6 });

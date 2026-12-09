@@ -7,7 +7,7 @@ import type { Furniture, Spot } from "./furniture";
 import type { Floor, NavGrid } from "./room";
 import type { Settings } from "./store";
 import type { Task } from "./tasks";
-import { SIDE_TYPE_HANDS_FULL } from "./handfit";
+import { SIDE_TYPE_HANDS_CHIBI, SIDE_TYPE_HANDS_FULL } from "./handfit";
 
 type Co<R = boolean | void> = Generator<void, R, number>;
 
@@ -372,10 +372,10 @@ export class Brain {
 
   /** measured resting hand of a tall character's side typing drawing, if known */
   private sideHands(st: { pose: string }): [number, number] | null {
-    if (st.pose !== "type_side" || this.c.wheelchair || this.isChibi() || !this.a.has("type_side")) return null;
+    if (st.pose !== "type_side" || this.c.wheelchair || !this.a.has("type_side")) return null;
     const skin = (this.a as Actor & { skin?: string }).skin;
     const id = this.a.id === "minimax" && skin === "classic" ? "minimax_classic" : this.a.id;
-    return SIDE_TYPE_HANDS_FULL[id] ?? null;
+    return (this.isChibi() ? SIDE_TYPE_HANDS_CHIBI : SIDE_TYPE_HANDS_FULL)[id] ?? null;
   }
 
   seatLift(desk: Furniture) {
@@ -388,7 +388,7 @@ export class Brain {
     if (hands) {
       // rest the lower hand on the table top, whatever the drawing's seat says
       const s = (H / this.a.sheet.stand) * this.a.scaleMul * this.a.sizeOf(poseName);
-      return Math.max(-0.02 * H, Math.min(0.13 * H, st.topPx + 0.004 * H - hands[0] * s));
+      return Math.max(-0.02 * H, Math.min((chibi ? 0.26 : 0.13) * H, (st.keysPx ?? st.topPx) + 0.004 * H - hands[0] * s));
     }
     const pose = this.a.sheet.poses[poseName];
     const f = pose?.frames[0];
