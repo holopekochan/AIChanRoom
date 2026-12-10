@@ -594,6 +594,7 @@ export class UI {
 
     let chosenChair = this.g.pickMeetingChair(roster);
     const descEl = h("p", { class: "muted" }, this.meetingMode === "roundtable" ? t("meet.descRoundtable") : t("meet.desc"));
+    const chairHint = h("span", { class: "meet-chair-hint" });
     const chairBtns = new Map<string, HTMLButtonElement>();
     const checkboxes = new Map<string, HTMLInputElement>();
 
@@ -606,6 +607,11 @@ export class UI {
         const show = this.meetingMode === "roundtable" && !!checkboxes.get(id)?.checked && store.hasKey(id);
         btn.hidden = !show;
         btn.classList.toggle("on", id === chosenChair);
+      }
+      const showHint = this.meetingMode === "roundtable" && !!chosenChair;
+      chairHint.hidden = !showHint;
+      if (showHint && chosenChair) {
+        chairHint.textContent = t("meet.chairHint", { name: CAST_BY_ID[chosenChair]?.name ?? chosenChair });
       }
     };
 
@@ -658,7 +664,7 @@ export class UI {
         "div",
         { class: "modal-card wide" },
         h("div", { class: "modal-head" }, h("b", {}, t("meet.title")), h("span", { class: "grow" }), h("button", { class: "icon-btn", onclick: () => (m.hidden = true), "aria-label": "Close" }, "✕")),
-        h("div", { class: "meet-mode-row" }, h("div", { class: "seg meet-mode-seg" }, btnPar, btnRnd)),
+        h("div", { class: "meet-mode-row" }, h("div", { class: "seg meet-mode-seg" }, btnPar, btnRnd), chairHint),
         descEl,
         q,
         h("div", { class: "picks" }, ...checks),

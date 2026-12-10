@@ -185,6 +185,7 @@ const DICT: Record<string, Record<Lang, string>> = {
   "meet.modeRoundtable": { en: "💬 Roundtable", "zh-CN": "💬 圆桌讨论", "zh-TW": "💬 圓桌討論", ja: "💬 ラウンドテーブル", ko: "💬 원탁 토론" },
   "meet.descRoundtable": { en: "Round 1: everyone shares initial ideas → Round 2: they read & discuss each other's points → Chair summarizes a Final Result.", "zh-CN": "第 1 轮各自提出想法 → 第 2 轮互相阅读并讨论观点 → 主持人汇总最终结论。", "zh-TW": "第 1 輪各自提出想法 → 第 2 輪互相閱讀並討論觀點 → 主持人彙整最終結論。", ja: "第1ラウンドで各自が提案 → 第2ラウンドでお互いの意見を議論 → 議長が最終結論をまとめます。", ko: "1라운드 각자 아이디어 제안 → 2라운드 서로 의견 토론 → 의장이 최종 결론을 정리합니다." },
   "meet.chair": { en: "👑 Chair", "zh-CN": "👑 主持人", "zh-TW": "👑 主持人", ja: "👑 議長", ko: "👑 의장" },
+  "meet.chairHint": { en: "👑 Chair: {name} (click 👑 to switch)", "zh-CN": "👑 主持人：{name}（点 👑 切换）", "zh-TW": "👑 主持人：{name}（點 👑 切換）", ja: "👑 議長：{name}（👑で変更）", ko: "👑 의장: {name} (👑 클릭해 변경)" },
   "meet.chairTip": { en: "Set as Chair (writes the Final Result)", "zh-CN": "设为主持人（负责总结最终结论）", "zh-TW": "設為主持人（負責總結最終結論）", ja: "議長に設定（最終結論をまとめます）", ko: "의장으로 설정 (최종 결론 작성)" },
   "meet.roundInitial": { en: "Round 1 · Initial ideas", "zh-CN": "第 1 轮 · 各自想法", "zh-TW": "第 1 輪 · 各自想法", ja: "第1ラウンド · 最初のアイデア", ko: "1라운드 · 초기 아이디어" },
   "meet.roundDiscuss": { en: "Round {n} · Group discussion", "zh-CN": "第 {n} 轮 · 互相讨论", "zh-TW": "第 {n} 輪 · 互相討論", ja: "第{n}ラウンド · グループ議論", ko: "{n}라운드 · 그룹 토론" },
