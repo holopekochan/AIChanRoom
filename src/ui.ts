@@ -609,7 +609,7 @@ export class UI {
         btn.classList.toggle("on", id === chosenChair);
       }
       const showHint = this.meetingMode === "roundtable" && !!chosenChair;
-      chairHint.hidden = !showHint;
+      chairHint.style.visibility = showHint ? "visible" : "hidden";
       if (showHint && chosenChair) {
         chairHint.textContent = t("meet.chairHint", { name: CAST_BY_ID[chosenChair]?.name ?? chosenChair });
       }
@@ -670,7 +670,7 @@ export class UI {
         h("div", { class: "picks" }, ...checks),
         h(
           "div",
-          { class: "row end" },
+          { class: "meet-foot" },
           chairHint,
           h(
             "button",
