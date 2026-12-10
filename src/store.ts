@@ -51,6 +51,8 @@ export interface Settings {
   view: "fill" | "whole";
   bgAspect: "16:9" | "16:10" | "21:9";
   showFps: boolean;
+  showClock: boolean;
+  clock24h: boolean;
   useProxy: boolean;
   openrouterForAll: boolean;
   lang: Lang;
@@ -89,6 +91,8 @@ export const DEFAULT_SETTINGS: Settings = {
   view: "whole",
   bgAspect: detectBgAspect(),
   showFps: false,
+  showClock: true,
+  clock24h: true,
   useProxy: true,
   openrouterForAll: false,
   lang: detectLang(),
