@@ -194,6 +194,9 @@ const DICT: Record<string, Record<Lang, string>> = {
   "meet.resummarize": { en: "✨ Re-summarize", "zh-CN": "✨ 重新总结", "zh-TW": "✨ 重新總結", ja: "✨ まとめ直す", ko: "✨ 다시 요약" },
   "meet.finalResult": { en: "✨ Final Result", "zh-CN": "✨ 最终结论", "zh-TW": "✨ 最終結論", ja: "✨ 最終結論", ko: "✨ 최종 결론" },
   "meet.synthesizing": { en: "synthesizing…", "zh-CN": "汇总结论中…", "zh-TW": "彙整結論中…", ja: "結論をまとめ中…", ko: "결론 정리 중…" },
+  "meet.followPlaceholder": { en: "Add a comment or follow-up to steer the next discussion round…", "zh-CN": "添加补充意见或追问，让她们继续下一轮讨论…", "zh-TW": "新增補充意見或追問，讓她們繼續下一輪討論…", ja: "コメントや追加の質問を入れて議論を続ける…", ko: "코멘트나 추가 질문을 입력해 다음 토론을 이어가세요…" },
+  "meet.followSend": { en: "💬 Continue", "zh-CN": "💬 继续讨论", "zh-TW": "💬 繼續討論", ja: "💬 議論を続ける", ko: "💬 토론 이어가기" },
+  "meet.userNote": { en: "Your comment", "zh-CN": "你的补充", "zh-TW": "你的補充", ja: "あなたのコメント", ko: "내 코멘트" },
 
   // Edit bar
   "edit.title": { en: "✎ Edit room", "zh-CN": "✎ 编辑房间", "zh-TW": "✎ 編輯房間", ja: "✎ 部屋を編集", ko: "✎ 방 편집" },

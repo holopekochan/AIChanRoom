@@ -770,12 +770,14 @@ input[type="number"] {
   padding: 4px;
   border-radius: 999px;
   background: #f0eaff;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
 }
 .meet-mode-seg button {
+  -webkit-appearance: none;
+  appearance: none;
   border: 0;
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 7px 15px;
   font: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -787,7 +789,7 @@ input[type="number"] {
 .meet-mode-seg button.on {
   background: #fff;
   color: var(--accent);
-  box-shadow: 0 2px 8px rgba(108, 72, 200, 0.16);
+  box-shadow: 0 2px 8px rgba(108, 72, 200, 0.18);
 }
 .pick-chair {
   margin-left: 2px;
@@ -896,6 +898,47 @@ input[type="number"] {
   color: #fff;
   font-size: 11.5px;
   font-weight: 900;
+}
+.meet-user-note {
+  background: #f4eeff;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 14px;
+  padding: 8px 13px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.meet-user-note b {
+  color: var(--accent);
+  margin-right: 6px;
+}
+.meet-followup {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 4px;
+}
+.meet-followup input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 15px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.meet-followup input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.meet-followup input:disabled {
+  opacity: 0.6;
 }
 
 /* ---------------------------------------------------------------- settings */

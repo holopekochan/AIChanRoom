@@ -574,6 +574,8 @@ export class UI {
   private meetingSummaryEl: { body: HTMLElement; small: HTMLElement; img: HTMLImageElement; copy: HTMLElement; shown: string } | null = null;
   private meetingDiscussBtn: HTMLButtonElement | null = null;
   private meetingSummarizeBtn: HTMLButtonElement | null = null;
+  private meetingFollowInput: HTMLInputElement | null = null;
+  private meetingFollowBtn: HTMLButtonElement | null = null;
   private meetingEndBtn: HTMLElement | null = null;
   private meetingEndTimer = 0;
 
@@ -656,7 +658,7 @@ export class UI {
         "div",
         { class: "modal-card wide" },
         h("div", { class: "modal-head" }, h("b", {}, t("meet.title")), h("span", { class: "grow" }), h("button", { class: "icon-btn", onclick: () => (m.hidden = true), "aria-label": "Close" }, "✕")),
-        h("div", { class: "meet-mode-row" }, h("div", { class: "meet-mode-seg" }, btnPar, btnRnd)),
+        h("div", { class: "meet-mode-row" }, h("div", { class: "seg meet-mode-seg" }, btnPar, btnRnd)),
         descEl,
         q,
         h("div", { class: "picks" }, ...checks),
@@ -746,6 +748,9 @@ export class UI {
         const label = rIdx === 0 ? t("meet.roundInitial") : t("meet.roundDiscuss", { n: rIdx + 1 });
         scrollKids.push(h("div", { class: "meet-round-head" }, label));
       }
+      if (round.userNote) {
+        scrollKids.push(h("div", { class: "meet-user-note" }, h("b", {}, `🧑 ${t("meet.userNote")}:`), round.userNote));
+      }
       const cols = s.ids.map((id) => {
         const c = CAST_BY_ID[id];
         const img = h("img", { src: portraitUrl(id, "serious"), alt: "" }) as HTMLImageElement;
@@ -791,6 +796,31 @@ export class UI {
 
     this.meetingEndBtn = h("button", { class: "btn primary", onclick: () => this.endMeeting() }, t("meet.stop"));
 
+    const sendFollowUp = () => {
+      const txt = this.meetingFollowInput?.value.trim() ?? "";
+      if (!txt) return;
+      if (this.meetingFollowInput) this.meetingFollowInput.value = "";
+      this.g.runMeetingDiscussionRound(txt, true);
+    };
+
+    this.meetingFollowInput =
+      keyedIds.length >= 1
+        ? (h("input", {
+            type: "text",
+            placeholder: t("meet.followPlaceholder"),
+            onkeydown: (e: KeyboardEvent) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendFollowUp();
+              }
+            },
+          }) as HTMLInputElement)
+        : null;
+    this.meetingFollowBtn =
+      keyedIds.length >= 1
+        ? (h("button", { type: "button", class: "btn primary", onclick: sendFollowUp }, t("meet.followSend")) as HTMLButtonElement)
+        : null;
+
     m.replaceChildren(
       h(
         "div",
@@ -798,6 +828,7 @@ export class UI {
         h("div", { class: "modal-head" }, h("b", { class: "q" }, s.mode === "roundtable" ? "💬 " : "🗳️ ", this.meetingQ), h("span", { class: "grow" }), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => this.endMeeting() }, "✕")),
         ...(chairBar ? [chairBar] : []),
         h("div", { class: "meet-scroll" }, ...scrollKids),
+        ...(this.meetingFollowInput && this.meetingFollowBtn ? [h("div", { class: "meet-followup" }, this.meetingFollowInput, this.meetingFollowBtn)] : []),
         h(
           "div",
           { class: "row end" },
@@ -866,6 +897,8 @@ export class UI {
     const hasAnyAnswer = s.rounds.some((r) => [...r.tasks.values()].some((t) => t && t.state === "done" && t.text.trim()));
     if (this.meetingDiscussBtn) this.meetingDiscussBtn.disabled = busy || !hasAnyAnswer;
     if (this.meetingSummarizeBtn) this.meetingSummarizeBtn.disabled = busy || !hasAnyAnswer;
+    if (this.meetingFollowInput) this.meetingFollowInput.disabled = busy || !hasAnyAnswer;
+    if (this.meetingFollowBtn) this.meetingFollowBtn.disabled = busy || !hasAnyAnswer;
     if (this.meetingEndBtn) this.meetingEndBtn.textContent = allDone ? t("meet.end") : t("meet.stop");
   }
 

@@ -47,6 +47,7 @@ export type MeetingMode = "parallel" | "roundtable";
 export interface MeetingRound {
   kind: "initial" | "discuss";
   tasks: Map<string, Task | null>;
+  userNote?: string;
 }
 
 export interface MeetingSession {

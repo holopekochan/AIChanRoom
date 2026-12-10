@@ -1195,6 +1195,7 @@ export class Game implements World {
     s.rounds.forEach((r, idx) => {
       const label = r.kind === "initial" ? `Round ${idx + 1} (Initial ideas)` : `Round ${idx + 1} (Discussion)`;
       const lines: string[] = [];
+      if (r.userNote) lines.push(`- **User follow-up**: ${r.userNote}`);
       for (const id of s.ids) {
         const t = r.tasks.get(id);
         if (t && t.state === "done" && t.text.trim()) {
@@ -1205,6 +1206,10 @@ export class Game implements World {
       }
       if (lines.length) parts.push(`### ${label}\n${lines.join("\n")}`);
     });
+    if (s.summary && s.summary.task.state === "done" && s.summary.task.text.trim()) {
+      const chairName = CAST_BY_ID[s.summary.chairId]?.name ?? s.summary.chairId;
+      parts.push(`### Previous Final Summary (Chair: ${chairName})\n${s.summary.task.text.trim().slice(0, maxPerMsg)}`);
+    }
     return parts.join("\n\n");
   }
 
@@ -1252,17 +1257,21 @@ export class Game implements World {
     return session;
   }
 
-  /** Run a group cross-talk round where each AI-chan reads & responds to her teammates' ideas. */
-  runMeetingDiscussionRound(): boolean {
+  /** Run a group cross-talk round (optionally steered by a user follow-up comment). */
+  runMeetingDiscussionRound(userComment?: string, autoSummarize = false): boolean {
     const s = this.meeting;
     if (!s || s.ended || this.isMeetingBusy(s)) return false;
     const transcript = this.buildTranscript(s, 800);
     if (!transcript) return false;
     const keyedIds = s.ids.filter((id) => store.hasKey(id));
-    if (keyedIds.length < 2) return false;
+    if (keyedIds.length < 1) return false;
+
+    const note = userComment?.trim() || undefined;
+    if (!note && keyedIds.length < 2) return false;
+    if (autoSummarize) s.autoFlow = true;
 
     const roundTasks = new Map<string, Task | null>();
-    const round: MeetingRound = { kind: "discuss", tasks: roundTasks };
+    const round: MeetingRound = { kind: "discuss", tasks: roundTasks, userNote: note };
     s.rounds.push(round);
     const roundNum = s.rounds.length;
 
@@ -1274,13 +1283,18 @@ export class Game implements World {
       }
       const myName = CAST_BY_ID[id]?.name ?? id;
       const others = keyedIds.filter((o) => o !== id).map((o) => CAST_BY_ID[o]?.name ?? o).join(", ");
-      const prompt = [
-        `You are ${myName} in a live roundtable discussion with ${others}.`,
+      const promptParts = [
+        others ? `You are ${myName} in a live roundtable discussion with ${others}.` : `You are ${myName} continuing a meeting with the user.`,
         `Original user question:\n"${s.question}"`,
-        `Discussion so far:\n${transcript}`,
-        `Now respond directly to your teammates by name in Round ${roundNum}: build on their strongest points, note any blind spots or trade-offs, and refine toward the best shared answer. Keep it concise (3–5 sentences or short bullets) and answer in the same language as the user's question.`,
-      ].join("\n\n");
-      const t = new Task(id, prompt, [], true);
+        `Discussion & summary so far:\n${transcript}`,
+      ];
+      if (note) {
+        promptParts.push(`The user just added this follow-up comment / direction:\n"${note}"`);
+        promptParts.push(`Now respond directly to the user's new comment and your teammates' previous points in Round ${roundNum}: address the user's feedback, refine the group's direction, and keep it concise (3–5 sentences or short bullets) in the same language as the user's message.`);
+      } else {
+        promptParts.push(`Now respond directly to your teammates by name in Round ${roundNum}: build on their strongest points, note any blind spots or trade-offs, and refine toward the best shared answer. Keep it concise (3–5 sentences or short bullets) and answer in the same language as the user's question.`);
+      }
+      const t = new Task(id, promptParts.join("\n\n"), [], true);
       roundTasks.set(id, t);
       s.task.set(id, t);
       t.on((tt) => {
