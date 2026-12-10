@@ -2,7 +2,7 @@
 import { Application, Circle, Container, Rectangle, Graphics, type FederatedPointerEvent, Sprite, Text, Texture } from "pixi.js";
 import { Actor, type ActorEnv } from "./actor";
 import { getIndex, loadChar, loadFurniture, texture, unloadChar, type FurnSheet } from "./assets";
-import { Brain, CatBrain, type MeetingSession, type World } from "./brain";
+import { Brain, CatBrain, type MeetingMode, type MeetingRound, type MeetingSession, type World } from "./brain";
 import { CAST, CAST_BY_ID, charName } from "./cast";
 import { actionLine, onItLabel } from "./dialogue";
 import { autoWeather, Effects, WallClock, Weather, type WeatherKind } from "./effects";
@@ -1168,14 +1168,81 @@ export class Game implements World {
     return spots;
   }
 
-  startMeeting(question: string, ids: string[]): MeetingSession {
+  /** Smart default Chair: strongest synthesizer among participants who have an API key. */
+  pickMeetingChair(ids: string[]): string | null {
+    const priority = ["claude", "gpt", "gemini", "deepseek", "qwen", "kimi", "grok", "glm", "doubao", "minimax", "ernie"];
+    const keyed = ids.filter((id) => store.hasKey(id));
+    if (!keyed.length) return null;
+    for (const p of priority) if (keyed.includes(p)) return p;
+    return keyed[0];
+  }
+
+  private roundDone(r: MeetingRound): boolean {
+    return [...r.tasks.values()].every((t) => !t || t.state === "done" || t.state === "error");
+  }
+
+  isMeetingBusy(s: MeetingSession | null = this.meeting): boolean {
+    if (!s || s.ended) return false;
+    for (const r of s.rounds) {
+      for (const t of r.tasks.values()) if (t && (t.state === "running" || t.state === "queued")) return true;
+    }
+    if (s.summary && (s.summary.task.state === "running" || s.summary.task.state === "queued")) return true;
+    return false;
+  }
+
+  private buildTranscript(s: MeetingSession, maxPerMsg = 900): string {
+    const parts: string[] = [];
+    s.rounds.forEach((r, idx) => {
+      const label = r.kind === "initial" ? `Round ${idx + 1} (Initial ideas)` : `Round ${idx + 1} (Discussion)`;
+      const lines: string[] = [];
+      for (const id of s.ids) {
+        const t = r.tasks.get(id);
+        if (t && t.state === "done" && t.text.trim()) {
+          const name = CAST_BY_ID[id]?.name ?? id;
+          const body = t.text.trim().slice(0, maxPerMsg);
+          lines.push(`- **${name}**: ${body}`);
+        }
+      }
+      if (lines.length) parts.push(`### ${label}\n${lines.join("\n")}`);
+    });
+    return parts.join("\n\n");
+  }
+
+  startMeeting(question: string, ids: string[], opts: { mode?: MeetingMode; chairId?: string | null } = {}): MeetingSession {
     this.endMeeting();
-    const session: MeetingSession = { ended: false, task: new Map(), ids: [...ids] };
+    const mode: MeetingMode = opts.mode ?? "parallel";
+    const chairId = opts.chairId && ids.includes(opts.chairId) && store.hasKey(opts.chairId) ? opts.chairId : this.pickMeetingChair(ids);
+    const r1Tasks = new Map<string, Task | null>();
+    const r1: MeetingRound = { kind: "initial", tasks: r1Tasks };
+    const session: MeetingSession = {
+      ended: false,
+      mode,
+      question,
+      ids: [...ids],
+      chairId,
+      task: new Map(),
+      rounds: [r1],
+      summary: null,
+      autoFlow: mode === "roundtable",
+    };
+
+    const keyedCount = ids.filter((id) => store.hasKey(id)).length;
     for (const id of ids) {
       const t = store.hasKey(id) ? new Task(id, question, [], true) : null;
+      r1Tasks.set(id, t);
       session.task.set(id, t);
       if (t) {
-        t.on((tt) => this.emit("meetingTask", tt));
+        t.on((tt) => {
+          this.emit("meetingTask", tt);
+          if (session.ended || this.meeting !== session) return;
+          if (session.autoFlow && session.rounds.length === 1 && this.roundDone(r1)) {
+            if (keyedCount >= 2) this.runMeetingDiscussionRound();
+            else if (keyedCount === 1) {
+              session.autoFlow = false;
+              this.runMeetingSummary();
+            }
+          }
+        });
         void t.start();
       }
     }
@@ -1183,6 +1250,89 @@ export class Game implements World {
     this.rejoinMeeting();
     this.emit("meeting", session);
     return session;
+  }
+
+  /** Run a group cross-talk round where each AI-chan reads & responds to her teammates' ideas. */
+  runMeetingDiscussionRound(): boolean {
+    const s = this.meeting;
+    if (!s || s.ended || this.isMeetingBusy(s)) return false;
+    const transcript = this.buildTranscript(s, 800);
+    if (!transcript) return false;
+    const keyedIds = s.ids.filter((id) => store.hasKey(id));
+    if (keyedIds.length < 2) return false;
+
+    const roundTasks = new Map<string, Task | null>();
+    const round: MeetingRound = { kind: "discuss", tasks: roundTasks };
+    s.rounds.push(round);
+    const roundNum = s.rounds.length;
+
+    for (const id of s.ids) {
+      if (!store.hasKey(id)) {
+        roundTasks.set(id, null);
+        s.task.set(id, null);
+        continue;
+      }
+      const myName = CAST_BY_ID[id]?.name ?? id;
+      const others = keyedIds.filter((o) => o !== id).map((o) => CAST_BY_ID[o]?.name ?? o).join(", ");
+      const prompt = [
+        `You are ${myName} in a live roundtable discussion with ${others}.`,
+        `Original user question:\n"${s.question}"`,
+        `Discussion so far:\n${transcript}`,
+        `Now respond directly to your teammates by name in Round ${roundNum}: build on their strongest points, note any blind spots or trade-offs, and refine toward the best shared answer. Keep it concise (3–5 sentences or short bullets) and answer in the same language as the user's question.`,
+      ].join("\n\n");
+      const t = new Task(id, prompt, [], true);
+      roundTasks.set(id, t);
+      s.task.set(id, t);
+      t.on((tt) => {
+        this.emit("meetingTask", tt);
+        if (s.ended || this.meeting !== s) return;
+        if (s.autoFlow && s.rounds[s.rounds.length - 1] === round && this.roundDone(round)) {
+          s.autoFlow = false;
+          this.runMeetingSummary();
+        }
+      });
+      void t.start();
+    }
+    this.emit("meeting", s);
+    return true;
+  }
+
+  /** Have the selected Chair synthesize the entire discussion into a Final Result card. */
+  runMeetingSummary(chairOverride?: string): boolean {
+    const s = this.meeting;
+    if (!s || s.ended || this.isMeetingBusy(s)) return false;
+    const chairId = chairOverride && s.ids.includes(chairOverride) && store.hasKey(chairOverride) ? chairOverride : (s.chairId ?? this.pickMeetingChair(s.ids));
+    if (!chairId) return false;
+    const transcript = this.buildTranscript(s, 900);
+    if (!transcript) return false;
+
+    s.chairId = chairId;
+    const chairName = CAST_BY_ID[chairId]?.name ?? chairId;
+    const names = s.ids.filter((id) => store.hasKey(id)).map((id) => CAST_BY_ID[id]?.name ?? id).join(", ");
+    const prompt = [
+      `You are ${chairName}, acting as the Chair of this roundtable discussion among ${names}.`,
+      `Original user question:\n"${s.question}"`,
+      `Full roundtable transcript:\n${transcript}`,
+      `Synthesize everyone's ideas into one clear, actionable **Final Conclusion** in the same language as the user's question:\n1. **Consensus / Best Recommendation** combining the strongest points from the group\n2. **Key Trade-offs or Different Perspectives** raised by teammates (briefly credit who raised them)\n3. **Recommended Next Steps**`,
+    ].join("\n\n");
+
+    const t = new Task(chairId, prompt, [], true);
+    s.summary = { chairId, task: t };
+    s.task.set(chairId, t);
+    t.on((tt) => {
+      if (tt.state === "done") sound.chime();
+      this.emit("meetingTask", tt);
+    });
+    void t.start();
+    this.emit("meeting", s);
+    return true;
+  }
+
+  setMeetingChair(chairId: string) {
+    const s = this.meeting;
+    if (!s || s.ended || !s.ids.includes(chairId) || !store.hasKey(chairId)) return;
+    s.chairId = chairId;
+    this.emit("meeting", s);
   }
 
   /** a member who was busy with a task when the meeting started comes over once she is done */
@@ -1210,9 +1360,14 @@ export class Game implements World {
 
   endMeeting() {
     if (this.meeting) {
-      // stop answers still being written (they cost tokens)
-      for (const t of this.meeting.task.values()) if (t && (t.state === "running" || t.state === "queued")) t.cancel();
-      this.meeting.ended = true;
+      const s = this.meeting;
+      s.autoFlow = false;
+      // stop all answers & summary still being written (they cost tokens)
+      for (const r of s.rounds) {
+        for (const t of r.tasks.values()) if (t && (t.state === "running" || t.state === "queued")) t.cancel();
+      }
+      if (s.summary && (s.summary.task.state === "running" || s.summary.task.state === "queued")) s.summary.task.cancel();
+      s.ended = true;
       this.meeting = null;
       this.emit("meetingEnded", null);
     }

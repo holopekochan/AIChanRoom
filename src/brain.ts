@@ -42,10 +42,23 @@ export interface World {
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(arr: T[]): T => arr[(Math.random() * arr.length) | 0];
 
+export type MeetingMode = "parallel" | "roundtable";
+
+export interface MeetingRound {
+  kind: "initial" | "discuss";
+  tasks: Map<string, Task | null>;
+}
+
 export interface MeetingSession {
   ended: boolean;
-  task: Map<string, Task | null>;
+  mode: MeetingMode;
+  question: string;
   ids: string[];
+  chairId: string | null;
+  task: Map<string, Task | null>;
+  rounds: MeetingRound[];
+  summary: { chairId: string; task: Task } | null;
+  autoFlow: boolean;
 }
 
 interface ChatSession {
@@ -1648,10 +1661,15 @@ export class Brain {
       const r = this.w.nav.randomFree();
       if (r) yield* this.walk(r[0], Math.max(r[1], fl.walkTop + 60), "front");
     }
-    const task = session.task.get(this.a.id) ?? null;
+    let lastTask: Task | null = null;
     let spoke = false;
     while (!session.ended) {
       yield;
+      const task = session.task.get(this.a.id) ?? null;
+      if (task !== lastTask) {
+        lastTask = task;
+        spoke = false;
+      }
       if (task && task.state === "running") {
         if (this.a.poseName !== "think" && face !== "back") this.a.setPose("think", { mirror: false });
         if (task.newChars) task.newChars = 0;

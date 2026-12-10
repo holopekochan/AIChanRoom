@@ -60,6 +60,9 @@ export class UI {
     this.g.on("presenting", (id: string) => this.follow(id));
     this.g.on("editSelect", (f: Furniture | null) => this.renderEditBar(f));
     this.g.on("toast", (msg: string) => this.toast(msg));
+    this.g.on("meeting", () => {
+      if (!this.meetingHidden && !$("meeting").hidden) this.buildMeetingResults();
+    });
     this.g.on("meetingTask", () => this.scheduleMeetingUpdate());
     this.g.on("meetingEnded", () => this.refreshDock());
     this.g.on("openRadio", () => this.openRadio());
@@ -564,9 +567,13 @@ export class UI {
   // ---------------------------------------------------------------- ask everyone
   private meetingIds: string[] = [];
   private meetingQ = "";
+  private meetingMode: "parallel" | "roundtable" = "roundtable";
   private meetingHidden = false;
   private meetingRaf = 0;
   private meetingCols = new Map<string, { body: HTMLElement; small: HTMLElement; img: HTMLImageElement; copy: HTMLElement; shown: string }>();
+  private meetingSummaryEl: { body: HTMLElement; small: HTMLElement; img: HTMLImageElement; copy: HTMLElement; shown: string } | null = null;
+  private meetingDiscussBtn: HTMLButtonElement | null = null;
+  private meetingSummarizeBtn: HTMLButtonElement | null = null;
   private meetingEndBtn: HTMLElement | null = null;
   private meetingEndTimer = 0;
 
@@ -582,18 +589,75 @@ export class UI {
     const m = $("meeting");
     const roster = store.settings.roster;
     if (!roster.length) return this.toast("Nobody is in the room. Add characters in Settings → Characters.", () => this.openSettings("cast"));
+
+    let chosenChair = this.g.pickMeetingChair(roster);
+    const descEl = h("p", { class: "muted" }, this.meetingMode === "roundtable" ? t("meet.descRoundtable") : t("meet.desc"));
+    const chairBtns = new Map<string, HTMLButtonElement>();
+    const checkboxes = new Map<string, HTMLInputElement>();
+
+    const syncChairButtons = () => {
+      const activeKeyed = roster.filter((id) => checkboxes.get(id)?.checked && store.hasKey(id));
+      if (!chosenChair || !activeKeyed.includes(chosenChair)) {
+        chosenChair = this.g.pickMeetingChair(activeKeyed);
+      }
+      for (const [id, btn] of chairBtns) {
+        const show = this.meetingMode === "roundtable" && !!checkboxes.get(id)?.checked && store.hasKey(id);
+        btn.hidden = !show;
+        btn.classList.toggle("on", id === chosenChair);
+      }
+    };
+
+    const btnPar = h("button", { type: "button", class: this.meetingMode === "parallel" ? "on" : "" }, t("meet.modeParallel"));
+    const btnRnd = h("button", { type: "button", class: this.meetingMode === "roundtable" ? "on" : "" }, t("meet.modeRoundtable"));
+    const setMode = (mode: "parallel" | "roundtable") => {
+      this.meetingMode = mode;
+      btnPar.classList.toggle("on", mode === "parallel");
+      btnRnd.classList.toggle("on", mode === "roundtable");
+      descEl.textContent = mode === "roundtable" ? t("meet.descRoundtable") : t("meet.desc");
+      syncChairButtons();
+    };
+    btnPar.onclick = () => setMode("parallel");
+    btnRnd.onclick = () => setMode("roundtable");
+
     const checks = roster.map((id) => {
       const key = store.hasKey(id);
-      const cb = h("input", { type: "checkbox", checked: true, value: id }) as HTMLInputElement;
-      return h("label", { class: "pick", style: `--c:${CAST_BY_ID[id].color}` }, cb, h("img", { src: portraitUrl(id, "smile"), alt: "" }), h("span", {}, CAST_BY_ID[id].name, h("small", {}, key ? t("meet.willAnswer") : t("meet.listens"))));
+      const cb = h("input", { type: "checkbox", checked: true, value: id, onchange: () => syncChairButtons() }) as HTMLInputElement;
+      checkboxes.set(id, cb);
+      const chairBtn = h(
+        "button",
+        {
+          type: "button",
+          class: "pick-chair",
+          title: t("meet.chairTip"),
+          onclick: (e: Event) => {
+            e.preventDefault();
+            e.stopPropagation();
+            chosenChair = id;
+            syncChairButtons();
+          },
+        },
+        "👑",
+      ) as HTMLButtonElement;
+      chairBtns.set(id, chairBtn);
+      return h(
+        "label",
+        { class: "pick", style: `--c:${CAST_BY_ID[id].color}` },
+        cb,
+        h("img", { src: portraitUrl(id, "smile"), alt: "" }),
+        h("span", {}, CAST_BY_ID[id].name, h("small", {}, key ? t("meet.willAnswer") : t("meet.listens"))),
+        chairBtn,
+      );
     });
+    syncChairButtons();
+
     const q = h("textarea", { rows: "3", placeholder: t("meet.placeholder") }) as HTMLTextAreaElement;
     m.replaceChildren(
       h(
         "div",
         { class: "modal-card wide" },
         h("div", { class: "modal-head" }, h("b", {}, t("meet.title")), h("span", { class: "grow" }), h("button", { class: "icon-btn", onclick: () => (m.hidden = true), "aria-label": "Close" }, "✕")),
-        h("p", { class: "muted" }, t("meet.desc")),
+        h("div", { class: "meet-mode-row" }, h("div", { class: "meet-mode-seg" }, btnPar, btnRnd)),
+        descEl,
         q,
         h("div", { class: "picks" }, ...checks),
         h(
@@ -609,7 +673,7 @@ export class UI {
                 this.meetingIds = ids;
                 this.meetingQ = q.value.trim();
                 this.meetingHidden = false;
-                this.g.startMeeting(this.meetingQ, ids);
+                this.g.startMeeting(this.meetingQ, ids, { mode: this.meetingMode, chairId: chosenChair });
                 this.refreshDock();
                 this.buildMeetingResults();
               },
@@ -623,29 +687,125 @@ export class UI {
     if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => q.focus(), 50);
   }
 
-  /** the answers side by side: built once, then each answer updates in place */
+  /** the answers side by side across rounds + pinned Final Result card */
   private buildMeetingResults() {
     const s = this.g.meeting;
     const m = $("meeting");
     if (!s) return;
     this.meetingCols.clear();
-    const cols = this.meetingIds.map((id) => {
-      const c = CAST_BY_ID[id];
-      const img = h("img", { src: portraitUrl(id, "serious"), alt: "" }) as HTMLImageElement;
+    this.meetingSummaryEl = null;
+
+    const keyedIds = s.ids.filter((id) => store.hasKey(id));
+    const chairBar =
+      keyedIds.length > 0
+        ? h(
+            "div",
+            { class: "meet-chair-bar" },
+            h("span", {}, `${t("meet.chair")}:`),
+            ...keyedIds.map((id) =>
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: `meet-chair-pill${s.chairId === id ? " on" : ""}`,
+                  title: t("meet.chairTip"),
+                  onclick: () => this.g.setMeetingChair(id),
+                },
+                h("img", { src: portraitUrl(id, "smile"), alt: "" }),
+                CAST_BY_ID[id].name,
+              ),
+            ),
+          )
+        : null;
+
+    const scrollKids: HTMLElement[] = [];
+
+    // Pinned Final Result card (when summarizing or finished)
+    if (s.summary) {
+      const cid = s.summary.chairId;
+      const c = CAST_BY_ID[cid];
+      const img = h("img", { src: portraitUrl(cid, "serious"), alt: "" }) as HTMLImageElement;
       const small = h("small", {}, "");
       const body = h("div", { class: "md" });
-      const copy = h("button", { class: "link", hidden: true, onclick: () => copy2(s.task.get(id)?.text ?? "", this) }, "Copy");
-      this.meetingCols.set(id, { body, small, img, copy, shown: "\u0000" });
-      return h("div", { class: "answer", style: `--c:${c.color}` }, h("div", { class: "answer-head" }, img, h("b", {}, c.name), small), body, copy);
+      const copy = h("button", { class: "link", hidden: true, onclick: () => copy2(s.summary?.task.text ?? "", this) }, t("chat.copy"));
+      this.meetingSummaryEl = { body, small, img, copy, shown: "\u0000" };
+      scrollKids.push(
+        h(
+          "div",
+          { class: "meet-summary", style: `--c:${c.color}` },
+          h("div", { class: "answer-head" }, img, h("span", { class: "meet-badge" }, t("meet.finalResult")), h("b", {}, `👑 ${c.name}`), small),
+          body,
+          copy,
+        ),
+      );
+    }
+
+    // Render rounds (latest round first if multiple? Chronological Round 1 -> Round 2 reads like a real conversation!)
+    s.rounds.forEach((round, rIdx) => {
+      if (s.rounds.length > 1 || s.mode === "roundtable" || s.summary) {
+        const label = rIdx === 0 ? t("meet.roundInitial") : t("meet.roundDiscuss", { n: rIdx + 1 });
+        scrollKids.push(h("div", { class: "meet-round-head" }, label));
+      }
+      const cols = s.ids.map((id) => {
+        const c = CAST_BY_ID[id];
+        const img = h("img", { src: portraitUrl(id, "serious"), alt: "" }) as HTMLImageElement;
+        const small = h("small", {}, "");
+        const body = h("div", { class: "md" });
+        const key = `${rIdx}:${id}`;
+        const copy = h("button", { class: "link", hidden: true, onclick: () => copy2(round.tasks.get(id)?.text ?? "", this) }, t("chat.copy"));
+        this.meetingCols.set(key, { body, small, img, copy, shown: "\u0000" });
+        return h("div", { class: "answer", style: `--c:${c.color}` }, h("div", { class: "answer-head" }, img, h("b", {}, s.chairId === id ? `👑 ${c.name}` : c.name), small), body, copy);
+      });
+      scrollKids.push(h("div", { class: "answers" }, ...cols));
     });
+
+    this.meetingDiscussBtn =
+      keyedIds.length >= 2
+        ? (h(
+            "button",
+            {
+              class: "btn",
+              onclick: () => {
+                if (this.g.meeting) this.g.meeting.autoFlow = false;
+                this.g.runMeetingDiscussionRound();
+              },
+            },
+            s.rounds.length > 1 ? t("meet.anotherRound") : t("meet.discuss"),
+          ) as HTMLButtonElement)
+        : null;
+
+    this.meetingSummarizeBtn =
+      keyedIds.length >= 1
+        ? (h(
+            "button",
+            {
+              class: "btn",
+              onclick: () => {
+                if (this.g.meeting) this.g.meeting.autoFlow = false;
+                this.g.runMeetingSummary();
+              },
+            },
+            s.summary ? t("meet.resummarize") : t("meet.summarize"),
+          ) as HTMLButtonElement)
+        : null;
+
     this.meetingEndBtn = h("button", { class: "btn primary", onclick: () => this.endMeeting() }, t("meet.stop"));
+
     m.replaceChildren(
       h(
         "div",
         { class: "modal-card full" },
-        h("div", { class: "modal-head" }, h("b", { class: "q" }, "🗳️ ", this.meetingQ), h("span", { class: "grow" }), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => this.endMeeting() }, "✕")),
-        h("div", { class: "answers" }, ...cols),
-        h("div", { class: "row end" }, h("button", { class: "btn", onclick: () => this.watchMeeting() }, t("meet.watch")), this.meetingEndBtn),
+        h("div", { class: "modal-head" }, h("b", { class: "q" }, s.mode === "roundtable" ? "💬 " : "🗳️ ", this.meetingQ), h("span", { class: "grow" }), h("button", { class: "icon-btn", "aria-label": "Close", onclick: () => this.endMeeting() }, "✕")),
+        ...(chairBar ? [chairBar] : []),
+        h("div", { class: "meet-scroll" }, ...scrollKids),
+        h(
+          "div",
+          { class: "row end" },
+          h("button", { class: "btn", onclick: () => this.watchMeeting() }, t("meet.watch")),
+          ...(this.meetingDiscussBtn ? [this.meetingDiscussBtn] : []),
+          ...(this.meetingSummarizeBtn ? [this.meetingSummarizeBtn] : []),
+          this.meetingEndBtn,
+        ),
       ),
     );
     m.hidden = false;
@@ -663,24 +823,49 @@ export class UI {
   private updateMeetingResults() {
     const s = this.g.meeting;
     if (!s) return;
-    const allDone = [...s.task.values()].every((t) => !t || t.state === "done" || t.state === "error");
+    const busy = this.g.isMeetingBusy(s);
+    const allDone = !busy && !s.autoFlow;
     if (allDone && this.meetingHidden) this.autoEndMeeting();
     if (this.meetingHidden || $("meeting").hidden) return;
-    for (const id of this.meetingIds) {
-      const col = this.meetingCols.get(id);
-      if (!col) continue;
-      const tsk = s.task.get(id) ?? null;
-      const key = !tsk ? "none" : `${tsk.state}:${tsk.text.length}`;
-      if (key === col.shown) continue;
-      col.shown = key;
-      if (!tsk) col.body.innerHTML = `<div class="muted">${t("meet.listens")}</div>`;
-      else if (tsk.state === "error") col.body.innerHTML = `<div class="err">${errorHtml(tsk.error === "NO_KEY" ? "No key." : tsk.cancelled ? t("chat.stop") : tsk.error)}</div>`;
-      else col.body.innerHTML = tsk.text ? renderMarkdown(tsk.text) : '<span class="dots"><i></i><i></i><i></i></span>';
-      col.small.textContent = tsk ? (tsk.state === "done" ? t("meet.done") : tsk.state === "error" ? (tsk.cancelled ? t("chat.stop") : "error") : t("meet.thinking")) : "";
-      const expr = tsk?.state === "done" ? "smile" : tsk?.state === "error" ? "upset" : "serious";
-      if (!col.img.src.endsWith(portraitUrl(id, expr))) col.img.src = portraitUrl(id, expr);
-      col.copy.hidden = tsk?.state !== "done";
+
+    // Update Summary card
+    if (s.summary && this.meetingSummaryEl) {
+      const tsk = s.summary.task;
+      const cid = s.summary.chairId;
+      const key = `${tsk.state}:${tsk.text.length}`;
+      if (key !== this.meetingSummaryEl.shown) {
+        this.meetingSummaryEl.shown = key;
+        if (tsk.state === "error") this.meetingSummaryEl.body.innerHTML = `<div class="err">${errorHtml(tsk.cancelled ? t("chat.stop") : tsk.error)}</div>`;
+        else this.meetingSummaryEl.body.innerHTML = tsk.text ? renderMarkdown(tsk.text) : '<span class="dots"><i></i><i></i><i></i></span>';
+        this.meetingSummaryEl.small.textContent = tsk.state === "done" ? t("meet.done") : tsk.state === "error" ? (tsk.cancelled ? t("chat.stop") : "error") : t("meet.synthesizing");
+        const expr = tsk.state === "done" ? "smile" : tsk.state === "error" ? "upset" : "serious";
+        if (!this.meetingSummaryEl.img.src.endsWith(portraitUrl(cid, expr))) this.meetingSummaryEl.img.src = portraitUrl(cid, expr);
+        this.meetingSummaryEl.copy.hidden = tsk.state !== "done";
+      }
     }
+
+    // Update every round's participant cards
+    s.rounds.forEach((round, rIdx) => {
+      for (const id of s.ids) {
+        const col = this.meetingCols.get(`${rIdx}:${id}`);
+        if (!col) continue;
+        const tsk = round.tasks.get(id) ?? null;
+        const key = !tsk ? "none" : `${tsk.state}:${tsk.text.length}`;
+        if (key === col.shown) continue;
+        col.shown = key;
+        if (!tsk) col.body.innerHTML = `<div class="muted">${t("meet.listens")}</div>`;
+        else if (tsk.state === "error") col.body.innerHTML = `<div class="err">${errorHtml(tsk.error === "NO_KEY" ? "No key." : tsk.cancelled ? t("chat.stop") : tsk.error)}</div>`;
+        else col.body.innerHTML = tsk.text ? renderMarkdown(tsk.text) : '<span class="dots"><i></i><i></i><i></i></span>';
+        col.small.textContent = tsk ? (tsk.state === "done" ? t("meet.done") : tsk.state === "error" ? (tsk.cancelled ? t("chat.stop") : "error") : t("meet.thinking")) : "";
+        const expr = tsk?.state === "done" ? "smile" : tsk?.state === "error" ? "upset" : "serious";
+        if (!col.img.src.endsWith(portraitUrl(id, expr))) col.img.src = portraitUrl(id, expr);
+        col.copy.hidden = tsk?.state !== "done";
+      }
+    });
+
+    const hasAnyAnswer = s.rounds.some((r) => [...r.tasks.values()].some((t) => t && t.state === "done" && t.text.trim()));
+    if (this.meetingDiscussBtn) this.meetingDiscussBtn.disabled = busy || !hasAnyAnswer;
+    if (this.meetingSummarizeBtn) this.meetingSummarizeBtn.disabled = busy || !hasAnyAnswer;
     if (this.meetingEndBtn) this.meetingEndBtn.textContent = allDone ? t("meet.end") : t("meet.stop");
   }
 
