@@ -1,6 +1,6 @@
 // Everything drawn in HTML on top of the room: character chips, chat, meetings, settings, edit bar, toasts.
 import { detectProxy, listModels, modelLabel, proxyAvailable, testKey } from "./ai";
-import { getIndex, portraitUrl } from "./assets";
+import { getIndex, hasCuteLook, portraitUrl } from "./assets";
 import { bridgeState } from "./bridge";
 import { CAST, CAST_BY_ID, charName, MAIN_FOUR, PRESETS } from "./cast";
 import { specFor, type Furniture } from "./furniture";
@@ -2091,13 +2091,21 @@ export class UI {
             ["🍙", "Onigiri"],
             ["🍓", "Strawberry"],
           ]
-        : [
-            ["🍰", "Cake"],
-            ["🍵", "Tea"],
-            ["🍙", "Onigiri"],
-            ["🍓", "Strawberry"],
-            ["🍚", "Rice bowl"],
-          ];
+        : info.id === "gemini"
+          ? [
+              ["🍌", "Banana"],
+              ["🍰", "Cake"],
+              ["🍵", "Tea"],
+              ["🍙", "Onigiri"],
+              ["🍓", "Strawberry"],
+            ]
+          : [
+              ["🍰", "Cake"],
+              ["🍵", "Tea"],
+              ["🍙", "Onigiri"],
+              ["🍓", "Strawberry"],
+              ["🍌", "Banana"],
+            ];
 
     const gifts = isPet
       ? [
@@ -2212,7 +2220,24 @@ export class UI {
             h("span", {}, t("ctx.switchSkin")),
             h("span", { class: "ctx-pts" }, store.settings.minimaxSkin === "m4" ? t("ctx.skinClassic") : t("ctx.skinM4")),
           )
-        : null;
+        : !isPet && store.settings.style === "full" && hasCuteLook(info.id)
+          ? h(
+              "button",
+              {
+                type: "button",
+                class: "ctx-item",
+                style: "margin-top:8px",
+                role: "menuitem",
+                onclick: () => {
+                  const cur = store.settings.tallSkins[info.id] ?? "tall";
+                  store.set("tallSkins", { ...store.settings.tallSkins, [info.id]: cur === "tall" ? "cute" : "tall" });
+                  this.closeContextMenu();
+                },
+              },
+              h("span", {}, t("ctx.switchSkin")),
+              h("span", { class: "ctx-pts" }, (store.settings.tallSkins[info.id] ?? "tall") === "tall" ? t("ctx.skinCute") : t("ctx.skinTall")),
+            )
+          : null;
 
     menu.setAttribute("aria-label", title);
     menu.style.setProperty("--ctx-c", accent);

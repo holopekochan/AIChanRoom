@@ -47,6 +47,46 @@
     "minimax_classic": {
       "chibi": "chars/minimax_classic/chibi.json",
       "full": "chars/minimax_classic/full.json"
+    },
+    "claude_cute": {
+      "chibi": "chars/claude/chibi.json",
+      "full": "chars/claude/full_cute.json"
+    },
+    "qwen_cute": {
+      "chibi": "chars/qwen/chibi.json",
+      "full": "chars/qwen/full_cute.json"
+    },
+    "kimi_cute": {
+      "chibi": "chars/kimi/chibi.json",
+      "full": "chars/kimi/full_cute.json"
+    },
+    "doubao_cute": {
+      "chibi": "chars/doubao/chibi.json",
+      "full": "chars/doubao/full_cute.json"
+    },
+    "glm_cute": {
+      "chibi": "chars/glm/chibi.json",
+      "full": "chars/glm/full_cute.json"
+    },
+    "grok_cute": {
+      "chibi": "chars/grok/chibi.json",
+      "full": "chars/grok/full_cute.json"
+    },
+    "gemini_cute": {
+      "chibi": "chars/gemini/chibi.json",
+      "full": "chars/gemini/full_cute.json"
+    },
+    "minimax_cute": {
+      "chibi": "chars/minimax/chibi.json",
+      "full": "chars/minimax/full_cute.json"
+    },
+    "ernie_cute": {
+      "chibi": "chars/ernie/chibi.json",
+      "full": "chars/ernie/full_cute.json"
+    },
+    "gpt_cute": {
+      "chibi": "chars/gpt/chibi.json",
+      "full": "chars/gpt/full_cute.json"
     }
   },
   "rooms": {

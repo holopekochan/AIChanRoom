@@ -947,10 +947,21 @@ const DEEPSEEK_RICE_LINE: L5One = {
   ko: "따끈따끈한 흰쌀밥!! 너무 행복해!! ♥",
 };
 
+const GEMINI_BANANA_LINE: L5One = {
+  en: "Ooh, a fresh banana!! Nano Banana power up!! 🍌✦",
+  "zh-CN": "哇，是大香蕉！！Nano Banana 能量满满！！🍌✦",
+  "zh-TW": "哇，是大香蕉！！Nano Banana 能量滿滿！！🍌✦",
+  ja: "わぁ、バナナだ！！Nano Banana パワー全開だよ！！🍌✦",
+  ko: "우와, 바나나다!! Nano Banana 파워 충전!! 🍌✦",
+};
+
 export function rewardLine(kind: "pat" | "food" | "gift", charId?: string, icon?: string): string {
   const l = lang();
   if (kind === "food" && charId === "deepseek" && icon === "🍚") {
     return DEEPSEEK_RICE_LINE[l] ?? DEEPSEEK_RICE_LINE.en;
+  }
+  if (kind === "food" && charId === "gemini" && icon === "🍌") {
+    return GEMINI_BANANA_LINE[l] ?? GEMINI_BANANA_LINE.en;
   }
   const list = REWARD_LINES[kind][l] ?? REWARD_LINES[kind].en;
   return pick(list);
