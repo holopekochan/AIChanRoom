@@ -664,13 +664,14 @@ export class UI {
         "div",
         { class: "modal-card wide" },
         h("div", { class: "modal-head" }, h("b", {}, t("meet.title")), h("span", { class: "grow" }), h("button", { class: "icon-btn", onclick: () => (m.hidden = true), "aria-label": "Close" }, "✕")),
-        h("div", { class: "meet-mode-row" }, h("div", { class: "seg meet-mode-seg" }, btnPar, btnRnd), chairHint),
+        h("div", { class: "meet-mode-row" }, h("div", { class: "seg meet-mode-seg" }, btnPar, btnRnd)),
         descEl,
         q,
         h("div", { class: "picks" }, ...checks),
         h(
           "div",
           { class: "row end" },
+          chairHint,
           h(
             "button",
             {
