@@ -793,25 +793,26 @@ input[type="number"] {
 }
 .pick-chair {
   margin-left: 2px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  padding: 2px 7px;
+  border: 0;
+  background: transparent;
+  padding: 2px;
   font: inherit;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.32;
+  filter: grayscale(0.75);
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition: opacity 0.14s, filter 0.14s, transform 0.14s;
 }
 .pick-chair:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  opacity: 0.85;
+  filter: grayscale(0.15);
+  transform: scale(1.12);
 }
 .pick-chair.on {
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  border-color: transparent;
-  color: #fff;
+  opacity: 1;
+  filter: drop-shadow(0 2px 5px rgba(245, 166, 35, 0.45));
+  transform: scale(1.15);
 }
 .meet-chair-bar {
   display: flex;
