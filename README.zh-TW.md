@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/icon.png" width="128" height="128" alt="AI-chan Room 圖示" />
+<img src="docs/readme_icon.png" width="128" height="128" alt="AI-chan Room 圖示" />
 
 # AI-chan Room（AI 醬的小屋）
 
@@ -16,7 +16,7 @@
 
 <br />
 
-<img src="public/assets/title.webp" width="90%" alt="AI-chan Room 展示圖" />
+<img src="docs/readme_title.webp" width="90%" alt="AI-chan Room 展示圖" />
 
 </div>
 
