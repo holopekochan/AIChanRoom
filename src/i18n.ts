@@ -69,6 +69,7 @@ const DICT: Record<string, Record<Lang, string>> = {
   "dock.settings": { en: "Settings", "zh-CN": "设置", "zh-TW": "設定", ja: "設定", ko: "설정" },
   "top.radio": { en: "Room radio & music", "zh-CN": "房间电台与音乐", "zh-TW": "房間電台與音樂", ja: "ルームラジオ＆音楽", ko: "룸 라디오 및 음악" },
   "top.time": { en: "Day / night", "zh-CN": "昼夜切换", "zh-TW": "晝夜切換", ja: "昼 / 夜", ko: "낮 / 밤" },
+  "top.clockTip": { en: "Click to switch 12h / 24h", "zh-CN": "点击切换 12/24 小时制", "zh-TW": "點擊切換 12/24 小時制", ja: "クリックで 12h / 24h 切替", ko: "클릭하여 12/24시간제 전환" },
   "top.style": { en: "Tall or chibi", "zh-CN": "高挑 / Q 版", "zh-TW": "高挑 / Q 版", ja: "等身 / ちび", ko: "기본 / 치비" },
   "top.photo": { en: "Take a photo", "zh-CN": "合影拍照", "zh-TW": "合影拍照", ja: "記念写真", ko: "단체 사진" },
 
@@ -267,6 +268,7 @@ const DICT: Record<string, Record<Lang, string>> = {
   "set.batteryHelp": { en: "30 frames a second and plain resolution. Good for phones and laptops.", "zh-CN": "30 FPS 与标准分辨率，适合手机与笔记本。", "zh-TW": "30 FPS 與標準解析度，適合手機與筆電。", ja: "30 FPS・標準解像度で動作します（スマホ・ノートPC向け）。", ko: "30 FPS와 기본 해상도로 실행합니다 (모바일/노트북 추천)." },
   "set.reduceMotion": { en: "Reduce motion", "zh-CN": "减弱动效", "zh-TW": "減弱動態效果", ja: "モーションを減らす", ko: "모션 줄이기" },
   "set.reduceMotionHelp": { en: "No breathing, cross-fades, window effect, and less weather.", "zh-CN": "关闭呼吸动画、过渡渐变、窗景视差并减少天气粒子。", "zh-TW": "關閉呼吸動畫、過渡漸變、窗景視差並減少天氣粒子。", ja: "呼吸・フェード・ウィンドウ効果を抑え、天気演出を軽くします。", ko: "호흡, 페이드, 창문 효과를 끄고 날씨 효과를 줄입니다." },
+  "set.clock": { en: "Show clock", "zh-CN": "显示时钟", "zh-TW": "顯示時鐘", ja: "時計を表示", ko: "시계 표시" },
   "set.fps": { en: "Show FPS", "zh-CN": "显示 FPS", "zh-TW": "顯示 FPS", ja: "FPS を表示", ko: "FPS 표시" },
   "break.enable": { en: "Break timer (rest reminder)", "zh-CN": "定时休息提醒（Break Timer）", "zh-TW": "定時休息提醒（Break Timer）", ja: "休憩タイマー（リマインダー）", ko: "휴식 타이머 (휴식 알림)" },
   "break.enableHelp": { en: "Reminds you to stretch and rest your eyes on a schedule.", "zh-CN": "按设定间隔提醒你起身伸懒腰、放松眼睛。", "zh-TW": "按設定間隔提醒你起身伸懶腰、放鬆眼睛。", ja: "設定した間隔でストレッチや目の休憩をお知らせします。", ko: "설정한 간격마다 스트레칭과 눈 휴식을 알려줍니다." },

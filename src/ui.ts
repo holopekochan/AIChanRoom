@@ -69,8 +69,12 @@ export class UI {
     this.buildMusicBar();
     musicPlayer.on(() => this.syncRadioUi());
     window.setInterval(() => this.tickMusicBar(), 250);
-    window.setInterval(() => this.tickBreakTimer(), 1000);
+    window.setInterval(() => {
+      this.tickBreakTimer();
+      this.syncClock();
+    }, 1000);
     this.syncBreakPill();
+    this.syncClock();
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) document.title = this.baseTitle;
     });
@@ -78,6 +82,9 @@ export class UI {
       this.renderRoster();
       if (changed.includes("breakEnabled") || changed.includes("breakIntervalMin")) {
         this.resetBreakTimer();
+      }
+      if (changed.includes("showClock") || changed.includes("clock24h") || changed.includes("lang")) {
+        this.syncClock();
       }
     });
     document.addEventListener("keydown", (e) => {
@@ -160,12 +167,26 @@ export class UI {
           ]
         : []),
       h("button", { class: "break-pill", id: "btn-break", hidden: !store.settings.breakEnabled, title: t("break.enable"), onclick: () => this.openBreakModal() }, "☕ 30:00"),
+      h(
+        "button",
+        {
+          class: "clock-pill",
+          id: "btn-clock",
+          hidden: !store.settings.showClock,
+          title: t("top.clockTip"),
+          "aria-label": t("top.clockTip"),
+          onclick: () => store.set("clock24h", !store.settings.clock24h),
+        },
+        "🕒 --:--",
+      ),
       h("button", { class: "round-btn", title: t("top.radio"), "aria-label": t("top.radio"), id: "btn-radio", onclick: () => this.openRadio() }, "🎵"),
       h("button", { class: "round-btn", title: t("top.time"), "aria-label": t("top.time"), id: "btn-time", onclick: () => this.cycleTime() }, this.timeIcon()),
       h("button", { class: "round-btn", title: t("top.style"), "aria-label": t("top.style"), id: "btn-style", onclick: () => store.set("style", store.settings.style === "full" ? "chibi" : "full") }, store.settings.style === "full" ? "🧍" : "🧸"),
       h("button", { class: "round-btn", title: t("top.photo"), "aria-label": t("top.photo"), id: "btn-photo", onclick: () => void this.photo() }, "📷"),
       h("span", { id: "fps", class: "fps" }),
     );
+    this.lastClockText = "";
+    this.syncClock();
   }
 
   private refreshDock() {
@@ -923,6 +944,7 @@ export class UI {
       this.toggle(t("set.notify"), "notify", t("set.notifyHelp")),
       this.toggle(t("set.battery"), "batterySaver", t("set.batteryHelp")),
       this.toggle(t("set.reduceMotion"), "reduceMotion", t("set.reduceMotionHelp")),
+      this.toggle(t("set.clock"), "showClock"),
       this.toggle(t("set.fps"), "showFps"),
     );
   }
@@ -2412,6 +2434,37 @@ export class UI {
     $("toasts").append(t);
     setTimeout(() => t.classList.add("out"), 3800);
     setTimeout(() => t.remove(), 4300);
+  }
+
+  private lastClockText = "";
+  private syncClock() {
+    const el = document.getElementById("btn-clock");
+    if (!el) return;
+    el.hidden = !store.settings.showClock;
+    if (!store.settings.showClock) return;
+    const now = new Date();
+    const h24 = now.getHours();
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    let text: string;
+    if (store.settings.clock24h) {
+      text = `🕒 ${String(h24).padStart(2, "0")}:${mm}`;
+    } else {
+      const h12 = h24 % 12 || 12;
+      const ap = h24 >= 12 ? "PM" : "AM";
+      text = `🕒 ${h12}:${mm} ${ap}`;
+    }
+    if (text !== this.lastClockText) {
+      this.lastClockText = text;
+      el.textContent = text;
+    }
+    let dateStr = "";
+    try {
+      dateStr = new Intl.DateTimeFormat(store.settings.lang, { weekday: "short", month: "short", day: "numeric" }).format(now);
+    } catch {
+      dateStr = now.toDateString();
+    }
+    const tip = `${dateStr} · ${t("top.clockTip")}`;
+    if (el.title !== tip) el.title = tip;
   }
 
   setFps(v: number) {

@@ -127,6 +127,33 @@ button {
   box-shadow: var(--shadow);
   font-size: 20px;
 }
+.clock-pill {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, border-color 0.15s;
+}
+.clock-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.clock-pill[hidden] {
+  display: none;
+}
 .grow {
   flex: 1;
 }
@@ -1223,6 +1250,12 @@ input[type="number"] {
     width: 36px;
     height: 36px;
     font-size: 16px;
+  }
+  .clock-pill {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    gap: 4px;
   }
   .demo-pill {
     height: 36px;
