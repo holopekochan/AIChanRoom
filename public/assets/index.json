@@ -71,6 +71,22 @@
     "grok_cute": {
       "chibi": "chars/grok/chibi.json",
       "full": "chars/grok/full_cute.json"
+    },
+    "gemini_cute": {
+      "chibi": "chars/gemini/chibi.json",
+      "full": "chars/gemini/full_cute.json"
+    },
+    "minimax_cute": {
+      "chibi": "chars/minimax/chibi.json",
+      "full": "chars/minimax/full_cute.json"
+    },
+    "ernie_cute": {
+      "chibi": "chars/ernie/chibi.json",
+      "full": "chars/ernie/full_cute.json"
+    },
+    "gpt_cute": {
+      "chibi": "chars/gpt/chibi.json",
+      "full": "chars/gpt/full_cute.json"
     }
   },
   "rooms": {
