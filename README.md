@@ -26,6 +26,8 @@ A free, non-commercial cozy virtual room that visualizes your AI coding agents' 
 
 Runs in the browser on PCs and phones. Give any character a task in Chat and she walks to her desk, types while a real AI writes the answer, and brings it back to you.
 
+**Tested displays**: I mainly run AI-chan Room on a HUION Kamvas Pro 12 pen display (graphic drawing tablet with screen) as my second monitor. The room has been tested on that drawing tablet, an ultrawide monitor, and a Full HD (1920×1080) monitor.
+
 > **Privacy & Self-Hosting Notice**: All settings, chats, and API keys are stored **locally in your browser (`localStorage`) only** and are never sent to any external server other than the AI provider you choose. If you deploy or self-host this project on your own website, you are responsible for securing your deployment (HTTPS, access control, never exposing the local dev bridge/CLI/MCP endpoints to the public internet, and building with `VITE_DEMO=1` for public previews).
 
 ---
