@@ -1,6 +1,7 @@
 // Everything drawn in HTML on top of the room: character chips, chat, meetings, settings, edit bar, toasts.
 import { detectProxy, listModels, modelLabel, proxyAvailable, testKey } from "./ai";
 import { getIndex, hasCuteLook, portraitUrl } from "./assets";
+import { GpuPanel } from "./gpu";
 import { bridgeState } from "./bridge";
 import { CAST, CAST_BY_ID, charName, MAIN_FOUR, PRESETS } from "./cast";
 import { specFor, type Furniture } from "./furniture";
@@ -89,6 +90,8 @@ export class UI {
       if (changed.includes("showClock") || changed.includes("clock24h") || changed.includes("lang")) {
         this.syncClock();
       }
+      if (changed.includes("showGpu")) this.gpu.setEnabled(store.settings.showGpu);
+      if (changed.includes("lang")) this.gpu.refresh();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") this.closeAll();
@@ -169,6 +172,7 @@ export class UI {
             ),
           ]
         : []),
+      this.gpu.pill,
       h("button", { class: "break-pill", id: "btn-break", hidden: !store.settings.breakEnabled, title: t("break.enable"), onclick: () => this.openBreakModal() }, "☕ 30:00"),
       h(
         "button",
@@ -190,6 +194,7 @@ export class UI {
     );
     this.lastClockText = "";
     this.syncClock();
+    this.gpu.setEnabled(store.settings.showGpu);
   }
 
   private refreshDock() {
@@ -1170,6 +1175,7 @@ export class UI {
       this.toggle(t("set.battery"), "batterySaver", t("set.batteryHelp")),
       this.toggle(t("set.reduceMotion"), "reduceMotion", t("set.reduceMotionHelp")),
       this.toggle(t("set.clock"), "showClock"),
+      this.toggle(t("set.gpu"), "showGpu", t("set.gpuHelp")),
       this.toggle(t("set.fps"), "showFps"),
     );
   }
@@ -2669,6 +2675,7 @@ export class UI {
     setTimeout(() => t.remove(), 4300);
   }
 
+  private gpu = new GpuPanel();
   private lastClockText = "";
   private syncClock() {
     const el = document.getElementById("btn-clock");

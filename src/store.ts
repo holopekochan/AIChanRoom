@@ -52,6 +52,7 @@ export interface Settings {
   bgAspect: "16:9" | "16:10" | "21:9";
   showFps: boolean;
   showClock: boolean;
+  showGpu: boolean;
   clock24h: boolean;
   useProxy: boolean;
   openrouterForAll: boolean;
@@ -92,6 +93,7 @@ export const DEFAULT_SETTINGS: Settings = {
   bgAspect: detectBgAspect(),
   showFps: false,
   showClock: true,
+  showGpu: true,
   clock24h: true,
   useProxy: true,
   openrouterForAll: false,
