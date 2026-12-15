@@ -36,7 +36,6 @@ export interface GpuReport {
   cuda: string | null;
   gpus: GpuStat[];
   jobs: GpuJob[];
-  otherApps: { count: number; names: string[] } | null;
   system?: SystemStat;
   at: number;
 }
@@ -150,7 +149,6 @@ export class GpuPanel {
   private open = false;
   private enabled = false;
   private serverFails = 0;
-  private showApps = false;
 
   constructor() {
     this.pill = document.createElement("button");
@@ -167,10 +165,6 @@ export class GpuPanel {
     this.card.onclick = (e) => {
       const btn = (e.target as HTMLElement).closest("[data-act]") as HTMLElement | null;
       if (btn?.dataset.act === "close") this.close();
-      if (btn?.dataset.act === "apps") {
-        this.showApps = !this.showApps;
-        this.render();
-      }
       e.stopPropagation();
     };
     document.body.append(this.card);
@@ -244,10 +238,7 @@ export class GpuPanel {
       } else if (r.ok) {
         const prev = this.report;
         this.report = (await r.json()) as GpuReport;
-        if (!this.open && prev) {
-          this.report.jobs = prev.jobs;
-          this.report.otherApps = prev.otherApps;
-        }
+        if (!this.open && prev) this.report.jobs = prev.jobs;
         this.serverFails = 0;
         const g = this.report.gpus[0];
         if (g?.util != null) {
@@ -325,7 +316,7 @@ export class GpuPanel {
   }
 
   private liveHtml(r: GpuReport) {
-    const host = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "" : `<span class="gpu-host">${esc(t("gpu.host", { host: r.host }))}</span>`;
+    const host = !r.host || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "" : `<span class="gpu-host">${esc(t("gpu.host", { host: r.host }))}</span>`;
     const parts = r.gpus.map((g, i) => {
       const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🎮 ${esc(g.name)}</div>`;
       const chips = this.chips([
@@ -362,11 +353,6 @@ export class GpuPanel {
           })
           .join("")
       : `<div class="gpu-empty">${esc(t("gpu.idle"))}</div>`;
-    const apps = r.otherApps?.count && !r.otherApps.names.length
-      ? `<div class="gpu-apps"><span>🪟 ${esc(t("gpu.apps", { n: r.otherApps.count }))}</span></div>`
-      : r.otherApps?.count
-      ? `<button class="gpu-apps" data-act="apps"><span>🪟 ${esc(t("gpu.apps", { n: r.otherApps.count }))}</span><span class="names">${esc(this.showApps ? "▴" : `${r.otherApps.names.slice(0, 3).join(", ")}… ▾`)}</span></button>${this.showApps ? `<div class="gpu-applist">${r.otherApps.names.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : ""}`
-      : "";
     const sys = r.system;
     const pc = sys
       ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
@@ -375,7 +361,7 @@ export class GpuPanel {
           memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
         ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
       : "";
-    const running = r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}${apps}` : "";
+    const running = r.gpus.length && (r.platform === "linux" || r.platform === "wsl") ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}` : "";
     return `${parts.join("")}${pc}${running}`;
   }
 

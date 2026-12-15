@@ -370,22 +370,6 @@ async function nvidiaApps(smi) {
     });
 }
 
-function appLabel(name) {
-  return path.win32.basename(path.posix.basename(name || "")).replace(/\.exe$/i, "");
-}
-
-const HIDDEN_WIN_APPS = /^(explorer|dwm|ShellHost|ShellExperienceHost|StartMenuExperienceHost|SearchHost|SearchApp|TextInputHost|LockApp|CrossDeviceResume|PhoneExperienceHost|ApplicationFrameHost|SystemSettings|Widgets|msedgewebview2|NVIDIA Overlay|NVIDIA app|nvcontainer|RtkAudUService64|SecurityHealthSystray|ctfmon|backgroundTaskHost|RuntimeBroker)$/i;
-
-let winAppsCache = { at: 0, value: null };
-async function windowsApps() {
-  if (!IS_WSL || !fs.existsSync(WIN_SMI)) return null;
-  if (Date.now() - winAppsCache.at < 10000) return winAppsCache.value;
-  const apps = await nvidiaApps(WIN_SMI);
-  const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
-  winAppsCache = { at: Date.now(), value: { count: names.length, names } };
-  return winAppsCache.value;
-}
-
 export function createGpuReader(resolveBin) {
   let smi;
   const gpuStore = { cache: { at: 0, value: null }, pending: null };
@@ -407,19 +391,10 @@ export function createGpuReader(resolveBin) {
   }
 
   async function sampleJobs(hasGpu) {
-    let jobs = [];
-    let otherApps = null;
-    if (!hasGpu) return { jobs, otherApps };
+    if (!hasGpu || process.platform !== "linux") return { jobs: [] };
     const apps = smi ? await nvidiaApps(smi) : [];
-    if (process.platform === "linux") {
-      const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
-      jobs = linuxGpuProcs(memByPid);
-    } else {
-      const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
-      otherApps = { count: names.length, names };
-    }
-    if (IS_WSL) otherApps = await windowsApps();
-    return { jobs, otherApps };
+    const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
+    return { jobs: linuxGpuProcs(memByPid) };
   }
 
   function cached(store, ttl, make) {
@@ -434,12 +409,11 @@ export function createGpuReader(resolveBin) {
 
   return async function readGpu({ jobs = false, local = true } = {}) {
     const base = await cached(gpuStore, 1500, sampleGpus);
-    const out = { ...base, jobs: [], otherApps: null };
+    const out = { ...base, jobs: [] };
     if (jobs) Object.assign(out, await cached(jobStore, 5000, () => sampleJobs(base.available)));
     if (!local) {
       out.host = null;
       out.jobs = out.jobs.map(({ pid, ...j }) => j);
-      out.otherApps = out.otherApps ? { count: out.otherApps.count, names: [] } : null;
     }
     return out;
   };

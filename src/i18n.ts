@@ -507,7 +507,6 @@ const DICT: Record<string, Record<Lang, string>> = {
   "gpu.running": { en: "running {time}", "zh-CN": "已运行 {time}", "zh-TW": "已執行 {time}", ja: "{time} 実行中", ko: "{time} 실행 중" },
   "gpu.epoch": { en: "Epoch {n} / {total}", "zh-CN": "第 {n} / {total} 轮", "zh-TW": "第 {n} / {total} 輪", ja: "エポック {n} / {total}", ko: "에포크 {n} / {total}" },
   "gpu.idle": { en: "No jobs on the GPU right now.", "zh-CN": "GPU 上暂时没有任务。", "zh-TW": "GPU 上目前沒有工作。", ja: "いま GPU で動いているジョブはありません。", ko: "지금 GPU에서 실행 중인 작업이 없습니다." },
-  "gpu.apps": { en: "{n} Windows apps", "zh-CN": "{n} 个 Windows 应用", "zh-TW": "{n} 個 Windows 應用程式", ja: "Windows アプリ {n} 個", ko: "Windows 앱 {n}개" },
   "gpu.browserOnly": {
     en: "Usage, temperature and running jobs show up when the game runs on this PC with npm run dev.",
     "zh-CN": "在这台电脑上用 npm run dev 运行游戏时，会显示使用率、温度和正在运行的任务。",
