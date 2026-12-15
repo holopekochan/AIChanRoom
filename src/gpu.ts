@@ -71,12 +71,6 @@ function gb(mib: number | null) {
   return mib == null ? "–" : (mib / 1024).toFixed(1);
 }
 
-function memSize(mib: number | null) {
-  if (mib == null) return null;
-  const g = mib / 1024;
-  return `${g >= 10 ? Math.round(g) : g.toFixed(1)} GB`;
-}
-
 function since(ms: number | null) {
   if (!ms) return null;
   const s = Math.max(0, (Date.now() - ms) / 1000);
@@ -266,26 +260,26 @@ export class GpuPanel {
     const sysText = sys ? `<span class="t pc">· CPU ${sys.cpuUtil ?? "–"}% · RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>` : "";
     if (g) {
       const temp = g.tempC != null ? `<span class="t">${Math.round(g.tempC)}°C</span>` : "";
-      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}${sysText}`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}${sysText}`;
       this.pill.title = g.name;
     } else if (sys) {
       this.pill.innerHTML = `💻 <b>CPU</b> <span class="mini"><i style="width:${pct(sys.cpuUtil, 100)}%"></i></span> ${sys.cpuUtil ?? "–"}% <span class="t">RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>`;
       this.pill.title = sys.cpuModel ?? "CPU";
     } else if (this.browserGpu) {
-      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
       this.pill.title = this.browserGpu.name;
     } else if (this.noServer || this.serverFails >= 3) {
       this.pill.hidden = true;
       return;
     } else {
-      this.pill.innerHTML = `🎮 <b>GPU</b>`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b>`;
     }
     this.pill.hidden = false;
     this.pill.setAttribute("aria-label", t("gpu.title"));
     if (this.open) this.card.innerHTML = live ? this.liveHtml(live) : this.browserHtml();
   }
 
-  private head(name: string, badge: string, icon = "🎮") {
+  private head(name: string, badge: string, icon = "🖥️") {
     return `<div class="gpu-head"><b>${icon} ${esc(name)}</b>${badge}<button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>`;
   }
 
@@ -306,12 +300,11 @@ export class GpuPanel {
   private liveHtml(r: GpuReport) {
     const host = !r.host || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "" : `<span class="gpu-host">${esc(t("gpu.host", { host: r.host }))}</span>`;
     const parts = r.gpus.map((g, i) => {
-      const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🎮 ${esc(g.name)}</div>`;
+      const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🖥️ ${esc(g.name)}</div>`;
       const chips = this.chips([
         g.arch,
         g.cores ? t("gpu.cores", { n: g.cores }) : null,
-        memSize(g.memTotalMiB),
-        g.powerLimitW ? `${Math.round(g.powerLimitW)} W` : null,
+        g.powerLimitW && g.powerW == null ? `${Math.round(g.powerLimitW)} W` : null,
         g.pcieGen ? `PCIe ${g.pcieGen}.0` : null,
         g.driver ? `${t("gpu.driver")} ${g.driver}` : null,
         i === 0 && r.cuda ? `CUDA ${r.cuda}` : null,
@@ -344,9 +337,8 @@ export class GpuPanel {
     const sys = r.system;
     const pc = sys
       ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" && sys.scope !== "windows" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
-          r.gpus.length ? sys.cpuModel : null,
+          r.gpus.length && !r.gpus.some((g) => g.name === sys.cpuModel) ? sys.cpuModel : null,
           sys.threads ? t("gpu.threads", { n: sys.threads }) : null,
-          memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
         ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
       : "";
     const running = r.gpus.length && (r.platform === "linux" || r.platform === "wsl" || r.platform === "win32") ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}` : "";
