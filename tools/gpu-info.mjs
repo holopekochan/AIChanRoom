@@ -321,7 +321,9 @@ function cpuTimes() {
 }
 
 let lastCpu = cpuTimes();
+let lastCpuAt = Date.now();
 async function systemStats() {
+  if (Date.now() - lastCpuAt > 10000) lastCpu = cpuTimes();
   let now = cpuTimes();
   if (now.total - lastCpu.total < 50) {
     await new Promise((r) => setTimeout(r, 250));
@@ -330,6 +332,7 @@ async function systemStats() {
   const dTotal = now.total - lastCpu.total;
   const util = dTotal > 0 ? Math.round(Math.max(0, Math.min(100, (1 - (now.idle - lastCpu.idle) / dTotal) * 100))) : null;
   lastCpu = now;
+  lastCpuAt = Date.now();
   let totalMiB = os.totalmem() / 1048576;
   let freeMiB = os.freemem() / 1048576;
   if (process.platform === "linux") {

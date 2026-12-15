@@ -371,7 +371,7 @@ export class GpuPanel {
     const pc = sys
       ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
           r.gpus.length ? sys.cpuModel : null,
-          t("gpu.threads", { n: sys.threads }),
+          sys.threads ? t("gpu.threads", { n: sys.threads }) : null,
           memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
         ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
       : "";
