@@ -58,7 +58,6 @@ interface BrowserGpu {
   arch: string | null;
 }
 
-const HISTORY_MS = 60000;
 const RETRY_MS = 30000;
 const POLL_OPEN_MS = 2000;
 const POLL_CLOSED_MS = 5000;
@@ -147,7 +146,6 @@ export class GpuPanel {
   private card: HTMLDivElement;
   private report: GpuReport | null = null;
   private browserGpu: BrowserGpu | null = null;
-  private history: { at: number; v: number }[] = [];
   private noServer = false;
   private timer = 0;
   private open = false;
@@ -244,12 +242,6 @@ export class GpuPanel {
         this.report = (await r.json()) as GpuReport;
         if (!this.open && prev) this.report.jobs = prev.jobs;
         this.serverFails = 0;
-        const g = this.report.gpus[0];
-        if (g?.util != null) {
-          const now = Date.now();
-          this.history.push({ at: now, v: g.util });
-          while (this.history.length && now - this.history[0].at > HISTORY_MS) this.history.shift();
-        }
       } else throw new Error(String(r.status));
     } catch {
       this.serverFails += 1;
@@ -311,19 +303,6 @@ export class GpuPanel {
     return `<div class="gpu-row"><span class="k">${esc(label)}</span><div class="gpu-bar${warm ? " warm" : ""}"><i style="width:${v.toFixed(1)}%"></i></div><span class="v">${esc(text)}</span></div>`;
   }
 
-  private spark() {
-    if (this.history.length < 2) return "";
-    const w = 360;
-    const hgt = 44;
-    const now = Date.now();
-    const xs = this.history.map((p) => Math.max(0, w - ((now - p.at) / HISTORY_MS) * w));
-    const pts = this.history.map((p, i) => `${xs[i].toFixed(1)},${(hgt - 3 - (p.v / 100) * (hgt - 8)).toFixed(1)}`);
-    const line = `M${pts.join(" L")}`;
-    const off = xs[0];
-    const end = xs[xs.length - 1];
-    return `<div class="gpu-spark"><small>${esc(t("gpu.last", { s: HISTORY_MS / 1000 }))}</small><svg viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><path d="${line} L${end.toFixed(1)},${hgt} L${off.toFixed(1)},${hgt} Z" class="fill"/><path d="${line}" class="line"/></svg></div>`;
-  }
-
   private liveHtml(r: GpuReport) {
     const host = !r.host || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "" : `<span class="gpu-host">${esc(t("gpu.host", { host: r.host }))}</span>`;
     const parts = r.gpus.map((g, i) => {
@@ -339,7 +318,6 @@ export class GpuPanel {
       ]);
       const rows = [
         g.util != null ? this.row(t("gpu.usage"), g.util, `${g.util} %`) : "",
-        i === 0 ? this.spark() : "",
         g.memTotalMiB ? this.row(t(g.unified ? "gpu.unified" : "gpu.vram"), pct(g.memUsedMiB, g.memTotalMiB), `${gb(g.memUsedMiB)} / ${gb(g.memTotalMiB)} GB`) : "",
         g.tempC != null ? this.row(t("gpu.temp"), pct(g.tempC, 100), `${Math.round(g.tempC)} °C`, true) : "",
         g.powerW != null ? this.row(t("gpu.power"), pct(g.powerW, g.powerLimitW), g.powerLimitW ? `${Math.round(g.powerW)} / ${Math.round(g.powerLimitW)} W` : `${Math.round(g.powerW)} W`, true) : "",

@@ -505,7 +505,6 @@ const DICT: Record<string, Record<Lang, string>> = {
   "gpu.clock": { en: "Clock", "zh-CN": "频率", "zh-TW": "時脈", ja: "クロック", ko: "클럭" },
   "gpu.fan": { en: "Fan", "zh-CN": "风扇", "zh-TW": "風扇", ja: "ファン", ko: "팬" },
   "gpu.driver": { en: "Driver", "zh-CN": "驱动", "zh-TW": "驅動", ja: "ドライバー", ko: "드라이버" },
-  "gpu.last": { en: "last {s} s", "zh-CN": "最近 {s} 秒", "zh-TW": "最近 {s} 秒", ja: "直近 {s} 秒", ko: "최근 {s}초" },
   "gpu.now": { en: "Running now", "zh-CN": "正在运行", "zh-TW": "正在執行", ja: "実行中", ko: "실행 중" },
   "gpu.host": { en: "on {host}", "zh-CN": "在 {host}", "zh-TW": "在 {host}", ja: "{host} 上", ko: "{host}에서" },
   "gpu.running": { en: "running {time}", "zh-CN": "已运行 {time}", "zh-TW": "已執行 {time}", ja: "{time} 実行中", ko: "{time} 실행 중" },
