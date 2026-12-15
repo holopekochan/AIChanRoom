@@ -609,7 +609,7 @@ export class UI {
         btn.classList.toggle("on", id === chosenChair);
       }
       const showHint = this.meetingMode === "roundtable" && !!chosenChair;
-      chairHint.hidden = !showHint;
+      chairHint.style.visibility = showHint ? "visible" : "hidden";
       if (showHint && chosenChair) {
         chairHint.textContent = t("meet.chairHint", { name: CAST_BY_ID[chosenChair]?.name ?? chosenChair });
       }
@@ -670,7 +670,7 @@ export class UI {
         h("div", { class: "picks" }, ...checks),
         h(
           "div",
-          { class: "row end" },
+          { class: "meet-foot" },
           chairHint,
           h(
             "button",
@@ -1365,6 +1365,15 @@ export class UI {
       bridgeState.clis.claude ? "Claude Code (claude)" : null,
       bridgeState.clis.codex ? "ChatGPT Codex (codex)" : null,
     ].filter(Boolean);
+    const linkDetectedClis = (onlyMissing: boolean) => {
+      const links: [string, boolean, KeyConfig][] = [
+        ["gemini", bridgeState.clis.agy, { preset: "agy_cli", baseUrl: "agy", model: "", key: "" }],
+        ["claude", bridgeState.clis.claude, { preset: "claude_cli", baseUrl: "claude", model: "sonnet", key: "" }],
+        ["gpt", bridgeState.clis.codex, { preset: "codex_cli", baseUrl: "codex", model: "", key: "" }],
+      ];
+      for (const [id, found, cfg] of links) if (found && !(onlyMissing && store.hasKey(id))) store.setKey(id, cfg);
+      this.renderRoster();
+    };
     const toggleHook = async (target: "agy" | "claude" | "codex" | "all", label: string) => {
       const action = target === "all" ? "install" : bridgeState.hooks[target] ? "remove" : "install";
       try {
@@ -1376,6 +1385,7 @@ export class UI {
         const data = await r.json();
         if (!r.ok || !data.ok) throw new Error(data.error || "Failed");
         if (data.hooks) bridgeState.hooks = data.hooks;
+        if (target === "all") linkDetectedClis(true);
         this.renderSettings();
         if (target === "all") {
           const list = Array.isArray(data.installed) && data.installed.length ? data.installed.join(", ") : "none";
@@ -1392,7 +1402,8 @@ export class UI {
       bridgeState.clis.claude ? "Claude Code" : null,
       bridgeState.clis.codex ? "Codex" : null,
     ].filter(Boolean) as string[];
-    const mcpAdded = bridgeState.mcp.agy || bridgeState.mcp.claude || bridgeState.mcp.codex;
+    const mcpTargets = (["agy", "claude", "codex"] as const).filter((k) => bridgeState.clis[k]);
+    const mcpAdded = mcpTargets.length > 0 && mcpTargets.every((k) => bridgeState.mcp[k]);
     wrap.append(
       h(
         "details",
@@ -1446,11 +1457,8 @@ export class UI {
                       class: "btn primary",
                       disabled: DEMO || undefined,
                       onclick: () => {
-                        if (bridgeState.clis.agy) store.setKey("gemini", { preset: "agy_cli", baseUrl: "agy", model: "", key: "" });
-                        if (bridgeState.clis.claude) store.setKey("claude", { preset: "claude_cli", baseUrl: "claude", model: "sonnet", key: "" });
-                        if (bridgeState.clis.codex) store.setKey("gpt", { preset: "codex_cli", baseUrl: "codex", model: "", key: "" });
+                        linkDetectedClis(false);
                         this.renderSettings();
-                        this.renderRoster();
                         this.toast("Linked detected local CLIs (no API key needed)!");
                       },
                     },
