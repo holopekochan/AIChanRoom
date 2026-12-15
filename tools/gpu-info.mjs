@@ -375,63 +375,76 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
 `;
 
 function createWindowsHostStats() {
-  let child = null;
-  let buffer = "";
-  let waiters = [];
+  let worker = null;
   let idleTimer = null;
   let broken = !IS_WSL || !fs.existsSync(WIN_POWERSHELL);
+  let failures = 0;
 
-  function stop() {
-    if (child) child.stdin.end();
-    child = null;
+  function kill(w) {
+    if (!w || w.dead) return;
+    w.dead = true;
+    if (worker === w) worker = null;
+    for (const fn of w.waiters.splice(0)) fn(null);
+    try {
+      w.child.stdin.end();
+      w.child.kill();
+    } catch {}
   }
 
   function start() {
     const encoded = Buffer.from(WIN_STATS_SCRIPT, "utf16le").toString("base64");
-    child = spawn(WIN_POWERSHELL, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], { stdio: ["pipe", "pipe", "ignore"] });
+    const child = spawn(WIN_POWERSHELL, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], { stdio: ["pipe", "pipe", "ignore"] });
+    const w = { child, waiters: [], buffer: "", dead: false };
     child.on("error", () => {
       broken = true;
-      child = null;
+      kill(w);
     });
-    child.on("exit", () => {
-      child = null;
-      for (const w of waiters.splice(0)) w(null);
-    });
+    child.on("exit", () => kill(w));
+    child.stdin.on("error", () => kill(w));
     child.stdout.setEncoding("utf8");
     child.stdout.on("data", (chunk) => {
-      buffer += chunk;
+      w.buffer += chunk;
       let nl;
-      while ((nl = buffer.indexOf("\n")) >= 0) {
-        const line = buffer.slice(0, nl).trim();
-        buffer = buffer.slice(nl + 1);
+      while ((nl = w.buffer.indexOf("\n")) >= 0) {
+        const line = w.buffer.slice(0, nl).trim();
+        w.buffer = w.buffer.slice(nl + 1);
         let value = null;
         try {
           value = JSON.parse(line);
         } catch {}
-        waiters.shift()?.(value);
+        w.waiters.shift()?.(value);
       }
     });
+    return w;
   }
 
   return async function read() {
     if (broken) return null;
-    if (!child) start();
-    if (!child) return null;
+    if (!worker || worker.dead) worker = start();
+    const w = worker;
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(stop, 60000);
+    idleTimer = setTimeout(() => kill(w), 60000);
+    idleTimer.unref?.();
     const result = await new Promise((resolve) => {
       const timer = setTimeout(() => {
-        waiters = waiters.filter((w) => w !== done);
         resolve(null);
+        kill(w);
       }, 8000);
-      const done = (v) => {
+      w.waiters.push((v) => {
         clearTimeout(timer);
         resolve(v);
-      };
-      waiters.push(done);
-      child.stdin.write("x\n");
+      });
+      try {
+        w.child.stdin.write("x\n");
+      } catch {
+        kill(w);
+      }
     });
-    if (!result || typeof result.totalKB !== "number") return null;
+    if (!result || typeof result.totalKB !== "number") {
+      if (++failures >= 3) broken = true;
+      return null;
+    }
+    failures = 0;
     return {
       cpuModel: String(result.name || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
       threads: Number(result.threads) || 0,
