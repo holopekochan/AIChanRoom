@@ -1,5 +1,5 @@
 import { t } from "./i18n";
-import { gpuPower } from "./gpuPower";
+import { gpuTflops } from "./gpuPower";
 
 export interface GpuStat {
   index: number;
@@ -303,14 +303,8 @@ export class GpuPanel {
   }
 
   private power(name: string | null | undefined, cores?: number | null) {
-    const p = gpuPower(name, cores);
-    if (!p) return "";
-    const items = [
-      p.tflops ? `⚡ ${t("gpu.fp32", { n: p.tflops })}` : null,
-      p.aiTops ? `${p.aiTops} AI TOPS` : null,
-      p.npuTops ? t("gpu.npu", { n: p.npuTops }) : null,
-    ].filter(Boolean) as string[];
-    return items.length ? `<div class="gpu-chips gpu-power" title="${esc(t("gpu.powerHelp"))}">${items.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
+    const tflops = gpuTflops(name, cores);
+    return tflops ? `<div class="gpu-chips gpu-power" title="${esc(t("gpu.powerHelp"))}"><span>${esc(`⚡ ${t("gpu.fp32", { n: tflops })}`)}</span></div>` : "";
   }
 
   private row(label: string, v: number, text: string, warm = false) {
