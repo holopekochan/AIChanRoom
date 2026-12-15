@@ -260,26 +260,26 @@ export class GpuPanel {
     const sysText = sys ? `<span class="t pc">· CPU ${sys.cpuUtil ?? "–"}% · RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>` : "";
     if (g) {
       const temp = g.tempC != null ? `<span class="t">${Math.round(g.tempC)}°C</span>` : "";
-      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}${sysText}`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}${sysText}`;
       this.pill.title = g.name;
     } else if (sys) {
       this.pill.innerHTML = `💻 <b>CPU</b> <span class="mini"><i style="width:${pct(sys.cpuUtil, 100)}%"></i></span> ${sys.cpuUtil ?? "–"}% <span class="t">RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>`;
       this.pill.title = sys.cpuModel ?? "CPU";
     } else if (this.browserGpu) {
-      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
       this.pill.title = this.browserGpu.name;
     } else if (this.noServer || this.serverFails >= 3) {
       this.pill.hidden = true;
       return;
     } else {
-      this.pill.innerHTML = `🎮 <b>GPU</b>`;
+      this.pill.innerHTML = `🖥️ <b>GPU</b>`;
     }
     this.pill.hidden = false;
     this.pill.setAttribute("aria-label", t("gpu.title"));
     if (this.open) this.card.innerHTML = live ? this.liveHtml(live) : this.browserHtml();
   }
 
-  private head(name: string, badge: string, icon = "🎮") {
+  private head(name: string, badge: string, icon = "🖥️") {
     return `<div class="gpu-head"><b>${icon} ${esc(name)}</b>${badge}<button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>`;
   }
 
@@ -300,7 +300,7 @@ export class GpuPanel {
   private liveHtml(r: GpuReport) {
     const host = !r.host || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? "" : `<span class="gpu-host">${esc(t("gpu.host", { host: r.host }))}</span>`;
     const parts = r.gpus.map((g, i) => {
-      const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🎮 ${esc(g.name)}</div>`;
+      const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🖥️ ${esc(g.name)}</div>`;
       const chips = this.chips([
         g.arch,
         g.cores ? t("gpu.cores", { n: g.cores }) : null,
