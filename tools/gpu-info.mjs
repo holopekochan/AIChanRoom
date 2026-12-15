@@ -1,0 +1,381 @@
+import { execFile } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const IS_WSL = process.platform === "linux" && /microsoft/i.test(os.release());
+const WIN_SMI = "/mnt/c/Windows/System32/nvidia-smi.exe";
+
+function run(bin, args, timeout = 4000) {
+  return new Promise((resolve) => {
+    execFile(bin, args, { encoding: "utf8", timeout, windowsHide: true }, (err, stdout) => resolve(err ? null : stdout));
+  });
+}
+
+function findSmi(resolveBin) {
+  const found = resolveBin("nvidia-smi");
+  if (found) return found;
+  const extra = IS_WSL
+    ? ["/usr/lib/wsl/lib/nvidia-smi", WIN_SMI]
+    : process.platform === "win32"
+      ? [path.join(process.env.SystemRoot || "C:\\Windows", "System32", "nvidia-smi.exe"), "C:\\Program Files\\NVIDIA Corporation\\NVSMI\\nvidia-smi.exe"]
+      : [];
+  return extra.find((f) => fs.existsSync(f)) || null;
+}
+
+const num = (v) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+const GPU_FIELDS = [
+  "index",
+  "uuid",
+  "name",
+  "utilization.gpu",
+  "memory.used",
+  "memory.total",
+  "temperature.gpu",
+  "power.draw",
+  "power.limit",
+  "clocks.sm",
+  "clocks.max.sm",
+  "driver_version",
+  "pcie.link.gen.max",
+  "fan.speed",
+];
+
+async function nvidiaGpus(smi) {
+  const out = await run(smi, [`--query-gpu=${GPU_FIELDS.join(",")}`, "--format=csv,noheader,nounits"]);
+  if (!out) return null;
+  return out
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => {
+      const c = line.split(",").map((s) => s.trim());
+      return {
+        index: num(c[0]) ?? 0,
+        vendor: "NVIDIA",
+        name: c[2],
+        util: num(c[3]),
+        memUsedMiB: num(c[4]),
+        memTotalMiB: num(c[5]),
+        tempC: num(c[6]),
+        powerW: num(c[7]),
+        powerLimitW: num(c[8]),
+        clockMHz: num(c[9]),
+        clockMaxMHz: num(c[10]),
+        driver: c[11],
+        pcieGen: num(c[12]),
+        fanPct: num(c[13]),
+      };
+    });
+}
+
+let staticCache = null;
+async function nvidiaStatic(smi) {
+  if (staticCache) return staticCache;
+  const [summary, detail] = await Promise.all([run(smi, []), run(smi, ["-q"], 8000)]);
+  const cuda = summary?.match(/CUDA (?:UMD )?Version:\s*([\d.]+)/)?.[1] ?? null;
+  const archs = [...(detail ?? "").matchAll(/Product Architecture\s*:\s*(.+)/g)].map((m) => m[1].trim());
+  staticCache = { cuda, archs };
+  return staticCache;
+}
+
+function amdGpus() {
+  if (process.platform !== "linux" || IS_WSL) return [];
+  const gpus = [];
+  let cards = [];
+  try {
+    cards = fs.readdirSync("/sys/class/drm").filter((d) => /^card\d+$/.test(d));
+  } catch {
+    return [];
+  }
+  for (const card of cards) {
+    const dev = `/sys/class/drm/${card}/device`;
+    const read = (f) => {
+      try {
+        return fs.readFileSync(path.join(dev, f), "utf8").trim();
+      } catch {
+        return null;
+      }
+    };
+    if (read("vendor") !== "0x1002") continue;
+    const busy = read("gpu_busy_percent");
+    if (busy == null) continue;
+    let tempC = null;
+    try {
+      const hw = fs.readdirSync(path.join(dev, "hwmon"))[0];
+      if (hw) tempC = num(fs.readFileSync(path.join(dev, "hwmon", hw, "temp1_input"), "utf8")) / 1000;
+    } catch {}
+    const used = num(read("mem_info_vram_used"));
+    const total = num(read("mem_info_vram_total"));
+    gpus.push({
+      index: gpus.length,
+      vendor: "AMD",
+      name: read("product_name") || "AMD Radeon GPU",
+      util: num(busy),
+      memUsedMiB: used != null ? used / 1048576 : null,
+      memTotalMiB: total != null ? total / 1048576 : null,
+      tempC,
+      powerW: null,
+      powerLimitW: null,
+      clockMHz: null,
+      clockMaxMHz: null,
+      driver: null,
+      pcieGen: null,
+      fanPct: null,
+    });
+  }
+  return gpus;
+}
+
+let clkTck = 100;
+let bootTimeMs = null;
+function bootTime() {
+  if (bootTimeMs != null) return bootTimeMs;
+  try {
+    const btime = fs.readFileSync("/proc/stat", "utf8").match(/^btime (\d+)/m);
+    bootTimeMs = btime ? Number(btime[1]) * 1000 : 0;
+  } catch {
+    bootTimeMs = 0;
+  }
+  return bootTimeMs;
+}
+
+function procStartMs(pid) {
+  try {
+    const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8");
+    const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+    const ticks = Number(fields[19]);
+    const bt = bootTime();
+    return bt ? bt + (ticks / clkTck) * 1000 : null;
+  } catch {
+    return null;
+  }
+}
+
+function procParent(pid) {
+  try {
+    const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8");
+    return Number(stat.slice(stat.lastIndexOf(")") + 2).split(" ")[1]);
+  } catch {
+    return 0;
+  }
+}
+
+function procCmd(pid) {
+  try {
+    return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0").filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function usesGpuDevice(pid) {
+  try {
+    for (const fd of fs.readdirSync(`/proc/${pid}/fd`)) {
+      let target = "";
+      try {
+        target = fs.readlinkSync(`/proc/${pid}/fd/${fd}`);
+      } catch {
+        continue;
+      }
+      if (target === "/dev/dxg" || /^\/dev\/(nvidia\d+|nvidia-uvm|dri\/renderD\d+|kfd)$/.test(target)) return true;
+    }
+  } catch {}
+  return false;
+}
+
+function argValue(argv, names) {
+  for (let i = 0; i < argv.length; i++) {
+    for (const n of names) {
+      if (argv[i] === n && argv[i + 1]) return argv[i + 1];
+      if (argv[i].startsWith(`${n}=`)) return argv[i].slice(n.length + 1);
+    }
+  }
+  return null;
+}
+
+const INTERPRETERS = /^(python[\d.]*|node|bun|deno|ruby|java|bash|sh|uv|torchrun|accelerate)$/i;
+
+function describeCmd(argv) {
+  if (!argv.length) return { name: "?", detail: null, interpreter: null };
+  const exe = path.basename(argv[0]);
+  let name = exe;
+  let interpreter = null;
+  if (INTERPRETERS.test(exe)) {
+    interpreter = exe.replace(/[\d.]+$/, "");
+    const mIdx = argv.indexOf("-m");
+    const script = mIdx > 0 ? argv[mIdx + 1] : argv.slice(1).find((a) => !a.startsWith("-"));
+    if (script) name = mIdx > 0 ? script : path.basename(script);
+  }
+  const outDir = argValue(argv, ["--output-dir", "--output_dir", "--out-dir", "--outdir", "--save-dir", "--save_dir", "--work-dir", "--work_dir", "--run-dir", "--name"]);
+  return { name, detail: outDir ? path.basename(outDir.replace(/[\\/]+$/, "")) : null, interpreter, outDir };
+}
+
+function readTail(file, bytes = 16384) {
+  let fd;
+  try {
+    fd = fs.openSync(file, "r");
+    const size = fs.fstatSync(fd).size;
+    const start = Math.max(0, size - bytes);
+    const buf = Buffer.alloc(size - start);
+    fs.readSync(fd, buf, 0, buf.length, start);
+    return buf.toString("utf8");
+  } catch {
+    return "";
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+}
+
+function trainingProgress(argv, outDir) {
+  const epochsArg = num(argValue(argv, ["--epochs", "--num-epochs", "--num_epochs", "--max-epochs", "--max_epochs"]));
+  if (!outDir) return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
+  let logs = [];
+  try {
+    logs = fs
+      .readdirSync(outDir)
+      .filter((f) => /\.(jsonl|txt|log)$/i.test(f))
+      .map((f) => path.join(outDir, f))
+      .map((f) => ({ f, m: fs.statSync(f).mtimeMs }))
+      .sort((a, b) => b.m - a.m)
+      .slice(0, 3);
+  } catch {
+    return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
+  }
+  for (const { f } of logs) {
+    const lines = readTail(f).trim().split(/\r?\n/).reverse();
+    for (const line of lines) {
+      const epoch = line.match(/"?epoch"?\s*[:=]\s*(\d+)/i);
+      if (!epoch) continue;
+      const total = line.match(/"?(?:epochs|num_epochs|max_epochs)"?\s*[:=]\s*(\d+)/i);
+      const speed = line.match(/"?(images_per_second|img_per_s|samples_per_second|it_per_s|its)"?\s*[:=]\s*([\d.]+)/i);
+      return {
+        epoch: Number(epoch[1]),
+        epochs: epochsArg ?? (total ? Number(total[1]) : null),
+        speed: speed ? { value: Number(speed[2]), unit: /image|img/i.test(speed[1]) ? "img/s" : /sample/i.test(speed[1]) ? "samples/s" : "it/s" } : null,
+      };
+    }
+  }
+  return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
+}
+
+function linuxGpuProcs(memByPid) {
+  if (process.platform !== "linux") return [];
+  let pids = [];
+  try {
+    pids = fs.readdirSync("/proc").filter((d) => /^\d+$/.test(d)).map(Number);
+  } catch {
+    return [];
+  }
+  const gpuPids = new Set(pids.filter((p) => p !== process.pid && (memByPid.has(p) || usesGpuDevice(p))));
+  const jobs = new Map();
+  for (const pid of gpuPids) {
+    let root = pid;
+    for (let parent = procParent(root); parent > 1 && gpuPids.has(parent); parent = procParent(parent)) root = parent;
+    const argv = procCmd(root);
+    if (!argv.length) continue;
+    const key = argv.join("\0");
+    const job = jobs.get(key) ?? { pid: root, argv, memMiB: 0, procs: 0 };
+    job.procs += 1;
+    job.memMiB += memByPid.get(pid) ?? 0;
+    jobs.set(key, job);
+  }
+  return [...jobs.values()].map((j) => {
+    const d = describeCmd(j.argv);
+    return {
+      pid: j.pid,
+      name: d.name,
+      detail: d.detail,
+      kind: d.interpreter ? `${d.interpreter[0].toUpperCase()}${d.interpreter.slice(1)}` : null,
+      startedAt: procStartMs(j.pid),
+      memMiB: j.memMiB || null,
+      workers: j.procs,
+      progress: trainingProgress(j.argv, d.outDir),
+    };
+  });
+}
+
+async function nvidiaApps(smi) {
+  const out = await run(smi, ["--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader,nounits"]);
+  if (!out) return [];
+  return out
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => {
+      const [pid, name, mem] = line.split(",").map((s) => s.trim());
+      return { pid: Number(pid), name, memMiB: num(mem) };
+    });
+}
+
+function appLabel(name) {
+  return path.win32.basename(path.posix.basename(name || "")).replace(/\.exe$/i, "");
+}
+
+const HIDDEN_WIN_APPS = /^(explorer|dwm|ShellHost|ShellExperienceHost|StartMenuExperienceHost|SearchHost|SearchApp|TextInputHost|LockApp|CrossDeviceResume|PhoneExperienceHost|ApplicationFrameHost|SystemSettings|Widgets|msedgewebview2|NVIDIA Overlay|NVIDIA app|nvcontainer|RtkAudUService64|SecurityHealthSystray|ctfmon|backgroundTaskHost|RuntimeBroker)$/i;
+
+let winAppsCache = { at: 0, value: null };
+async function windowsApps() {
+  if (!IS_WSL || !fs.existsSync(WIN_SMI)) return null;
+  if (Date.now() - winAppsCache.at < 10000) return winAppsCache.value;
+  const apps = await nvidiaApps(WIN_SMI);
+  const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
+  winAppsCache = { at: Date.now(), value: { count: names.length, names } };
+  return winAppsCache.value;
+}
+
+export function createGpuReader(resolveBin) {
+  let smi;
+  let cache = { at: 0, value: null };
+  let pending = null;
+
+  async function sample() {
+    if (smi === undefined) smi = findSmi(resolveBin);
+    let gpus = [];
+    let cuda = null;
+    let jobs = [];
+    let otherApps = null;
+    if (smi) {
+      const [list, stat, apps] = await Promise.all([nvidiaGpus(smi), nvidiaStatic(smi), nvidiaApps(smi)]);
+      gpus = list ?? [];
+      cuda = stat.cuda;
+      gpus.forEach((g, i) => (g.arch = stat.archs[i] ?? null));
+      const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
+      if (process.platform === "linux") {
+        jobs = linuxGpuProcs(memByPid);
+      } else {
+        const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
+        otherApps = { count: names.length, names };
+      }
+      if (IS_WSL) otherApps = await windowsApps();
+    }
+    if (!gpus.length) {
+      gpus = amdGpus();
+      if (gpus.length) jobs = linuxGpuProcs(new Map());
+    }
+    return {
+      available: gpus.length > 0,
+      host: os.hostname(),
+      platform: IS_WSL ? "wsl" : process.platform,
+      cuda,
+      gpus,
+      jobs,
+      otherApps,
+      at: Date.now(),
+    };
+  }
+
+  return async function readGpu() {
+    if (cache.value && Date.now() - cache.at < 1500) return cache.value;
+    if (!pending) {
+      pending = sample()
+        .then((v) => (cache = { at: Date.now(), value: v }).value)
+        .finally(() => (pending = null));
+    }
+    return pending;
+  };
+}
