@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createGpuReader } from "./gpu-info.mjs";
 
 const HOOK_SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "agy-hook.mjs");
 const MCP_SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "mcp-server.mjs");
@@ -227,6 +228,7 @@ function sendJson(res, status, body) {
 
 export function aichanBridgePlugin() {
   const clients = new Set();
+  const readGpu = createGpuReader(resolveBin);
   const activeExternal = new Map();
   let latestRoomReport = { room: "wood", style: "full", characters: [] };
   const clis = {
@@ -609,6 +611,15 @@ export function aichanBridgePlugin() {
       return sendJson(res, 200, { models: ["gpt-5-codex", "o3"] });
     });
     middlewares.use("/api/aichan/cli", (req, res) => void handleCli(req, res));
+    middlewares.use("/api/aichan/gpu", async (req, res) => {
+      if (req.method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
+      try {
+        const u = new URL(req.url || "/", "http://localhost");
+        sendJson(res, 200, await readGpu({ jobs: u.searchParams.get("jobs") === "1", local: isLocalRequest(req) }));
+      } catch (e) {
+        sendJson(res, 500, { error: e.message });
+      }
+    });
   };
 
   return {
