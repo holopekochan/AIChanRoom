@@ -146,13 +146,39 @@ const VALID_CHARS = new Set(["gpt", "claude", "gemini", "deepseek", "glm", "erni
 const VALID_STATUS = new Set(["working", "thinking", "done", "error", "idle", "wave", "cheer", "dance", "say"]);
 const ALLOWED_CLIS = new Set(["agy", "claude", "codex"]);
 
-function hasBin(name) {
-  try {
-    execFileSync("which", [name], { stdio: "ignore", timeout: 1500 });
-    return true;
-  } catch {
-    return false;
+const EXTRA_BIN_DIRS = [
+  path.join(os.homedir(), ".local", "bin"),
+  path.join(os.homedir(), ".npm-global", "bin"),
+  path.join(os.homedir(), ".bun", "bin"),
+  path.join(os.homedir(), ".claude", "local"),
+  path.join(os.homedir(), "bin"),
+  path.dirname(process.execPath),
+  "/usr/local/bin",
+  "/opt/homebrew/bin",
+];
+
+function resolveBin(name) {
+  const dirs = [...(process.env.PATH || "").split(path.delimiter), ...EXTRA_BIN_DIRS].filter(Boolean);
+  const exts = process.platform === "win32" ? (process.env.PATHEXT || ".EXE;.CMD;.BAT").split(";").filter(Boolean).concat("") : [""];
+  for (const dir of dirs) {
+    for (const ext of exts) {
+      const file = path.join(dir, name + ext);
+      try {
+        fs.accessSync(file, process.platform === "win32" ? fs.constants.F_OK : fs.constants.X_OK);
+        if (fs.statSync(file).isFile()) return file;
+      } catch {}
+    }
   }
+  return null;
+}
+
+function hasBin(name) {
+  return resolveBin(name) !== null;
+}
+
+function cliEnv(bin) {
+  const dirs = [path.dirname(bin), path.dirname(process.execPath), process.env.PATH || ""];
+  return { ...process.env, PATH: dirs.filter(Boolean).join(path.delimiter), NO_COLOR: "1" };
 }
 
 function isLocalRequest(req) {
@@ -400,7 +426,8 @@ export function aichanBridgePlugin() {
     }
     const runner = String(body?.runner ?? "").trim();
     if (!ALLOWED_CLIS.has(runner)) return sendJson(res, 400, { error: `Unsupported CLI runner: ${runner}` });
-    if (!hasBin(runner)) return sendJson(res, 404, { error: `Local CLI '${runner}' was not found on PATH.` });
+    const runnerBin = resolveBin(runner);
+    if (!runnerBin) return sendJson(res, 404, { error: `Local CLI '${runner}' was not found on PATH.` });
 
     const model = typeof body?.model === "string" ? body.model.trim() : "";
     const system = typeof body?.system === "string" ? body.system.trim() : "";
@@ -428,9 +455,9 @@ export function aichanBridgePlugin() {
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("Connection", "keep-alive");
 
-    const child = spawn(runner, args, {
+    const child = spawn(runnerBin, args, {
       stdio: [useStdin ? "pipe" : "ignore", "pipe", "pipe"],
-      env: { ...process.env, NO_COLOR: "1" },
+      env: cliEnv(runnerBin),
     });
     if (useStdin && child.stdin) {
       child.stdin.write(fullPrompt);
@@ -566,7 +593,8 @@ export function aichanBridgePlugin() {
       if (!ALLOWED_CLIS.has(runner)) return sendJson(res, 400, { error: `Unsupported runner: ${runner}` });
       if (runner === "agy" && clis.agy) {
         try {
-          const out = execFileSync("agy", ["models"], { encoding: "utf8", timeout: 10000 });
+          const agyBin = resolveBin("agy");
+          const out = execFileSync(agyBin, ["models"], { encoding: "utf8", timeout: 10000, env: cliEnv(agyBin) });
           const models = out
             .split(/\r?\n/)
             .map((l) => l.split("\t"))
