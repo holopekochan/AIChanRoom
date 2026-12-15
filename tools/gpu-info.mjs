@@ -79,8 +79,9 @@ async function nvidiaStatic(smi) {
   const [summary, detail] = await Promise.all([run(smi, []), run(smi, ["-q"], 8000)]);
   const cuda = summary?.match(/CUDA (?:UMD )?Version:\s*([\d.]+)/)?.[1] ?? null;
   const archs = [...(detail ?? "").matchAll(/Product Architecture\s*:\s*(.+)/g)].map((m) => m[1].trim());
-  staticCache = { cuda, archs };
-  return staticCache;
+  const value = { cuda, archs };
+  if (summary && detail) staticCache = value;
+  return value;
 }
 
 function amdGpus() {
@@ -165,6 +166,14 @@ function procParent(pid) {
   }
 }
 
+function procCwd(pid) {
+  try {
+    return fs.readlinkSync(`/proc/${pid}/cwd`);
+  } catch {
+    return null;
+  }
+}
+
 function procCmd(pid) {
   try {
     return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0").filter(Boolean);
@@ -211,7 +220,7 @@ function describeCmd(argv) {
     const script = mIdx > 0 ? argv[mIdx + 1] : argv.slice(1).find((a) => !a.startsWith("-"));
     if (script) name = mIdx > 0 ? script : path.basename(script);
   }
-  const outDir = argValue(argv, ["--output-dir", "--output_dir", "--out-dir", "--outdir", "--save-dir", "--save_dir", "--work-dir", "--work_dir", "--run-dir", "--name"]);
+  const outDir = argValue(argv, ["--output-dir", "--output_dir", "--out-dir", "--outdir", "--save-dir", "--save_dir", "--work-dir", "--work_dir", "--run-dir"]);
   return { name, detail: outDir ? path.basename(outDir.replace(/[\\/]+$/, "")) : null, interpreter, outDir };
 }
 
@@ -231,9 +240,10 @@ function readTail(file, bytes = 16384) {
   }
 }
 
-function trainingProgress(argv, outDir) {
+function trainingProgress(argv, outDir, cwd) {
   const epochsArg = num(argValue(argv, ["--epochs", "--num-epochs", "--num_epochs", "--max-epochs", "--max_epochs"]));
   if (!outDir) return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
+  if (cwd) outDir = path.resolve(cwd, outDir);
   let logs = [];
   try {
     logs = fs
@@ -249,7 +259,7 @@ function trainingProgress(argv, outDir) {
   for (const { f } of logs) {
     const lines = readTail(f).trim().split(/\r?\n/).reverse();
     for (const line of lines) {
-      const epoch = line.match(/"?epoch"?\s*[:=]\s*(\d+)/i);
+      const epoch = line.match(/(?<![\w-])"?epoch"?\s*[:=]\s*(\d+)/i);
       if (!epoch) continue;
       const total = line.match(/"?(?:epochs|num_epochs|max_epochs)"?\s*[:=]\s*(\d+)/i);
       const speed = line.match(/"?(images_per_second|img_per_s|samples_per_second|it_per_s|its)"?\s*[:=]\s*([\d.]+)/i);
@@ -294,7 +304,7 @@ function linuxGpuProcs(memByPid) {
       startedAt: procStartMs(j.pid),
       memMiB: j.memMiB || null,
       workers: j.procs,
-      progress: trainingProgress(j.argv, d.outDir),
+      progress: trainingProgress(j.argv, d.outDir, procCwd(j.pid)),
     };
   });
 }
@@ -307,7 +317,10 @@ async function nvidiaApps(smi) {
     .split(/\r?\n/)
     .filter(Boolean)
     .map((line) => {
-      const [pid, name, mem] = line.split(",").map((s) => s.trim());
+      const parts = line.split(",").map((s) => s.trim());
+      const pid = parts[0];
+      const mem = parts[parts.length - 1];
+      const name = parts.slice(1, -1).join(",");
       return { pid: Number(pid), name, memMiB: num(mem) };
     });
 }
@@ -330,52 +343,58 @@ async function windowsApps() {
 
 export function createGpuReader(resolveBin) {
   let smi;
-  let cache = { at: 0, value: null };
-  let pending = null;
+  const gpuStore = { cache: { at: 0, value: null }, pending: null };
+  const jobStore = { cache: { at: 0, value: null }, pending: null };
 
-  async function sample() {
+  async function sampleGpus() {
     if (smi === undefined) smi = findSmi(resolveBin);
     let gpus = [];
     let cuda = null;
-    let jobs = [];
-    let otherApps = null;
     if (smi) {
-      const [list, stat, apps] = await Promise.all([nvidiaGpus(smi), nvidiaStatic(smi), nvidiaApps(smi)]);
+      const [list, stat] = await Promise.all([nvidiaGpus(smi), nvidiaStatic(smi)]);
       gpus = list ?? [];
       cuda = stat.cuda;
       gpus.forEach((g, i) => (g.arch = stat.archs[i] ?? null));
-      const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
-      if (process.platform === "linux") {
-        jobs = linuxGpuProcs(memByPid);
-      } else {
-        const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
-        otherApps = { count: names.length, names };
-      }
-      if (IS_WSL) otherApps = await windowsApps();
     }
-    if (!gpus.length) {
-      gpus = amdGpus();
-      if (gpus.length) jobs = linuxGpuProcs(new Map());
-    }
-    return {
-      available: gpus.length > 0,
-      host: os.hostname(),
-      platform: IS_WSL ? "wsl" : process.platform,
-      cuda,
-      gpus,
-      jobs,
-      otherApps,
-      at: Date.now(),
-    };
+    if (!gpus.length) gpus = amdGpus();
+    return { available: gpus.length > 0, host: os.hostname(), platform: IS_WSL ? "wsl" : process.platform, cuda, gpus, at: Date.now() };
   }
 
-  return async function readGpu() {
-    if (cache.value && Date.now() - cache.at < 1500) return cache.value;
-    if (!pending) {
-      pending = sample()
-        .then((v) => (cache = { at: Date.now(), value: v }).value)
-        .finally(() => (pending = null));
+  async function sampleJobs(hasGpu) {
+    let jobs = [];
+    let otherApps = null;
+    if (!hasGpu) return { jobs, otherApps };
+    const apps = smi ? await nvidiaApps(smi) : [];
+    if (process.platform === "linux") {
+      const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
+      jobs = linuxGpuProcs(memByPid);
+    } else {
+      const names = [...new Set(apps.map((a) => appLabel(a.name)).filter((n) => n && !HIDDEN_WIN_APPS.test(n)))];
+      otherApps = { count: names.length, names };
     }
-    return pending;
+    if (IS_WSL) otherApps = await windowsApps();
+    return { jobs, otherApps };
+  }
+
+  function cached(store, ttl, make) {
+    if (store.cache.value && Date.now() - store.cache.at < ttl) return Promise.resolve(store.cache.value);
+    if (!store.pending) {
+      store.pending = make()
+        .then((v) => (store.cache = { at: Date.now(), value: v }).value)
+        .finally(() => (store.pending = null));
+    }
+    return store.pending;
+  }
+
+  return async function readGpu({ jobs = false, local = true } = {}) {
+    const base = await cached(gpuStore, 1500, sampleGpus);
+    const out = { ...base, jobs: [], otherApps: null };
+    if (jobs) Object.assign(out, await cached(jobStore, 5000, () => sampleJobs(base.available)));
+    if (!local) {
+      out.host = null;
+      out.jobs = out.jobs.map(({ pid, ...j }) => j);
+      out.otherApps = out.otherApps ? { count: out.otherApps.count, names: [] } : null;
+    }
+    return out;
   };
 }

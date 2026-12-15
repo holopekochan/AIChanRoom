@@ -614,7 +614,8 @@ export function aichanBridgePlugin() {
     middlewares.use("/api/aichan/gpu", async (req, res) => {
       if (req.method !== "GET") return sendJson(res, 405, { error: "Method not allowed" });
       try {
-        sendJson(res, 200, await readGpu());
+        const u = new URL(req.url || "/", "http://localhost");
+        sendJson(res, 200, await readGpu({ jobs: u.searchParams.get("jobs") === "1", local: isLocalRequest(req) }));
       } catch (e) {
         sendJson(res, 500, { error: e.message });
       }

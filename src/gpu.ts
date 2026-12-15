@@ -46,7 +46,8 @@ interface BrowserGpu {
   arch: string | null;
 }
 
-const HISTORY = 30;
+const HISTORY_MS = 60000;
+const RETRY_MS = 30000;
 const POLL_OPEN_MS = 2000;
 const POLL_CLOSED_MS = 5000;
 
@@ -134,7 +135,8 @@ export class GpuPanel {
   private card: HTMLDivElement;
   private report: GpuReport | null = null;
   private browserGpu: BrowserGpu | null = null;
-  private history: number[] = [];
+  private history: { at: number; v: number }[] = [];
+  private noServer = false;
   private timer = 0;
   private open = false;
   private enabled = false;
@@ -222,26 +224,38 @@ export class GpuPanel {
   }
 
   private async poll() {
-    if (document.hidden) return;
-    if (this.serverFails < 3) {
-      try {
-        const r = await fetch(`${location.origin}/api/aichan/gpu`, { cache: "no-store" });
-        const ct = r.headers.get("content-type") || "";
-        if (!r.ok || !ct.includes("json")) throw new Error(String(r.status));
+    if (document.hidden || this.noServer) return;
+    let next = this.open ? POLL_OPEN_MS : POLL_CLOSED_MS;
+    try {
+      const r = await fetch(`${location.origin}/api/aichan/gpu${this.open ? "?jobs=1" : ""}`, { cache: "no-store" });
+      const ct = r.headers.get("content-type") || "";
+      if (!ct.includes("json")) {
+        this.noServer = true;
+        this.report = null;
+      } else if (r.ok) {
+        const prev = this.report;
         this.report = (await r.json()) as GpuReport;
+        if (!this.open && prev) {
+          this.report.jobs = prev.jobs;
+          this.report.otherApps = prev.otherApps;
+        }
         this.serverFails = 0;
         const g = this.report.gpus[0];
         if (g?.util != null) {
-          this.history.push(g.util);
-          if (this.history.length > HISTORY) this.history.shift();
+          const now = Date.now();
+          this.history.push({ at: now, v: g.util });
+          while (this.history.length && now - this.history[0].at > HISTORY_MS) this.history.shift();
         }
-      } catch {
-        this.serverFails += 1;
-        if (this.serverFails >= 3) this.report = null;
+      } else throw new Error(String(r.status));
+    } catch {
+      this.serverFails += 1;
+      if (this.serverFails >= 3) {
+        this.report = null;
+        next = RETRY_MS;
       }
     }
     this.render();
-    if (this.serverFails < 3) this.schedule(this.open ? POLL_OPEN_MS : POLL_CLOSED_MS);
+    if (!this.noServer) this.schedule(next);
   }
 
   private live(): GpuReport | null {
@@ -259,7 +273,7 @@ export class GpuPanel {
     } else if (this.browserGpu) {
       this.pill.innerHTML = `🎮 <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
       this.pill.title = this.browserGpu.name;
-    } else if (this.serverFails >= 3) {
+    } else if (this.noServer || this.serverFails >= 3) {
       this.pill.hidden = true;
       return;
     } else {
@@ -287,11 +301,13 @@ export class GpuPanel {
     if (this.history.length < 2) return "";
     const w = 360;
     const hgt = 44;
-    const step = w / (HISTORY - 1);
-    const off = (HISTORY - this.history.length) * step;
-    const pts = this.history.map((v, i) => `${(off + i * step).toFixed(1)},${(hgt - 3 - (v / 100) * (hgt - 8)).toFixed(1)}`);
+    const now = Date.now();
+    const xs = this.history.map((p) => Math.max(0, w - ((now - p.at) / HISTORY_MS) * w));
+    const pts = this.history.map((p, i) => `${xs[i].toFixed(1)},${(hgt - 3 - (p.v / 100) * (hgt - 8)).toFixed(1)}`);
     const line = `M${pts.join(" L")}`;
-    return `<div class="gpu-spark"><small>${esc(t("gpu.last", { s: (HISTORY * POLL_OPEN_MS) / 1000 }))}</small><svg viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><path d="${line} L${w},${hgt} L${off.toFixed(1)},${hgt} Z" class="fill"/><path d="${line}" class="line"/></svg></div>`;
+    const off = xs[0];
+    const end = xs[xs.length - 1];
+    return `<div class="gpu-spark"><small>${esc(t("gpu.last", { s: HISTORY_MS / 1000 }))}</small><svg viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none"><path d="${line} L${end.toFixed(1)},${hgt} L${off.toFixed(1)},${hgt} Z" class="fill"/><path d="${line}" class="line"/></svg></div>`;
   }
 
   private liveHtml(r: GpuReport) {
@@ -332,7 +348,9 @@ export class GpuPanel {
           })
           .join("")
       : `<div class="gpu-empty">${esc(t("gpu.idle"))}</div>`;
-    const apps = r.otherApps?.count
+    const apps = r.otherApps?.count && !r.otherApps.names.length
+      ? `<div class="gpu-apps"><span>🪟 ${esc(t("gpu.apps", { n: r.otherApps.count }))}</span></div>`
+      : r.otherApps?.count
       ? `<button class="gpu-apps" data-act="apps"><span>🪟 ${esc(t("gpu.apps", { n: r.otherApps.count }))}</span><span class="names">${esc(this.showApps ? "▴" : `${r.otherApps.names.slice(0, 3).join(", ")}… ▾`)}</span></button>${this.showApps ? `<div class="gpu-applist">${r.otherApps.names.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : ""}`
       : "";
     return `${parts.join("")}<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}${apps}`;
