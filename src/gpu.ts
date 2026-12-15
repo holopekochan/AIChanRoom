@@ -71,12 +71,6 @@ function gb(mib: number | null) {
   return mib == null ? "–" : (mib / 1024).toFixed(1);
 }
 
-function memSize(mib: number | null) {
-  if (mib == null) return null;
-  const g = mib / 1024;
-  return `${g >= 10 ? Math.round(g) : g.toFixed(1)} GB`;
-}
-
 function since(ms: number | null) {
   if (!ms) return null;
   const s = Math.max(0, (Date.now() - ms) / 1000);
@@ -310,8 +304,7 @@ export class GpuPanel {
       const chips = this.chips([
         g.arch,
         g.cores ? t("gpu.cores", { n: g.cores }) : null,
-        memSize(g.memTotalMiB),
-        g.powerLimitW ? `${Math.round(g.powerLimitW)} W` : null,
+        g.powerLimitW && g.powerW == null ? `${Math.round(g.powerLimitW)} W` : null,
         g.pcieGen ? `PCIe ${g.pcieGen}.0` : null,
         g.driver ? `${t("gpu.driver")} ${g.driver}` : null,
         i === 0 && r.cuda ? `CUDA ${r.cuda}` : null,
@@ -346,7 +339,6 @@ export class GpuPanel {
       ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" && sys.scope !== "windows" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
           r.gpus.length ? sys.cpuModel : null,
           sys.threads ? t("gpu.threads", { n: sys.threads }) : null,
-          memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
         ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
       : "";
     const running = r.gpus.length && (r.platform === "linux" || r.platform === "wsl" || r.platform === "win32") ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}` : "";
