@@ -362,6 +362,7 @@ const WIN_POWERSHELL = IS_WSL
     ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
     : null;
 const WIN_WORKER_SCRIPT = String.raw`
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $p = Get-CimInstance Win32_Processor
 $name = $p[0].Name.Trim()
 $threads = ($p | Measure-Object NumberOfLogicalProcessors -Sum).Sum
@@ -541,7 +542,11 @@ async function windowsGpuProcs(smi, request) {
   const jobs = new Map();
   for (const p of procs) {
     let root = p;
-    while (byPid.has(root.ppid) && root.ppid !== root.pid) root = byPid.get(root.ppid);
+    const seen = new Set([root.pid]);
+    while (byPid.has(root.ppid) && !seen.has(root.ppid)) {
+      root = byPid.get(root.ppid);
+      seen.add(root.pid);
+    }
     const job = jobs.get(root.pid) ?? { root, workers: 0 };
     job.workers += 1;
     jobs.set(root.pid, job);
@@ -573,11 +578,14 @@ export function parseIoregGpus(text) {
     const vramUsed = block.match(/"vramUsedBytes"\s*=\s*(\d+)/);
     const vramTotal = block.match(/"VRAM,totalMB"\s*=\s*(\d+)/);
     const ioClass = block.match(/^(\S+)/);
-    const unified = !vramTotal;
+    const ioName = ioClass?.[1] ?? "";
+    const apple = /^AGX/i.test(ioName) || /Apple/i.test(model?.[1] ?? "");
+    const unified = apple && !vramTotal;
     gpus.push({
       index: gpus.length,
-      vendor: /^AGX|Apple/i.test(`${ioClass?.[1] ?? ""} ${model?.[1] ?? ""}`) ? "Apple" : /AMD|Radeon/i.test(model?.[1] ?? "") ? "AMD" : /Intel/i.test(model?.[1] ?? "") ? "Intel" : null,
-      name: (model?.[1] ?? ioClass?.[1] ?? "GPU").trim(),
+      vendor: apple ? "Apple" : /AMD|Radeon/i.test(`${ioName} ${model?.[1] ?? ""}`) ? "AMD" : /Intel/i.test(`${ioName} ${model?.[1] ?? ""}`) ? "Intel" : null,
+      name: (model?.[1] ?? ioName ?? "GPU").trim(),
+      namedByModel: Boolean(model),
       arch: null,
       util: Number(util[1]),
       memUsedMiB: vramUsed ? Number(vramUsed[1]) / 1048576 : inUse ? Number(inUse[1]) / 1048576 : null,
@@ -597,9 +605,39 @@ export function parseIoregGpus(text) {
   return gpus;
 }
 
+let macDisplays = null;
+async function macDisplayInfo() {
+  if (macDisplays) return macDisplays;
+  const out = await run("/usr/sbin/system_profiler", ["SPDisplaysDataType", "-json"], 15000);
+  let list = [];
+  try {
+    list = (JSON.parse(out || "{}").SPDisplaysDataType || []).map((d) => ({
+      name: d.sppci_model || d._name || null,
+      vendor: /apple/i.test(`${d.spdisplays_vendor} ${d.sppci_model}`) ? "Apple" : /amd|ati|radeon/i.test(`${d.spdisplays_vendor} ${d.sppci_model}`) ? "AMD" : /intel/i.test(`${d.spdisplays_vendor} ${d.sppci_model}`) ? "Intel" : null,
+      vramMiB: (() => {
+        const m = String(d.spdisplays_vram || d.spdisplays_vram_shared || "").match(/([\d.]+)\s*(GB|MB)/i);
+        return m ? Number(m[1]) * (/GB/i.test(m[2]) ? 1024 : 1) : null;
+      })(),
+    }));
+  } catch {}
+  if (out) macDisplays = list;
+  return list;
+}
+
 async function macGpus() {
   if (process.platform !== "darwin") return [];
-  return parseIoregGpus(await run("/usr/sbin/ioreg", ["-r", "-d", "1", "-w", "0", "-c", "IOAccelerator"]));
+  const gpus = parseIoregGpus(await run("/usr/sbin/ioreg", ["-r", "-d", "1", "-w", "0", "-c", "IOAccelerator"]));
+  if (gpus.some((g) => !g.namedByModel || (!g.unified && g.memTotalMiB == null))) {
+    const displays = await macDisplayInfo();
+    for (const g of gpus) {
+      const d = displays.find((x) => x.vendor && x.vendor === g.vendor) ?? (gpus.length === 1 && displays.length === 1 ? displays[0] : null);
+      if (!d) continue;
+      if (!g.namedByModel && d.name) g.name = d.name;
+      if (!g.unified && g.memTotalMiB == null && d.vramMiB) g.memTotalMiB = d.vramMiB;
+    }
+  }
+  for (const g of gpus) delete g.namedByModel;
+  return gpus;
 }
 
 async function nvidiaApps(smi) {
