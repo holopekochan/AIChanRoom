@@ -2583,6 +2583,13 @@ input[type="number"] {
   padding: 3px 8px;
   border-radius: 99px;
 }
+.gpu-chips.gpu-power {
+  margin-top: -4px;
+}
+.gpu-chips.gpu-power span {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+}
 .gpu-row {
   display: grid;
   grid-template-columns: 62px 1fr auto;

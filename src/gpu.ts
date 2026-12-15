@@ -1,4 +1,5 @@
 import { t } from "./i18n";
+import { gpuPower } from "./gpuPower";
 
 export interface GpuStat {
   index: number;
@@ -301,6 +302,17 @@ export class GpuPanel {
     return list.length ? `<div class="gpu-chips">${list.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
   }
 
+  private power(name: string | null | undefined, cores?: number | null) {
+    const p = gpuPower(name, cores);
+    if (!p) return "";
+    const items = [
+      p.tflops ? `⚡ ${t("gpu.fp32", { n: p.tflops })}` : null,
+      p.aiTops ? `${p.aiTops} AI TOPS` : null,
+      p.npuTops ? t("gpu.npu", { n: p.npuTops }) : null,
+    ].filter(Boolean) as string[];
+    return items.length ? `<div class="gpu-chips gpu-power" title="${esc(t("gpu.powerHelp"))}">${items.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
+  }
+
   private row(label: string, v: number, text: string, warm = false) {
     return `<div class="gpu-row"><span class="k">${esc(label)}</span><div class="gpu-bar${warm ? " warm" : ""}"><i style="width:${v.toFixed(1)}%"></i></div><span class="v">${esc(text)}</span></div>`;
   }
@@ -340,7 +352,7 @@ export class GpuPanel {
         g.clockMHz != null ? this.row(t("gpu.clock"), pct(g.clockMHz, g.clockMaxMHz), `${g.clockMHz} MHz`) : "",
         g.fanPct != null ? this.row(t("gpu.fan"), g.fanPct, `${g.fanPct} %`) : "",
       ].join("");
-      return head + chips + rows;
+      return head + chips + this.power(g.name, g.cores) + rows;
     });
     const jobs = r.jobs.length
       ? r.jobs
@@ -379,6 +391,6 @@ export class GpuPanel {
       navigator.hardwareConcurrency ? t("gpu.threads", { n: navigator.hardwareConcurrency }) : null,
       nav.deviceMemory ? `${nav.deviceMemory}+ GB RAM` : null,
     ]);
-    return `${head}${chips}<div class="gpu-empty">${esc(t("gpu.browserOnly"))}</div>`;
+    return `${head}${chips}${this.power(b?.name)}<div class="gpu-empty">${esc(t("gpu.browserOnly"))}</div>`;
   }
 }
