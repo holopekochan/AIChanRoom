@@ -46,6 +46,7 @@ export interface SystemStat {
   cpuUtil: number | null;
   memUsedMiB: number;
   memTotalMiB: number;
+  scope?: string;
 }
 
 interface BrowserGpu {
@@ -355,7 +356,7 @@ export class GpuPanel {
       : `<div class="gpu-empty">${esc(t("gpu.idle"))}</div>`;
     const sys = r.system;
     const pc = sys
-      ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
+      ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" && sys.scope !== "windows" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
           r.gpus.length ? sys.cpuModel : null,
           sys.threads ? t("gpu.threads", { n: sys.threads }) : null,
           memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
