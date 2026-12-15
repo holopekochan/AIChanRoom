@@ -211,17 +211,17 @@ const INTERPRETERS = /^(python[\d.]*|node|bun|deno|ruby|java|bash|sh|uv|torchrun
 
 function describeCmd(argv) {
   if (!argv.length) return { name: "?", detail: null, interpreter: null };
-  const exe = path.basename(argv[0]);
+  const exe = path.win32.basename(path.posix.basename(argv[0])).replace(/\.exe$/i, "");
   let name = exe;
   let interpreter = null;
   if (INTERPRETERS.test(exe)) {
     interpreter = exe.replace(/[\d.]+$/, "");
     const mIdx = argv.indexOf("-m");
     const script = mIdx > 0 ? argv[mIdx + 1] : argv.slice(1).find((a) => !a.startsWith("-"));
-    if (script) name = mIdx > 0 ? script : path.basename(script);
+    if (script) name = mIdx > 0 ? script : path.win32.basename(path.posix.basename(script));
   }
   const outDir = argValue(argv, ["--output-dir", "--output_dir", "--out-dir", "--outdir", "--save-dir", "--save_dir", "--work-dir", "--work_dir", "--run-dir"]);
-  return { name, detail: outDir ? path.basename(outDir.replace(/[\\/]+$/, "")) : null, interpreter, outDir };
+  return { name, detail: outDir ? path.win32.basename(path.posix.basename(outDir.replace(/[\\/]+$/, ""))) : null, interpreter, outDir };
 }
 
 function readTail(file, bytes = 16384) {
@@ -244,6 +244,7 @@ function trainingProgress(argv, outDir, cwd) {
   const epochsArg = num(argValue(argv, ["--epochs", "--num-epochs", "--num_epochs", "--max-epochs", "--max_epochs"]));
   if (!outDir) return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
   if (cwd) outDir = path.resolve(cwd, outDir);
+  else if (!path.isAbsolute(outDir)) return epochsArg ? { epoch: null, epochs: epochsArg, speed: null } : null;
   let logs = [];
   try {
     logs = fs
@@ -346,7 +347,7 @@ async function systemStats() {
   }
   const cpus = os.cpus();
   return {
-    cpuModel: (cpus[0]?.model || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
+    cpuModel: (cpus[0]?.model || "").trim().replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
     threads: cpus.length,
     cpuUtil: util,
     memUsedMiB: Math.round(totalMiB - freeMiB),
@@ -354,8 +355,13 @@ async function systemStats() {
   };
 }
 
-const WIN_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe";
-const WIN_STATS_SCRIPT = String.raw`
+const WSL_POWERSHELL = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe";
+const WIN_POWERSHELL = IS_WSL
+  ? WSL_POWERSHELL
+  : process.platform === "win32"
+    ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+    : null;
+const WIN_WORKER_SCRIPT = String.raw`
 $p = Get-CimInstance Win32_Processor
 $name = $p[0].Name.Trim()
 $threads = ($p | Measure-Object NumberOfLogicalProcessors -Sum).Sum
@@ -363,21 +369,35 @@ function Raw { Get-CimInstance Win32_PerfRawData_PerfOS_Processor | Where-Object
 $prev = Raw
 Start-Sleep -Milliseconds 300
 while ($null -ne ($line = [Console]::In.ReadLine())) {
-  $cur = Raw
-  $dt = [double]$cur.Timestamp_Sys100NS - [double]$prev.Timestamp_Sys100NS
-  $cpu = $null
-  if ($dt -gt 0) { $cpu = [math]::Round([math]::Max(0, [math]::Min(100, 100 * (1 - ([double]$cur.PercentProcessorTime - [double]$prev.PercentProcessorTime) / $dt)))) }
-  $prev = $cur
-  $o = Get-CimInstance Win32_OperatingSystem
-  [Console]::Out.WriteLine((@{ name = $name; threads = $threads; cpu = $cpu; totalKB = $o.TotalVisibleMemorySize; freeKB = $o.FreePhysicalMemory } | ConvertTo-Json -Compress))
+  if ($line.StartsWith('procs ')) {
+    $ids = @($line.Substring(6).Split(',') | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ })
+    $list = @()
+    if ($ids.Count -gt 0) {
+      $filter = ($ids | ForEach-Object { "ProcessId=$_" }) -join ' OR '
+      $list = @(Get-CimInstance Win32_Process -Filter $filter | ForEach-Object {
+        $start = $null
+        if ($_.CreationDate) { $start = [int64](($_.CreationDate.ToUniversalTime() - [datetime]'1970-01-01').TotalMilliseconds) }
+        [pscustomobject]@{ pid = [int]$_.ProcessId; ppid = [int]$_.ParentProcessId; cmd = [string]$_.CommandLine; start = $start }
+      })
+    }
+    [Console]::Out.WriteLine((ConvertTo-Json -Compress -InputObject @($list)))
+  } else {
+    $cur = Raw
+    $dt = [double]$cur.Timestamp_Sys100NS - [double]$prev.Timestamp_Sys100NS
+    $cpu = $null
+    if ($dt -gt 0) { $cpu = [math]::Round([math]::Max(0, [math]::Min(100, 100 * (1 - ([double]$cur.PercentProcessorTime - [double]$prev.PercentProcessorTime) / $dt)))) }
+    $prev = $cur
+    $o = Get-CimInstance Win32_OperatingSystem
+    [Console]::Out.WriteLine((@{ name = $name; threads = $threads; cpu = $cpu; totalKB = $o.TotalVisibleMemorySize; freeKB = $o.FreePhysicalMemory } | ConvertTo-Json -Compress))
+  }
   [Console]::Out.Flush()
 }
 `;
 
-function createWindowsHostStats() {
+function createPowerShellWorker() {
   let worker = null;
   let idleTimer = null;
-  let broken = !IS_WSL || !fs.existsSync(WIN_POWERSHELL);
+  let broken = !WIN_POWERSHELL || !fs.existsSync(WIN_POWERSHELL);
   let failures = 0;
 
   function kill(w) {
@@ -392,8 +412,8 @@ function createWindowsHostStats() {
   }
 
   function start() {
-    const encoded = Buffer.from(WIN_STATS_SCRIPT, "utf16le").toString("base64");
-    const child = spawn(WIN_POWERSHELL, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], { stdio: ["pipe", "pipe", "ignore"] });
+    const encoded = Buffer.from(WIN_WORKER_SCRIPT, "utf16le").toString("base64");
+    const child = spawn(WIN_POWERSHELL, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], { stdio: ["pipe", "pipe", "ignore"], windowsHide: true });
     const w = { child, waiters: [], buffer: "", dead: false };
     child.on("error", () => {
       broken = true;
@@ -418,7 +438,7 @@ function createWindowsHostStats() {
     return w;
   }
 
-  return async function read() {
+  return async function request(command) {
     if (broken) return null;
     if (!worker || worker.dead) worker = start();
     const w = worker;
@@ -435,25 +455,151 @@ function createWindowsHostStats() {
         resolve(v);
       });
       try {
-        w.child.stdin.write("x\n");
+        w.child.stdin.write(`${command}\n`);
       } catch {
         kill(w);
       }
     });
-    if (!result || typeof result.totalKB !== "number") {
+    if (result == null) {
       if (++failures >= 3) broken = true;
       return null;
     }
     failures = 0;
-    return {
-      cpuModel: String(result.name || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
-      threads: Number(result.threads) || 0,
-      cpuUtil: typeof result.cpu === "number" ? result.cpu : null,
-      memUsedMiB: Math.round((result.totalKB - result.freeKB) / 1024),
-      memTotalMiB: Math.round(result.totalKB / 1024),
-      scope: "windows",
-    };
+    return result;
   };
+}
+
+async function windowsHostStats(request) {
+  if (!IS_WSL) return null;
+  const result = await request("stats");
+  if (!result || typeof result.totalKB !== "number") return null;
+  return {
+    cpuModel: String(result.name || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
+    threads: Number(result.threads) || 0,
+    cpuUtil: typeof result.cpu === "number" ? result.cpu : null,
+    memUsedMiB: Math.round((result.totalKB - result.freeKB) / 1024),
+    memTotalMiB: Math.round(result.totalKB / 1024),
+    scope: "windows",
+  };
+}
+
+export function splitWindowsCommandLine(line) {
+  const args = [];
+  let cur = "";
+  let quoted = false;
+  let started = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === "\\") {
+      let n = 0;
+      while (line[i] === "\\") {
+        n++;
+        i++;
+      }
+      if (line[i] === '"') {
+        cur += "\\".repeat(Math.floor(n / 2));
+        if (n % 2) cur += '"';
+        else {
+          quoted = !quoted;
+        }
+      } else {
+        cur += "\\".repeat(n);
+        i--;
+      }
+      started = true;
+    } else if (c === '"') {
+      quoted = !quoted;
+      started = true;
+    } else if (!quoted && /\s/.test(c)) {
+      if (started) args.push(cur);
+      cur = "";
+      started = false;
+    } else {
+      cur += c;
+      started = true;
+    }
+  }
+  if (started) args.push(cur);
+  return args;
+}
+
+export function parseSmiComputePids(table) {
+  const pids = [];
+  for (const line of (table || "").split(/\r?\n/)) {
+    const m = line.match(/^\|\s+\d+\s+\S+\s+\S+\s+(\d+)\s+(C|G|C\+G)\s/);
+    if (m && m[2] === "C") pids.push(Number(m[1]));
+  }
+  return pids;
+}
+
+async function windowsGpuProcs(smi, request) {
+  const pids = parseSmiComputePids(await run(smi, []));
+  if (!pids.length) return [];
+  const procs = await request(`procs ${pids.join(",")}`);
+  if (!Array.isArray(procs)) return [];
+  const byPid = new Map(procs.map((p) => [p.pid, p]));
+  const jobs = new Map();
+  for (const p of procs) {
+    let root = p;
+    while (byPid.has(root.ppid) && root.ppid !== root.pid) root = byPid.get(root.ppid);
+    const job = jobs.get(root.pid) ?? { root, workers: 0 };
+    job.workers += 1;
+    jobs.set(root.pid, job);
+  }
+  return [...jobs.values()].map(({ root, workers }) => {
+    const argv = splitWindowsCommandLine(root.cmd || "");
+    const d = describeCmd(argv);
+    return {
+      pid: root.pid,
+      name: d.name,
+      detail: d.detail,
+      kind: d.interpreter ? `${d.interpreter[0].toUpperCase()}${d.interpreter.slice(1)}` : null,
+      startedAt: typeof root.start === "number" ? root.start : null,
+      memMiB: null,
+      workers,
+      progress: trainingProgress(argv, d.outDir, null),
+    };
+  });
+}
+
+export function parseIoregGpus(text) {
+  const gpus = [];
+  for (const block of (text || "").split(/\+-o /).slice(1)) {
+    const util = block.match(/"Device Utilization %"\s*=\s*(\d+)/);
+    if (!util) continue;
+    const model = block.match(/"model"\s*=\s*(?:<")?"?([^"\n>]+)"?/);
+    const cores = block.match(/"gpu-core-count"\s*=\s*(\d+)/);
+    const inUse = block.match(/"In use system memory"\s*=\s*(\d+)/);
+    const vramUsed = block.match(/"vramUsedBytes"\s*=\s*(\d+)/);
+    const vramTotal = block.match(/"VRAM,totalMB"\s*=\s*(\d+)/);
+    const ioClass = block.match(/^(\S+)/);
+    const unified = !vramTotal;
+    gpus.push({
+      index: gpus.length,
+      vendor: /^AGX|Apple/i.test(`${ioClass?.[1] ?? ""} ${model?.[1] ?? ""}`) ? "Apple" : /AMD|Radeon/i.test(model?.[1] ?? "") ? "AMD" : /Intel/i.test(model?.[1] ?? "") ? "Intel" : null,
+      name: (model?.[1] ?? ioClass?.[1] ?? "GPU").trim(),
+      arch: null,
+      util: Number(util[1]),
+      memUsedMiB: vramUsed ? Number(vramUsed[1]) / 1048576 : inUse ? Number(inUse[1]) / 1048576 : null,
+      memTotalMiB: vramTotal ? Number(vramTotal[1]) : unified ? os.totalmem() / 1048576 : null,
+      unified,
+      cores: cores ? Number(cores[1]) : null,
+      tempC: null,
+      powerW: null,
+      powerLimitW: null,
+      clockMHz: null,
+      clockMaxMHz: null,
+      driver: null,
+      pcieGen: null,
+      fanPct: null,
+    });
+  }
+  return gpus;
+}
+
+async function macGpus() {
+  if (process.platform !== "darwin") return [];
+  return parseIoregGpus(await run("/usr/sbin/ioreg", ["-r", "-d", "1", "-w", "0", "-c", "IOAccelerator"]));
 }
 
 async function nvidiaApps(smi) {
@@ -476,7 +622,7 @@ export function createGpuReader(resolveBin) {
   let smi;
   const gpuStore = { cache: { at: 0, value: null }, pending: null };
   const jobStore = { cache: { at: 0, value: null }, pending: null };
-  const windowsHost = createWindowsHostStats();
+  const powershell = createPowerShellWorker();
 
   async function sampleGpus() {
     if (smi === undefined) smi = findSmi(resolveBin);
@@ -489,12 +635,15 @@ export function createGpuReader(resolveBin) {
       gpus.forEach((g, i) => (g.arch = stat.archs[i] ?? null));
     }
     if (!gpus.length) gpus = amdGpus();
-    const system = (await windowsHost()) ?? (await systemStats());
+    if (!gpus.length) gpus = await macGpus();
+    const system = (await windowsHostStats(powershell)) ?? (await systemStats());
     return { available: gpus.length > 0, host: os.hostname(), platform: IS_WSL ? "wsl" : process.platform, cuda, gpus, system, at: Date.now() };
   }
 
   async function sampleJobs(hasGpu) {
-    if (!hasGpu || process.platform !== "linux") return { jobs: [] };
+    if (!hasGpu) return { jobs: [] };
+    if (process.platform === "win32") return { jobs: smi ? await windowsGpuProcs(smi, powershell) : [] };
+    if (process.platform !== "linux") return { jobs: [] };
     const apps = smi ? await nvidiaApps(smi) : [];
     const memByPid = new Map(apps.filter((a) => a.memMiB != null).map((a) => [a.pid, a.memMiB]));
     return { jobs: linuxGpuProcs(memByPid) };

@@ -16,6 +16,8 @@ export interface GpuStat {
   driver: string | null;
   pcieGen: number | null;
   fanPct: number | null;
+  unified?: boolean;
+  cores?: number | null;
 }
 
 export interface GpuJob {
@@ -322,6 +324,7 @@ export class GpuPanel {
       const head = i === 0 ? this.head(g.name, `<span class="gpu-live">● ${esc(t("gpu.live"))}</span>`) : `<div class="gpu-sub">🎮 ${esc(g.name)}</div>`;
       const chips = this.chips([
         g.arch,
+        g.cores ? t("gpu.cores", { n: g.cores }) : null,
         memSize(g.memTotalMiB),
         g.powerLimitW ? `${Math.round(g.powerLimitW)} W` : null,
         g.pcieGen ? `PCIe ${g.pcieGen}.0` : null,
@@ -331,7 +334,7 @@ export class GpuPanel {
       const rows = [
         g.util != null ? this.row(t("gpu.usage"), g.util, `${g.util} %`) : "",
         i === 0 ? this.spark() : "",
-        g.memTotalMiB ? this.row(t("gpu.vram"), pct(g.memUsedMiB, g.memTotalMiB), `${gb(g.memUsedMiB)} / ${gb(g.memTotalMiB)} GB`) : "",
+        g.memTotalMiB ? this.row(t(g.unified ? "gpu.unified" : "gpu.vram"), pct(g.memUsedMiB, g.memTotalMiB), `${gb(g.memUsedMiB)} / ${gb(g.memTotalMiB)} GB`) : "",
         g.tempC != null ? this.row(t("gpu.temp"), pct(g.tempC, 100), `${Math.round(g.tempC)} °C`, true) : "",
         g.powerW != null ? this.row(t("gpu.power"), pct(g.powerW, g.powerLimitW), g.powerLimitW ? `${Math.round(g.powerW)} / ${Math.round(g.powerLimitW)} W` : `${Math.round(g.powerW)} W`, true) : "",
         g.clockMHz != null ? this.row(t("gpu.clock"), pct(g.clockMHz, g.clockMaxMHz), `${g.clockMHz} MHz`) : "",
@@ -362,7 +365,7 @@ export class GpuPanel {
           memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
         ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
       : "";
-    const running = r.gpus.length && (r.platform === "linux" || r.platform === "wsl") ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}` : "";
+    const running = r.gpus.length && (r.platform === "linux" || r.platform === "wsl" || r.platform === "win32") ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}` : "";
     return `${parts.join("")}${pc}${running}`;
   }
 

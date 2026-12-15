@@ -492,6 +492,8 @@ const DICT: Record<string, Record<Lang, string>> = {
   "gpu.cpu": { en: "CPU", "zh-CN": "CPU", "zh-TW": "CPU", ja: "CPU", ko: "CPU" },
   "gpu.ram": { en: "RAM", "zh-CN": "内存", "zh-TW": "記憶體", ja: "メモリ", ko: "메모리" },
   "gpu.threads": { en: "{n} threads", "zh-CN": "{n} 线程", "zh-TW": "{n} 執行緒", ja: "{n} スレッド", ko: "{n} 스레드" },
+  "gpu.cores": { en: "{n} GPU cores", "zh-CN": "{n} 个 GPU 核心", "zh-TW": "{n} 個 GPU 核心", ja: "GPU {n} コア", ko: "GPU 코어 {n}개" },
+  "gpu.unified": { en: "GPU mem", "zh-CN": "GPU 内存", "zh-TW": "GPU 記憶體", ja: "GPU メモリ", ko: "GPU 메모리" },
   "gpu.title": { en: "GPU monitor", "zh-CN": "GPU 监控", "zh-TW": "GPU 監控", ja: "GPU モニター", ko: "GPU 모니터" },
   "gpu.live": { en: "LIVE", "zh-CN": "实时", "zh-TW": "即時", ja: "ライブ", ko: "실시간" },
   "gpu.usage": { en: "Usage", "zh-CN": "使用率", "zh-TW": "使用率", ja: "使用率", ko: "사용률" },
