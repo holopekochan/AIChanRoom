@@ -321,6 +321,18 @@ function cpuTimes() {
   return { idle, total };
 }
 
+export function parseVmStat(text) {
+  if (!text) return null;
+  const pageSize = Number(text.match(/page size of (\d+) bytes/)?.[1]);
+  const pages = (label) => Number(text.match(new RegExp(`^${label}:\\s+(\\d+)`, "m"))?.[1] ?? NaN);
+  const anon = pages("Anonymous pages");
+  const purgeable = pages("Pages purgeable");
+  const wired = pages("Pages wired down");
+  const compressed = pages("Pages occupied by compressor");
+  if (![pageSize, anon, wired, compressed].every(Number.isFinite)) return null;
+  return (anon - (Number.isFinite(purgeable) ? purgeable : 0) + wired + compressed) * pageSize;
+}
+
 let lastCpu = cpuTimes();
 let lastCpuAt = Date.now();
 async function systemStats() {
@@ -344,6 +356,9 @@ async function systemStats() {
       if (avail) freeMiB = Number(avail[1]) / 1024;
       if (total) totalMiB = Number(total[1]) / 1024;
     } catch {}
+  } else if (process.platform === "darwin") {
+    const used = parseVmStat(await run("/usr/bin/vm_stat", []));
+    if (used != null) freeMiB = totalMiB - used / 1048576;
   }
   const cpus = os.cpus();
   return {
