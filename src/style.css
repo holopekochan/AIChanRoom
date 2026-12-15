@@ -2738,3 +2738,11 @@ input[type="number"] {
     display: none;
   }
 }
+@media (max-width: 1100px) {
+  .gpu-pill .t.pc {
+    display: none;
+  }
+}
+.gpu-apps > span:first-child {
+  white-space: nowrap;
+}

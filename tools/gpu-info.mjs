@@ -309,6 +309,48 @@ function linuxGpuProcs(memByPid) {
   });
 }
 
+function cpuTimes() {
+  let idle = 0;
+  let total = 0;
+  for (const c of os.cpus()) {
+    const t = c.times;
+    idle += t.idle;
+    total += t.user + t.nice + t.sys + t.idle + t.irq;
+  }
+  return { idle, total };
+}
+
+let lastCpu = cpuTimes();
+async function systemStats() {
+  let now = cpuTimes();
+  if (now.total - lastCpu.total < 50) {
+    await new Promise((r) => setTimeout(r, 250));
+    now = cpuTimes();
+  }
+  const dTotal = now.total - lastCpu.total;
+  const util = dTotal > 0 ? Math.round(Math.max(0, Math.min(100, (1 - (now.idle - lastCpu.idle) / dTotal) * 100))) : null;
+  lastCpu = now;
+  let totalMiB = os.totalmem() / 1048576;
+  let freeMiB = os.freemem() / 1048576;
+  if (process.platform === "linux") {
+    try {
+      const info = fs.readFileSync("/proc/meminfo", "utf8");
+      const avail = info.match(/^MemAvailable:\s+(\d+)/m);
+      const total = info.match(/^MemTotal:\s+(\d+)/m);
+      if (avail) freeMiB = Number(avail[1]) / 1024;
+      if (total) totalMiB = Number(total[1]) / 1024;
+    } catch {}
+  }
+  const cpus = os.cpus();
+  return {
+    cpuModel: (cpus[0]?.model || "").replace(/\((R|TM)\)/gi, "").replace(/\s+\d+-Core Processor$/i, "").replace(/\s+/g, " ").trim() || null,
+    threads: cpus.length,
+    cpuUtil: util,
+    memUsedMiB: Math.round(totalMiB - freeMiB),
+    memTotalMiB: Math.round(totalMiB),
+  };
+}
+
 async function nvidiaApps(smi) {
   const out = await run(smi, ["--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader,nounits"]);
   if (!out) return [];
@@ -357,7 +399,8 @@ export function createGpuReader(resolveBin) {
       gpus.forEach((g, i) => (g.arch = stat.archs[i] ?? null));
     }
     if (!gpus.length) gpus = amdGpus();
-    return { available: gpus.length > 0, host: os.hostname(), platform: IS_WSL ? "wsl" : process.platform, cuda, gpus, at: Date.now() };
+    const system = await systemStats();
+    return { available: gpus.length > 0, host: os.hostname(), platform: IS_WSL ? "wsl" : process.platform, cuda, gpus, system, at: Date.now() };
   }
 
   async function sampleJobs(hasGpu) {

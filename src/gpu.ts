@@ -37,7 +37,16 @@ export interface GpuReport {
   gpus: GpuStat[];
   jobs: GpuJob[];
   otherApps: { count: number; names: string[] } | null;
+  system?: SystemStat;
   at: number;
+}
+
+export interface SystemStat {
+  cpuModel: string | null;
+  threads: number;
+  cpuUtil: number | null;
+  memUsedMiB: number;
+  memTotalMiB: number;
 }
 
 interface BrowserGpu {
@@ -259,17 +268,22 @@ export class GpuPanel {
   }
 
   private live(): GpuReport | null {
-    return this.report?.available ? this.report : null;
+    return this.report && (this.report.available || this.report.system) ? this.report : null;
   }
 
   private render() {
     if (!this.enabled) return;
     const live = this.live();
     const g = live?.gpus[0];
+    const sys = live?.system;
+    const sysText = sys ? `<span class="t pc">· CPU ${sys.cpuUtil ?? "–"}% · RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>` : "";
     if (g) {
       const temp = g.tempC != null ? `<span class="t">${Math.round(g.tempC)}°C</span>` : "";
-      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}`;
+      this.pill.innerHTML = `🎮 <b>GPU</b> <span class="mini"><i style="width:${pct(g.util, 100)}%"></i></span> ${g.util ?? "–"}% ${temp}${sysText}`;
       this.pill.title = g.name;
+    } else if (sys) {
+      this.pill.innerHTML = `💻 <b>CPU</b> <span class="mini"><i style="width:${pct(sys.cpuUtil, 100)}%"></i></span> ${sys.cpuUtil ?? "–"}% <span class="t">RAM ${Math.round(pct(sys.memUsedMiB, sys.memTotalMiB))}%</span>`;
+      this.pill.title = sys.cpuModel ?? "CPU";
     } else if (this.browserGpu) {
       this.pill.innerHTML = `🎮 <b>GPU</b> <span class="t">${esc(shortName(this.browserGpu.name).slice(0, 22))}</span>`;
       this.pill.title = this.browserGpu.name;
@@ -284,8 +298,8 @@ export class GpuPanel {
     if (this.open) this.card.innerHTML = live ? this.liveHtml(live) : this.browserHtml();
   }
 
-  private head(name: string, badge: string) {
-    return `<div class="gpu-head"><b>🎮 ${esc(name)}</b>${badge}<button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>`;
+  private head(name: string, badge: string, icon = "🎮") {
+    return `<div class="gpu-head"><b>${icon} ${esc(name)}</b>${badge}<button class="icon-btn" data-act="close" aria-label="Close">✕</button></div>`;
   }
 
   private chips(items: (string | null | undefined | false)[]) {
@@ -353,13 +367,28 @@ export class GpuPanel {
       : r.otherApps?.count
       ? `<button class="gpu-apps" data-act="apps"><span>🪟 ${esc(t("gpu.apps", { n: r.otherApps.count }))}</span><span class="names">${esc(this.showApps ? "▴" : `${r.otherApps.names.slice(0, 3).join(", ")}… ▾`)}</span></button>${this.showApps ? `<div class="gpu-applist">${r.otherApps.names.map((n) => `<span>${esc(n)}</span>`).join("")}</div>` : ""}`
       : "";
-    return `${parts.join("")}<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}${apps}`;
+    const sys = r.system;
+    const pc = sys
+      ? `${r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.pc"))}${r.platform === "wsl" ? `<span class="gpu-host">${esc(t("gpu.wsl"))}</span>` : ""}</div>` : this.head(sys.cpuModel ?? "CPU", "", "💻")}${this.chips([
+          r.gpus.length ? sys.cpuModel : null,
+          t("gpu.threads", { n: sys.threads }),
+          memSize(sys.memTotalMiB) && `${memSize(sys.memTotalMiB)} RAM`,
+        ])}${sys.cpuUtil != null ? this.row(t("gpu.cpu"), sys.cpuUtil, `${sys.cpuUtil} %`) : ""}${this.row(t("gpu.ram"), pct(sys.memUsedMiB, sys.memTotalMiB), `${gb(sys.memUsedMiB)} / ${gb(sys.memTotalMiB)} GB`)}`
+      : "";
+    const running = r.gpus.length ? `<div class="gpu-sec">${esc(t("gpu.now"))}${host}</div>${jobs}${apps}` : "";
+    return `${parts.join("")}${pc}${running}`;
   }
 
   private browserHtml() {
     const b = this.browserGpu;
     const head = this.head(b?.name ?? "GPU", "");
-    const chips = this.chips([b?.vendor && !b.name.toLowerCase().includes(b.vendor.toLowerCase()) ? b.vendor : null, b?.arch]);
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const chips = this.chips([
+      b?.vendor && !b.name.toLowerCase().includes(b.vendor.toLowerCase()) ? b.vendor : null,
+      b?.arch,
+      navigator.hardwareConcurrency ? t("gpu.threads", { n: navigator.hardwareConcurrency }) : null,
+      nav.deviceMemory ? `${nav.deviceMemory}+ GB RAM` : null,
+    ]);
     return `${head}${chips}<div class="gpu-empty">${esc(t("gpu.browserOnly"))}</div>`;
   }
 }
