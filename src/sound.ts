@@ -61,6 +61,25 @@ export class Sound {
     }
   }
 
+  /** three soft notes, the last one higher: an agent needs the player */
+  ask() {
+    if (!this.enabled || !this.ctx) return;
+    const ctx = this.ctx;
+    for (const [i, fr] of [659.3, 659.3, 987.8].entries()) {
+      const t = ctx.currentTime + i * 0.16;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.value = fr;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.12 * this.master, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.32);
+    }
+  }
+
   /** a gentle music-box tune for the record player (loops until it stops) */
   musicBox(seconds: number) {
     this.stopMusic();

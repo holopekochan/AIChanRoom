@@ -58,6 +58,7 @@ export class UI {
       if (t.state === "done" && store.settings.notify && document.hidden) this.flashTitle(`✓ ${c.name} finished!`);
     });
     this.g.on("taskStarted", (id: string) => this.follow(id));
+    this.g.on("asking", (id: string) => this.follow(id));
     this.g.on("presenting", (id: string) => this.follow(id));
     this.g.on("editSelect", (f: Furniture | null) => this.renderEditBar(f));
     this.g.on("toast", (msg: string) => this.toast(msg));
@@ -80,7 +81,7 @@ export class UI {
     this.syncBreakPill();
     this.syncClock();
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) document.title = this.baseTitle;
+      if (!document.hidden) document.title = this.restTitle();
     });
     store.on((_, changed) => {
       this.renderRoster();
@@ -100,6 +101,18 @@ export class UI {
   }
 
   private baseTitle = document.title;
+  private askTitle = "";
+  /** the tab's normal title, or who is waiting for the player */
+  private restTitle() {
+    return this.askTitle || this.baseTitle;
+  }
+  private syncAskTitle() {
+    const who = store.settings.roster.find((id) => this.g.askingFor(id));
+    const next = who ? `❗ ${t("title.asking", { name: this.nameOf(who) })}` : "";
+    if (next === this.askTitle) return;
+    this.askTitle = next;
+    document.title = this.restTitle();
+  }
   private flashTitle(text: string) {
     document.title = text;
   }
@@ -271,18 +284,20 @@ export class UI {
 
   renderRoster() {
     const el = $("roster");
+    this.syncAskTitle();
     el.replaceChildren(
       ...store.settings.roster.map((id) => {
         const c = CAST_BY_ID[id];
         const b = this.g.brainMap.get(id);
         const working = !!b?.task || [...this.g.tasks].some((t) => t.charId === id && t.state === "running");
         const key = store.hasKey(id);
+        const ask = this.g.askingFor(id);
         return h(
           "button",
           {
-            class: `chip${this.g.selected === id ? " sel" : ""}${working ? " working" : ""}`,
+            class: `chip${this.g.selected === id ? " sel" : ""}${ask ? " asking" : working ? " working" : ""}`,
             style: `--c:${c.color}`,
-            title: `${c.name}${key ? "" : " (no key yet)"}`,
+            title: ask ? `${c.name}: ${ask}` : `${c.name}${key ? "" : " (no key yet)"}`,
             onclick: () => {
               this.g.select(id);
               const b2 = this.g.brainMap.get(id);
@@ -297,6 +312,7 @@ export class UI {
           h("img", { src: portraitUrl(id, working ? "serious" : "smile"), alt: "" }),
           h("span", { class: "nm" }, this.nameOf(id)),
           h("i", { class: `dot ${key ? "on" : "off"}` }),
+          ask ? h("i", { class: "ask" }, "!") : "",
         );
       }),
     );
@@ -324,6 +340,7 @@ export class UI {
       h(
         "div",
         { class: "card-btns" },
+        this.g.askingFor(id) ? h("button", { class: "btn primary", onclick: () => this.answered(id) }, t("card.answered")) : "",
         key
           ? h("button", { class: "btn primary", onclick: () => this.openChat(id) }, t("card.giveTask"))
           : h("button", { class: "btn primary", onclick: () => this.openSettings("keys", id) }, t("card.settings")),
@@ -350,10 +367,23 @@ export class UI {
   private cardStatus(id: string) {
     const b = this.g.brainMap.get(id);
     const key = store.hasKey(id);
+    const ask = this.g.askingFor(id);
+    if (ask) return t("card.waiting", { msg: ask });
     if (b?.task) return this.chatStatus(id) || t("card.working");
     if (b?.mode === "meeting") return t("card.meeting");
     if (b?.away) return t("card.away");
     return key ? t("card.ready", { model: modelLabel(id) }) : t("card.noKey");
+  }
+
+  /** The player already answered in the agent's own window; agents only report again once the approved step ends. */
+  private answered(id: string) {
+    this.g.applyExternalStatus({ character: id, status: "working" });
+    this.renderCard(id);
+    void fetch(`${location.origin}/api/aichan/status`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ character: id, status: "working" }),
+    }).catch(() => {});
   }
 
   // ---------------------------------------------------------------- chat
@@ -1381,7 +1411,7 @@ export class UI {
       this.renderRoster();
     };
     const toggleHook = async (target: "agy" | "claude" | "codex" | "all", label: string) => {
-      const action = target === "all" ? "install" : bridgeState.hooks[target] ? "remove" : "install";
+      const action = target === "all" ? "install" : bridgeState.hooks[target] && !bridgeState.hooksStale[target] ? "remove" : "install";
       try {
         const r = await fetch(`${location.origin}/api/aichan/hook`, {
           method: "POST",
@@ -1391,6 +1421,7 @@ export class UI {
         const data = await r.json();
         if (!r.ok || !data.ok) throw new Error(data.error || "Failed");
         if (data.hooks) bridgeState.hooks = data.hooks;
+        if (data.hooksStale) bridgeState.hooksStale = data.hooksStale;
         if (target === "all") linkDetectedClis(true);
         this.renderSettings();
         if (target === "all") {
@@ -1399,6 +1430,8 @@ export class UI {
         } else {
           this.toast(action === "install" ? `✓ ${label} Hook installed (${data.file})` : `${label} Hook removed`);
         }
+        const codexNow = target === "codex" || (target === "all" && data.installed?.includes("codex"));
+        if (action === "install" && codexNow) this.toast(t("keys.codexTrust"));
       } catch (e) {
         this.toast(`Hook error: ${(e as Error).message}`);
       }
@@ -1694,11 +1727,13 @@ export class UI {
             h(
               "button",
               {
-                class: bridgeState.hooks[hookTarget] ? "btn" : "btn primary",
+                class: bridgeState.hooks[hookTarget] && !bridgeState.hooksStale[hookTarget] ? "btn" : "btn primary",
                 disabled: DEMO || undefined,
                 onclick: () => void toggleHook(hookTarget, hookLabel),
               },
-              bridgeState.hooks[hookTarget]
+              bridgeState.hooksStale[hookTarget]
+                ? t("keys.hookUpdate", { name: hookLabel })
+                : bridgeState.hooks[hookTarget]
                 ? t("keys.hookOn", { name: hookLabel })
                 : hookTarget === "agy"
                   ? t("keys.installAgyHook")

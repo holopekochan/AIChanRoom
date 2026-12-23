@@ -865,7 +865,7 @@ export class Game implements World {
       });
       a.root.eventMode = this.editMode ? "none" : "static";
       this.objects.addChild(a.root);
-      this.shadowLayer.addChild(a.shadow, a.ring);
+      this.shadowLayer.addChild(a.shadow, a.alertRing, a.ring);
       this.overlay.addChild(a.overlay);
       const b = new Brain(a, this);
       this.brainMap.set(id, b);
@@ -1031,6 +1031,7 @@ export class Game implements World {
         name: b.c.name,
         mode: b.mode,
         activity: b.coName || "idle",
+        waitingForUser: this.askingFor(b.a.id),
         pose: b.a.poseName,
         seated: b.seated,
         x: Math.round(b.a.x),
@@ -1039,21 +1040,28 @@ export class Game implements World {
     };
   }
 
+  /** what this character's coding agent is waiting to hear from the player, if anything */
+  askingFor(id: string): string | null {
+    return this.externalTasks.get(id)?.asking ?? null;
+  }
+
   applyExternalStatus(ev: { character: string; status: string; message?: string; streamText?: string; chatNote?: string; source?: string }) {
     const charId = ev.character;
     if (!CAST_BY_ID[charId]) return;
-    if ((ev.status === "working" || ev.status === "thinking") && !this.settings.roster.includes(charId)) {
+    const live = ["working", "thinking", "waiting", "failed"].includes(ev.status);
+    if (live && !this.settings.roster.includes(charId)) {
       store.set("roster", [...this.settings.roster, charId]);
     }
     const b = this.brainMap.get(charId);
     const cur = this.externalTasks.get(charId);
 
-    if (ev.status === "working" || ev.status === "thinking") {
+    if (live) {
       let t = cur && cur.state === "running" ? cur : null;
       if (!t) {
         t = Task.createExternal(charId, ev.message || `Working (${ev.source || "IDE"})`);
         this.externalTasks.set(charId, t);
         this.tasks.add(t);
+        if (ev.status === "waiting") t.waiting = ev.message || actionLine("ask");
         t.on((tt) => {
           if (tt.state === "done" || tt.state === "error") {
             if (this.externalTasks.get(charId) === tt) this.externalTasks.delete(charId);
@@ -1068,9 +1076,20 @@ export class Game implements World {
         }
         this.emit("task", t);
       }
+      const asked = !!cur?.asking;
+      t.waiting = ev.status === "waiting" ? ev.message || actionLine("ask") : null;
+      if (t.waiting) {
+        if (!asked) {
+          sound.ask();
+          this.emit("asking", charId);
+        }
+        this.emit("cast", null);
+        return;
+      }
+      if (ev.status === "failed") t.flop = ev.message || actionLine("flop");
       if (ev.streamText) t.feedExternal(ev.streamText);
       else if (ev.message) t.feedExternal(`// ${ev.message}\n`);
-      if (ev.message && b) {
+      if (ev.message && b && ev.status !== "failed") {
         const msg = ev.message.startsWith("On it: ") ? onItLabel(ev.message.slice(7)) : ev.message;
         b.a.say(msg, 3.2);
       }
@@ -1915,6 +1934,7 @@ export class Game implements World {
     this.time += dt;
     if (!this.nav) return;
     for (const b of this.brains()) {
+      b.a.alert = this.askingFor(b.a.id);
       b.update(dt);
       b.a.update(dt);
       b.a.tag.visible = this.settings.nameTags;

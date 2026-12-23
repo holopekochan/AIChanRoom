@@ -1526,6 +1526,82 @@ export class Brain {
     } else this.queue.push(task);
   }
 
+  /** wait, but stop early once `until` is true */
+  private *waitUntil(sec: number, until: () => boolean): Co {
+    let t = 0;
+    while (t < sec && !until()) t += yield;
+  }
+
+  /** a free place at the front of the room, not on top of someone else */
+  private frontSpot(): [number, number] {
+    const fl = this.w.floor;
+    let tx = Math.min(fl.xMax(900) - 60, Math.max(fl.xMin(900) + 60, this.a.x));
+    let ty = 880 + rand(-25, 40);
+    const ppm = fl.ppm(ty);
+    for (let k = 0; k < 8; k++) {
+      const clash = this.w.brains().some((b) => {
+        if (b === this) return false;
+        const [bx, by] = b.dest ?? [b.a.x, b.a.y];
+        return fl.metres(tx, ty, bx, by) < 0.8;
+      });
+      if (!clash && this.w.nav.freeAt(tx, ty)) break;
+      tx = Math.min(fl.xMax(900) - 60, Math.max(fl.xMin(900) + 60, tx + (k % 2 ? 1 : -1) * (k + 1) * 0.7 * ppm));
+    }
+    if (!this.w.nav.freeAt(tx, ty)) ty = this.w.nav.randomFree()?.[1] ?? ty;
+    return [tx, ty];
+  }
+
+  /** Her agent needs approval or an answer: she leaves the desk, comes to the front and waves until it is settled. */
+  private *askPlayer(task: Task): Co {
+    const settled = () => !task.asking;
+    this.typing(false);
+    // approvals given right away don't make her get up
+    yield* this.waitUntil(1.2, settled);
+    if (settled()) return;
+    if (this.seat) yield* this.standUp();
+    this.coName = "ask";
+    yield* this.walk(...this.frontSpot(), "front", settled);
+    while (!settled()) {
+      this.a.setPose("wave", { mirror: false });
+      this.a.hopT = 0.5;
+      yield* this.waitUntil(2.4, settled);
+      this.standPose("front");
+      yield* this.waitUntil(2.2, settled);
+      if (!settled()) this.a.setPose("talk", { mirror: false });
+      yield* this.waitUntil(2, settled);
+    }
+    this.standPose("front");
+    this.coName = "work";
+  }
+
+  /**
+   * A build or test broke: a rain cloud and a red screen, then back to it. Where her back or the
+   * PC would hide her face, she gets up and turns to the player.
+   */
+  private *slump(line: string, until: () => boolean): Co {
+    const screen = this.seat?.screen;
+    this.typing(false);
+    if (this.seat?.seat && this.seat.seat.pose !== "type_side") {
+      yield* this.standUp();
+      screen?.start("fail");
+      // someone in front of her: step out to where she can be seen
+      const { x, y } = this.a;
+      const ppm = this.w.floor.ppm(y);
+      const hidden = this.w.brains().some((b) => b !== this && b.a.visible && Math.abs(b.a.x - x) < 0.5 * ppm && b.a.y > y && b.a.y - y < 1.5 * ppm);
+      if (hidden) yield* this.walk(...this.frontSpot(), "front", until);
+      this.a.setPose("think", { mirror: false });
+    } else screen?.start("fail");
+    this.a.gloomy = true;
+    this.a.say(line, 3.8);
+    try {
+      yield* this.waitUntil(4.6, until);
+    } finally {
+      this.a.gloomy = false;
+      if (this.seat) screen?.start("code");
+      else screen?.stop();
+    }
+  }
+
   private *work(task: Task): Co {
     this.mode = "work";
     this.task = task;
@@ -1537,22 +1613,39 @@ export class Brain {
     this.a.statusIcon.text = "";
     this.say(workLineFor(this.a.id), 2);
     if (task.state === "queued") void task.start();
-    const desk = this.seat ?? this.w.freeDesk(this.a.id, [this.a.x, this.a.y]);
     let seated = !!this.seat && this.seated;
     const over = () => task.cancelled || task.state === "error";
-    if (desk && !seated) seated = yield* this.sitAt(desk, over);
-    const screen = this.seat?.screen ?? null;
-    screen?.start("code");
+    const sitDown = function* (this: Brain): Co {
+      const desk = this.seat ?? this.w.freeDesk(this.a.id, [this.a.x, this.a.y]);
+      if (desk && !seated) seated = yield* this.sitAt(desk, () => over() || !!task.asking);
+      this.seat?.screen?.start("code");
+      if (seated) this.typing(true);
+      else this.a.setPose("think", { mirror: false });
+    }.bind(this);
+    if (!task.asking) yield* sitDown();
     let t = 0;
     let quiet = 0;
     let lineT = rand(6, 10);
     let f2Shown = false;
     let idea = false;
-    if (seated) this.typing(true);
-    else this.a.setPose("think", { mirror: false });
     while (task.state === "running" || task.state === "queued" || t < 1.2) {
       const dt = yield;
       t += dt;
+      if (task.asking) {
+        yield* this.askPlayer(task);
+        seated = seated && !!this.seat;
+        if (task.state === "running") yield* sitDown();
+        continue;
+      }
+      if (task.flop) {
+        const line = task.flop;
+        task.flop = null;
+        yield* this.slump(line, () => over() || !!task.asking);
+        seated = seated && !!this.seat;
+        if (!task.asking && !over()) yield* sitDown();
+        continue;
+      }
+      const screen = this.seat?.screen;
       if (task.newChars > 0) {
         if (!idea) {
           idea = true;
@@ -1585,7 +1678,7 @@ export class Brain {
         this.typing(true);
       }
     }
-    screen?.feed(40);
+    this.seat?.screen?.feed(40);
     yield* this.wait(0.4);
     this.typing(false);
     this.a.statusIcon.text = "";
@@ -1603,26 +1696,14 @@ export class Brain {
         this.face2Until = this.time + 3;
         yield* this.pose("face2_stand_front", 2.8, { line: actionLine("err") });
       } else {
+        this.a.gloomy = true;
         yield* this.pose("think", 2.8, { line: actionLine("err") });
+        this.a.gloomy = false;
       }
       this.w.emit("taskShown", task);
     } else {
       // bring the result to the front of the room and present it (not on top of someone else)
-      const fl = this.w.floor;
-      let tx = Math.min(fl.xMax(900) - 60, Math.max(fl.xMin(900) + 60, this.a.x));
-      let ty = 880 + rand(-25, 40);
-      const ppm = fl.ppm(ty);
-      for (let k = 0; k < 8; k++) {
-        const clash = this.w.brains().some((b) => {
-          if (b === this) return false;
-          const [bx, by] = b.dest ?? [b.a.x, b.a.y];
-          return fl.metres(tx, ty, bx, by) < 0.8;
-        });
-        if (!clash && this.w.nav.freeAt(tx, ty)) break;
-        tx = Math.min(fl.xMax(900) - 60, Math.max(fl.xMin(900) + 60, tx + (k % 2 ? 1 : -1) * (k + 1) * 0.7 * ppm));
-      }
-      if (!this.w.nav.freeAt(tx, ty)) ty = this.w.nav.randomFree()?.[1] ?? ty;
-      yield* this.walk(tx, ty, "front");
+      yield* this.walk(...this.frontSpot(), "front");
       this.coName = "present";
       this.w.emit("presenting", this.a.id);
       this.w.onPresent(this);
