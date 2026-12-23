@@ -118,7 +118,7 @@ Keep the room open in your browser (default `http://localhost:5173`, or `5174` i
 
 ```json
 {
-  "hooks": {
+  "ai-chan-room": {
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],

@@ -89,6 +89,37 @@ export function isBuildCommand(command) {
     });
 }
 
+/** Codex passes on a command's output but not its exit code, so look for how the common tools say "failed". */
+const FAILURE_SIGNS = [
+  /npm ERR!|npm error|error TS\d+|\bBUILD FAILED\b|error: could not compile/,
+  /=+ .*\b[1-9]\d* failed\b|Tests?:? +.*\b[1-9]\d* failed\b/, // pytest, Vitest, Jest
+  /^(g?make|ninja)(\[\d+\])?: (\*\*\* |build stopped)/m,
+  /\u2716 \d+ problems? \([1-9]\d* errors?/, // ESLint
+  /^error during build:|\u2717 Build failed/m, // Vite
+  /^(--- )?FAIL\b/m, // Go tests, Jest
+  /^\S+\.go:\d+:\d+: /m, // Go compiler and vet
+  /^\S+:\d+:\d+: (fatal )?error:/m, // C and C++
+];
+
+/** Codex reports the end of a turn through notify, with its details as the last argument instead of stdin. */
+function notifyInfo() {
+  try {
+    return JSON.parse(process.argv[3] ?? "null");
+  } catch {
+    return null;
+  }
+}
+
+/** Codex also runs a hidden turn that only names the chat. That is not finished work. */
+export function isTitleTurn(note) {
+  if (!/\btitle\b/i.test(String(note?.["input-messages"]?.[0] ?? "").slice(0, 200))) return false;
+  try {
+    return Object.keys(JSON.parse(note["last-assistant-message"])).join() === "title";
+  } catch {
+    return false;
+  }
+}
+
 /** Codex and Antigravity report a finished command and its output together, so read the result from there. */
 export function commandFailed(input) {
   if (input.error) return true;
@@ -98,7 +129,7 @@ export function commandFailed(input) {
   const text = typeof r === "string" ? r : JSON.stringify(r ?? "");
   const m = text.match(/\bexit(?:ed)?(?: with)?(?: (?:code|status))+:? (-?\d+)/i);
   if (m) return m[1] !== "0";
-  return /npm ERR!|npm error|error TS\d+|\bBUILD FAILED\b|error: could not compile|=+ .*\b[1-9]\d* failed\b|Tests?:? +.*\b[1-9]\d* failed\b/.test(text);
+  return FAILURE_SIGNS.some((re) => re.test(text));
 }
 
 async function main() {
@@ -158,13 +189,15 @@ async function main() {
     return;
   }
   if (ev === "Stop" || ev === "StopFailure" || ev === "AfterAgent" || ev === "SubagentStop") {
+    const note = notifyInfo();
+    if (isTitleTurn(note)) return;
     const failed = Boolean(input.error);
     await postStatus({
       character: charId,
       status: failed ? "error" : "done",
       message: failed ? `Hit an error in ${source}.` : `Finished in ${source}!`,
       source: source.toLowerCase(),
-      session: callInfo(input).session,
+      session: callInfo(input).session ?? note?.["thread-id"],
       turn: true,
     });
     process.stdout.write(input.hookEventName === "Stop" ? JSON.stringify({ decision: "stop" }) + "\n" : "{}\n");
@@ -173,4 +206,9 @@ async function main() {
   process.stdout.write("{}\n");
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(() => process.stdout.write("{}\n"));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // The agent waits for this script, and a port that never answers would keep Node alive for ten seconds: leave once the output is out.
+  main()
+    .catch(() => process.stdout.write("{}\n"))
+    .finally(() => process.stdout.write("", () => process.exit(0)));
+}

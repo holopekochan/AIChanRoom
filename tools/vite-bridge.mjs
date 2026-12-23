@@ -59,17 +59,28 @@ function claudeEvents() {
 
 const isOurHook = (entry) => [entry, ...(Array.isArray(entry?.hooks) ? entry.hooks : [])].some((h) => String(h?.command || "").includes("agy-hook.mjs"));
 
+/** Antigravity's file holds named groups of hooks, and only one group of each name runs, so ours has its own name. */
+const AGY_GROUP = "ai-chan-room";
+
 /** Add our hook to a parsed hooks file, or take it out, leaving everyone else's hooks alone. */
 function editHookEvents(data, target, action) {
-  if (!data.hooks || typeof data.hooks !== "object") data.hooks = {};
-  for (const [ev, list] of Object.entries(data.hooks)) {
-    if (!Array.isArray(list) || !list.some(isOurHook)) continue;
-    const rest = list.filter((entry) => !isOurHook(entry));
-    if (rest.length) data.hooks[ev] = rest;
-    else delete data.hooks[ev];
+  const own = target === "agy" ? AGY_GROUP : "hooks";
+  for (const name of target === "agy" ? Object.keys(data) : [own]) {
+    const group = data[name];
+    if (!group || typeof group !== "object") continue;
+    let ours = false;
+    for (const [ev, list] of Object.entries(group)) {
+      if (!Array.isArray(list) || !list.some(isOurHook)) continue;
+      ours = true;
+      const rest = list.filter((entry) => !isOurHook(entry));
+      if (rest.length) group[ev] = rest;
+      else delete group[ev];
+    }
+    if (ours && !Object.values(group).some(Array.isArray)) delete data[name];
   }
   if (action !== "install") return;
-  const add = (ev, entry) => (data.hooks[ev] = [...(Array.isArray(data.hooks[ev]) ? data.hooks[ev] : []), entry]);
+  if (!data[own] || typeof data[own] !== "object") data[own] = {};
+  const add = (ev, entry) => (data[own][ev] = [...(Array.isArray(data[own][ev]) ? data[own][ev] : []), entry]);
   const command = (ev) => `${target === "agy" ? "" : `AICHAN_CHARACTER=${target === "codex" ? "gpt" : "claude"} `}node ${HOOK_SCRIPT} ${ev}`;
   if (target === "agy") {
     // Antigravity takes plain handlers for turn events, and a matcher with handlers for tool events
@@ -89,7 +100,7 @@ function hookIsStale(target) {
   const file = target === "codex" ? CODEX_HOOKS_FILE : HOOK_FILES[target];
   const want = target === "agy" ? "PreToolUse" : "PermissionRequest";
   if (target === "claude" && !claudeEvents().includes(want)) return false;
-  const list = readJsonFile(file).hooks?.[want];
+  const list = readJsonFile(file)[target === "agy" ? AGY_GROUP : "hooks"]?.[want];
   return !(Array.isArray(list) && list.some(isOurHook));
 }
 
@@ -268,6 +279,8 @@ export function aichanBridgePlugin() {
   const activeExternal = new Map();
   /** character -> the questions and approvals her agents are waiting on */
   const waits = new Map();
+  /** character -> agent sessions seen working for her */
+  const sessions = new Map();
   let latestRoomReport = { room: "wood", style: "full", characters: [] };
   const clis = {
     agy: hasBin("agy"),
@@ -292,6 +305,7 @@ export function aichanBridgePlugin() {
       if (now >= st.expiresAt) {
         activeExternal.delete(cid);
         waits.delete(cid);
+        sessions.delete(cid);
         broadcast({ type: "status", character: cid, status: "idle", source: "ttl" });
       }
     }
@@ -338,6 +352,17 @@ export function aichanBridgePlugin() {
     const source = typeof raw?.source === "string" ? raw.source.slice(0, 60) : "mcp";
     const isState = ["working", "thinking", "waiting", "failed", "done", "error", "idle"].includes(status);
     if (isState) {
+      const session = typeof raw?.session === "string" ? raw.session : "";
+      const known = sessions.get(character) ?? new Set();
+      sessions.set(character, known);
+      const ending = status === "done" || status === "error" || status === "idle";
+      // an unknown session (such as an agent's own background chore) can't finish work that others are doing
+      if (ending && session && activeExternal.has(character) && known.size && !known.has(session)) {
+        return { character, status, ignored: true };
+      }
+      if (!session && ending) known.clear();
+      else if (ending) known.delete(session);
+      else if (session) known.add(session);
       const asking = settleWaits(character, status, message || "I need you for a moment!", raw);
       if (asking) {
         status = "waiting";

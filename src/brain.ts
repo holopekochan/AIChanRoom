@@ -1575,17 +1575,22 @@ export class Brain {
   }
 
   /**
-   * A build or test broke: a rain cloud and a red screen, then back to it. At a desk where only her back
-   * shows she gets up and turns round, so the player can see her face.
+   * A build or test broke: a rain cloud and a red screen, then back to it. Where her back or the
+   * PC would hide her face, she gets up and turns to the player.
    */
   private *slump(line: string, until: () => boolean): Co {
     const screen = this.seat?.screen;
     this.typing(false);
-    if (this.seat?.seat?.pose === "type_back") {
+    if (this.seat?.seat && this.seat.seat.pose !== "type_side") {
       yield* this.standUp();
+      screen?.start("fail");
+      // someone in front of her: step out to where she can be seen
+      const { x, y } = this.a;
+      const ppm = this.w.floor.ppm(y);
+      const hidden = this.w.brains().some((b) => b !== this && b.a.visible && Math.abs(b.a.x - x) < 0.5 * ppm && b.a.y > y && b.a.y - y < 1.5 * ppm);
+      if (hidden) yield* this.walk(...this.frontSpot(), "front", until);
       this.a.setPose("think", { mirror: false });
-    }
-    screen?.start("fail");
+    } else screen?.start("fail");
     this.a.gloomy = true;
     this.a.say(line, 3.8);
     try {

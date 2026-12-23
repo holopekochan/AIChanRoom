@@ -118,7 +118,7 @@ npm run dev
 
 ```json
 {
-  "hooks": {
+  "ai-chan-room": {
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],
