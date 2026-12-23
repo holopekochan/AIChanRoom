@@ -23,6 +23,7 @@ const KEY_POSES: Record<string, { fps: number; fade: number }> = {
   read: { fps: 1.8, fade: 0.1 },
 };
 
+const ALERT = 0xffa51f;
 const UNIT = 50; // shadows and rings are drawn once at this radius, then scaled
 
 const BUBBLE_STYLE = new TextStyle({
@@ -67,6 +68,20 @@ export class Actor {
   emoteText: Text;
   emoteT = 0;
   emoteDur = 1.6;
+  /** what she needs from the player: shown with a badge and a bubble that stay until it is settled */
+  alert: string | null = null;
+  alertRing = new Graphics();
+  private alertBadge = new Container();
+  private alertT = 0;
+  private shownAlert: string | null = null;
+  private bubbleW = 0;
+  private bubbleH = 0;
+  /** a failed build: she slumps under a little rain cloud */
+  gloomy = false;
+  private gloom = 0;
+  private gloomT = 0;
+  private cloud = new Container();
+  private rain = new Graphics();
   private fadeLen = 0.16;
   private lastIdx = -1;
   private shownZ = 0;
@@ -131,16 +146,45 @@ export class Actor {
     this.drawThoughtCloud();
     this.emoteBox.addChild(this.emoteCloud, this.emoteIcon, this.emoteText);
     this.emoteBox.visible = false;
-    this.overlay.addChild(this.tag, this.bubble, this.statusIcon, this.emoteBox);
+    this.drawAlertBadge();
+    this.drawRainCloud();
+    this.overlay.addChild(this.tag, this.cloud, this.bubble, this.statusIcon, this.emoteBox, this.alertBadge);
     this.overlay.eventMode = "none";
     this.root.eventMode = "static";
     this.root.cursor = "pointer";
     // floor shadow and selection ring: drawn once, then moved and scaled each frame
     this.shadow.ellipse(0, 0, UNIT, UNIT * 0.28).fill({ color: 0x1a1020, alpha: 1 });
     this.ring.ellipse(0, 0, UNIT * 1.35, UNIT * 0.4).stroke({ color: this.color, width: 4, alpha: 0.9 });
+    this.alertRing.ellipse(0, 0, UNIT * 1.35, UNIT * 0.4).stroke({ color: ALERT, width: 6 });
+    this.alertRing.eventMode = "none";
+    this.alertRing.visible = false;
     this.shadow.eventMode = "none";
     this.ring.eventMode = "none";
     this.ring.visible = false;
+  }
+
+  private drawAlertBadge() {
+    const g = new Graphics();
+    g.circle(0, 0, 19).fill(0xffffff).circle(0, 0, 16).fill(ALERT);
+    g.roundRect(-2.6, -10, 5.2, 12, 2.6).fill(0xffffff).circle(0, 7, 2.9).fill(0xffffff);
+    this.alertBadge.addChild(g);
+    this.alertBadge.visible = false;
+  }
+
+  private drawRainCloud() {
+    const g = new Graphics();
+    const puffs: [number, number, number][] = [
+      [-24, -16, 12],
+      [-9, -24, 16],
+      [10, -22, 14],
+      [25, -15, 11],
+      [0, -13, 13],
+    ];
+    for (const [x, y, r] of puffs) g.circle(x, y, r + 2.5).fill(0x4a4a66);
+    for (const [x, y, r] of puffs) g.circle(x, y, r).fill(0x8788a6);
+    g.circle(-11, -28, 8).circle(9, -26, 6).fill({ color: 0xa9aac4, alpha: 0.8 });
+    this.cloud.addChild(this.rain, g);
+    this.cloud.visible = false;
   }
 
   /** Draw a fluffy anime thought bubble cloud + two tiny trailing dots toward her head. */
@@ -322,9 +366,12 @@ export class Actor {
     const h = this.bubbleText.height + 18;
     const g = this.bubbleBg;
     g.clear();
-    g.roundRect(-w / 2, -h - 4, w, h, 16).fill({ color: 0xffffff, alpha: 0.96 }).stroke({ color: this.color, width: 3 });
+    const edge = this.alert ? ALERT : this.color;
+    this.bubbleW = w;
+    this.bubbleH = h;
+    g.roundRect(-w / 2, -h - 4, w, h, 16).fill({ color: 0xffffff, alpha: 0.96 }).stroke({ color: edge, width: this.alert ? 4 : 3 });
     g.poly([-9, -5.5, 9, -5.5, 0, 10]).fill({ color: 0xffffff, alpha: 0.96 });
-    g.moveTo(-9, -4).lineTo(0, 10).lineTo(9, -4).stroke({ color: this.color, width: 3, join: "round" });
+    g.moveTo(-9, -4).lineTo(0, 10).lineTo(9, -4).stroke({ color: edge, width: this.alert ? 4 : 3, join: "round" });
     this.bubbleText.position.set(0, -13);
     this.bubble.visible = true;
     this.bubble.alpha = 0;
@@ -435,6 +482,14 @@ export class Actor {
         rot = Math.sin(this.poseTime * 2.6) * 0.014;
       }
     }
+    // a failed build: head down, leaning toward the desk, with a slow shake
+    this.gloom += ((this.gloomy ? 1 : 0) - this.gloom) * Math.min(1, dt * 5);
+    if (this.gloom > 0.01) {
+      const side = this.poseName.includes("side") ? (this.mirror ? 1 : -1) : 0;
+      sy *= 1 - 0.07 * this.gloom;
+      sx *= 1 + 0.02 * this.gloom;
+      rot += this.gloom * (side * 0.09 + (motion ? 0.022 * Math.sin(this.gloomT * 5) : 0));
+    }
     let hop = 0;
     if (this.hopT > 0) {
       this.hopT = Math.max(0, this.hopT - dt);
@@ -477,6 +532,16 @@ export class Actor {
       this.ring.scale.set((rw / UNIT) * pulse);
     }
 
+    this.alertT = this.alert ? this.alertT + dt : 0;
+    this.alertRing.visible = !!this.alert && this.visible;
+    if (this.alertRing.visible) {
+      // ripples spreading over the floor, easy to spot from across the desk
+      const k = motion ? (this.alertT * 0.8) % 1 : 0.2;
+      this.alertRing.position.set(this.x, this.y - 2);
+      this.alertRing.scale.set((rw / UNIT) * (1 + k * 1.3));
+      this.alertRing.alpha = 1 - k;
+    }
+
     // overlay: name tag under the feet, bubble and status above the head
     const head = this.headY();
     const us = this.env.uiScale?.() ?? 1;
@@ -485,7 +550,33 @@ export class Actor {
     this.statusIcon.scale.set(us);
     this.tag.position.set(this.x, this.y + 4);
     this.statusIcon.position.set(this.x + 0.22 * ppm, head + 0.12 * ppm);
-    this.bubble.position.set(this.x, head - 6);
+    this.cloud.visible = this.gloom > 0.03;
+    if (this.cloud.visible) {
+      this.gloomT += dt;
+      this.cloud.scale.set(us * (0.9 + 0.6 * this.gloom));
+      this.cloud.alpha = this.gloom;
+      this.cloud.position.set(this.x + (motion ? Math.sin(this.gloomT * 1.6) * 3 : 0), head + 4);
+      this.rain.clear();
+      for (let i = 0; i < 6; i++) {
+        const k = (this.gloomT * 1.7 + i * 0.37) % 1;
+        const rx = -23 + i * 9.2;
+        this.rain.moveTo(rx, -4 + k * 26).lineTo(rx - 1.5, 3 + k * 26);
+      }
+      this.rain.stroke({ color: 0x6fb1ff, width: 2.6, cap: "round" });
+    } else this.gloomT = 0;
+    this.bubble.position.set(this.x, head - 6 - (this.cloud.visible ? 62 * us * this.gloom : 0));
+    if (this.alert !== this.shownAlert) {
+      this.shownAlert = this.alert;
+      if (this.alert) this.say(this.alert, Infinity);
+      else this.bubbleTimer = Math.min(this.bubbleTimer, 0.25);
+    } else if (this.alert && this.bubbleTimer <= 0.05) this.say(this.alert, Infinity); // back after another line
+    this.alertBadge.visible = !!this.alert;
+    if (this.alert) {
+      const pop = Math.min(1, this.alertT * 5);
+      const beat = motion ? 0.1 * Math.max(0, Math.sin(this.alertT * 5)) : 0;
+      this.alertBadge.scale.set(us * pop * (1.1 + beat));
+      this.alertBadge.position.set(this.x - (this.bubbleW / 2 - 4) * us, this.bubble.y - (this.bubbleH + 2) * us);
+    }
     if (this.emoteT > 0) {
       this.emoteT -= dt;
       const elapsed = Math.max(0, this.emoteDur - this.emoteT);
@@ -513,6 +604,7 @@ export class Actor {
     this.root.destroy({ children: true });
     this.shadow.destroy();
     this.ring.destroy();
+    this.alertRing.destroy();
     this.overlay.destroy({ children: true });
   }
 }

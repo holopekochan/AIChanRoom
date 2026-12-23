@@ -476,7 +476,7 @@ export class ScreenFx {
   box: number[];
   lines: { w: number; c: number; indent: number }[] = [];
   active = false;
-  mode: "code" | "browse" = "code";
+  mode: "code" | "browse" | "fail" = "code";
   pending = 0;
   cursor = 0;
   private skew: boolean;
@@ -496,8 +496,8 @@ export class ScreenFx {
     this.g.zIndex = device.zIndex + 0.01;
     this.skew = skew;
   }
-  /** "code" while working on a real task, "browse" while just using the PC */
-  start(mode: "code" | "browse" = "code") {
+  /** "code" while working on a real task, "browse" while just using the PC, "fail" when a build breaks */
+  start(mode: "code" | "browse" | "fail" = "code") {
     this.active = true;
     this.mode = mode;
     this.fadeOut = 0;
@@ -570,6 +570,18 @@ export class ScreenFx {
       g.clear();
       this.shape(g, 1).fill({ color: 0xf6f8fc, alpha: 0.96 });
       for (const b of this.blocks) g.rect(b.x, b.y, b.w, b.h).fill({ color: b.c, alpha: 0.95 });
+      return;
+    }
+    if (this.mode === "fail") {
+      if (!this.dirty) return;
+      this.dirty = false;
+      g.clear();
+      this.shape(g, 1).fill({ color: 0x4a0f1c, alpha: 0.96 });
+      const cx = x0 + bw / 2;
+      const cy = y0 + top + usableH * 0.42;
+      const r = Math.min(bw, usableH) * 0.2;
+      g.moveTo(cx - r, cy - r).lineTo(cx + r, cy + r).moveTo(cx + r, cy - r).lineTo(cx - r, cy + r).stroke({ color: 0xff6b7d, width: r * 0.5, cap: "round" });
+      for (const [i, w] of [0.62, 0.4].entries()) g.rect(cx - (bw * w) / 2, y0 + top + usableH * (0.76 + i * 0.1), bw * w, lineH * 0.4).fill({ color: 0xffb3bd, alpha: 0.9 });
       return;
     }
     // pour pending characters into lines, a few per frame so it looks typed

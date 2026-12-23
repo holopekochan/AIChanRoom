@@ -38,6 +38,76 @@ function hasHookInstalled(target) {
   }
 }
 
+const CODEX_HOOKS_FILE = path.join(os.homedir(), ".codex", "hooks.json");
+
+let claudeVersion;
+/** Claude Code before 2.1.233 can drop every hook in settings.json when it meets an event name it doesn't know. */
+function claudeEvents() {
+  if (claudeVersion === undefined) {
+    claudeVersion = null;
+    try {
+      const bin = resolveBin("claude");
+      const m = bin && execFileSync(bin, ["--version"], { encoding: "utf8", timeout: 8000, env: cliEnv(bin) }).match(/(\d+)\.(\d+)\.(\d+)/);
+      if (m) claudeVersion = Number(m[1]) * 1e6 + Number(m[2]) * 1e3 + Number(m[3]);
+    } catch {}
+  }
+  const events = ["UserPromptSubmit", "PostToolUse", "Stop"];
+  if (claudeVersion >= 2_000_060) events.push("PermissionRequest", "PostToolUseFailure");
+  if (claudeVersion >= 2_001_233) events.push("Elicitation", "StopFailure", "Interrupt");
+  return events;
+}
+
+const isOurHook = (entry) => [entry, ...(Array.isArray(entry?.hooks) ? entry.hooks : [])].some((h) => String(h?.command || "").includes("agy-hook.mjs"));
+
+/** Antigravity's file holds named groups of hooks, and only one group of each name runs, so ours has its own name. */
+const AGY_GROUP = "ai-chan-room";
+
+/** Add our hook to a parsed hooks file, or take it out, leaving everyone else's hooks alone. */
+function editHookEvents(data, target, action) {
+  const own = target === "agy" ? AGY_GROUP : "hooks";
+  for (const name of target === "agy" ? Object.keys(data) : [own]) {
+    const group = data[name];
+    if (!group || typeof group !== "object") continue;
+    let ours = false;
+    for (const [ev, list] of Object.entries(group)) {
+      if (!Array.isArray(list) || !list.some(isOurHook)) continue;
+      ours = true;
+      const rest = list.filter((entry) => !isOurHook(entry));
+      if (rest.length) group[ev] = rest;
+      else delete group[ev];
+    }
+    if (ours && !Object.values(group).some(Array.isArray)) delete data[name];
+  }
+  if (action !== "install") return;
+  if (!data[own] || typeof data[own] !== "object") data[own] = {};
+  const add = (ev, entry) => (data[own][ev] = [...(Array.isArray(data[own][ev]) ? data[own][ev] : []), entry]);
+  const command = (ev) => `${target === "agy" ? "" : `AICHAN_CHARACTER=${target === "codex" ? "gpt" : "claude"} `}node ${HOOK_SCRIPT} ${ev}`;
+  if (target === "agy") {
+    // Antigravity takes plain handlers for turn events, and a matcher with handlers for tool events
+    for (const ev of ["PreInvocation", "Stop"]) add(ev, { type: "command", command: command(ev) });
+    add("PreToolUse", { matcher: "ask_question", hooks: [{ type: "command", command: command("PreToolUse") }] });
+    add("PostToolUse", { matcher: "*", hooks: [{ type: "command", command: command("PostToolUse") }] });
+    return;
+  }
+  // Codex says when a turn ends through its notify setting, so its hooks file has no Stop
+  const events = target === "codex" ? ["UserPromptSubmit", "PermissionRequest", "PostToolUse"] : claudeEvents();
+  for (const ev of events) add(ev, { hooks: [{ type: "command", command: command(ev) }] });
+}
+
+/** Installed by an older version of the room, without the "needs you" and failed-build events. */
+function hookIsStale(target) {
+  if (!hasHookInstalled(target)) return false;
+  const file = target === "codex" ? CODEX_HOOKS_FILE : HOOK_FILES[target];
+  const want = target === "agy" ? "PreToolUse" : "PermissionRequest";
+  if (target === "claude" && !claudeEvents().includes(want)) return false;
+  const list = readJsonFile(file)[target === "agy" ? AGY_GROUP : "hooks"]?.[want];
+  return !(Array.isArray(list) && list.some(isOurHook));
+}
+
+function staleHooks() {
+  return { agy: hookIsStale("agy"), claude: hookIsStale("claude"), codex: hookIsStale("codex") };
+}
+
 function hookStatus() {
   return { agy: hasHookInstalled("agy"), claude: hasHookInstalled("claude"), codex: hasHookInstalled("codex") };
 }
@@ -105,38 +175,15 @@ function installOrRemoveHook(target, action = "install") {
     }
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, raw, "utf8");
+    if (action === "install" || fs.existsSync(CODEX_HOOKS_FILE)) {
+      const data = readJsonFile(CODEX_HOOKS_FILE);
+      editHookEvents(data, "codex", action);
+      fs.writeFileSync(CODEX_HOOKS_FILE, JSON.stringify(data, null, 2) + "\n", "utf8");
+    }
     return { file, hooks: hookStatus() };
   }
   const data = readJsonFile(file);
-  if (!data.hooks || typeof data.hooks !== "object") data.hooks = {};
-
-  if (target === "agy") {
-    const events = ["PreInvocation", "PostToolUse", "Stop"];
-    for (const ev of events) {
-      const list = Array.isArray(data.hooks[ev]) ? data.hooks[ev] : [];
-      const filtered = list.filter((item) => !String(item?.command || "").includes("agy-hook.mjs"));
-      if (action === "install") {
-        filtered.push({ type: "command", command: `node ${HOOK_SCRIPT} ${ev}` });
-      }
-      if (filtered.length) data.hooks[ev] = filtered;
-      else delete data.hooks[ev];
-    }
-  } else if (target === "claude") {
-    const events = ["UserPromptSubmit", "PostToolUse", "Stop"];
-    for (const ev of events) {
-      const list = Array.isArray(data.hooks[ev]) ? data.hooks[ev] : [];
-      const filtered = list.filter((entry) => {
-        if (String(entry?.command || "").includes("agy-hook.mjs")) return false;
-        if (Array.isArray(entry?.hooks) && entry.hooks.some((h) => String(h?.command || "").includes("agy-hook.mjs"))) return false;
-        return true;
-      });
-      if (action === "install") {
-        filtered.push({ hooks: [{ type: "command", command: `AICHAN_CHARACTER=claude node ${HOOK_SCRIPT} ${ev}` }] });
-      }
-      if (filtered.length) data.hooks[ev] = filtered;
-      else delete data.hooks[ev];
-    }
-  }
+  editHookEvents(data, target, action);
 
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
@@ -144,7 +191,7 @@ function installOrRemoveHook(target, action = "install") {
 }
 
 const VALID_CHARS = new Set(["gpt", "claude", "gemini", "deepseek", "glm", "ernie", "qwen", "kimi", "doubao", "minimax", "grok"]);
-const VALID_STATUS = new Set(["working", "thinking", "done", "error", "idle", "wave", "cheer", "dance", "say"]);
+const VALID_STATUS = new Set(["working", "thinking", "waiting", "failed", "done", "error", "idle", "wave", "cheer", "dance", "say"]);
 const ALLOWED_CLIS = new Set(["agy", "claude", "codex"]);
 
 const EXTRA_BIN_DIRS = [
@@ -230,6 +277,10 @@ export function aichanBridgePlugin() {
   const clients = new Set();
   const readGpu = createGpuReader(resolveBin);
   const activeExternal = new Map();
+  /** character -> the questions and approvals her agents are waiting on */
+  const waits = new Map();
+  /** character -> agent sessions seen working for her */
+  const sessions = new Map();
   let latestRoomReport = { room: "wood", style: "full", characters: [] };
   const clis = {
     agy: hasBin("agy"),
@@ -253,6 +304,8 @@ export function aichanBridgePlugin() {
     for (const [cid, st] of activeExternal) {
       if (now >= st.expiresAt) {
         activeExternal.delete(cid);
+        waits.delete(cid);
+        sessions.delete(cid);
         broadcast({ type: "status", character: cid, status: "idle", source: "ttl" });
       }
     }
@@ -260,25 +313,70 @@ export function aichanBridgePlugin() {
   const pruneTimer = setInterval(pruneExpired, 10_000);
   pruneTimer.unref?.();
 
+  /**
+   * Keep "needs you" up until that question is settled. Other sessions, subagents and tools that were
+   * already running may still report in while one approval is open, and must not hide it.
+   * Returns the message still waiting, if any.
+   */
+  const settleWaits = (character, status, message, raw) => {
+    const mine = waits.get(character) ?? new Map();
+    waits.set(character, mine);
+    const session = typeof raw?.session === "string" ? raw.session : "";
+    const id = `${session}:${raw?.agent ?? ""}`;
+    if (status === "waiting") {
+      mine.delete(id);
+      mine.set(id, { session, message, toolKey: raw?.toolKey, since: Date.now() });
+    } else if (!session) mine.clear();
+    else if (raw.turn) {
+      for (const [k, w] of mine) if (w.session === session) mine.delete(k);
+    } else {
+      const w = mine.get(id);
+      const startedAt = Date.now() - (Number(raw.elapsedMs) || 0);
+      if (w && ((raw.toolKey && raw.toolKey === w.toolKey) || startedAt >= w.since)) mine.delete(id);
+    }
+    return [...mine.values()].pop()?.message;
+  };
+
   const applyStatus = (raw) => {
     const character = String(raw?.character ?? "gemini").toLowerCase().trim();
     if (!VALID_CHARS.has(character)) {
       throw new Error(`Unknown character "${character}". Valid IDs: ${[...VALID_CHARS].join(", ")}`);
     }
-    const status = String(raw?.status ?? "working").toLowerCase().trim();
+    let status = String(raw?.status ?? "working").toLowerCase().trim();
     if (!VALID_STATUS.has(status)) {
       throw new Error(`Unknown status "${status}". Valid values: ${[...VALID_STATUS].join(", ")}`);
     }
-    const message = typeof raw?.message === "string" ? raw.message.slice(0, 280) : undefined;
+    let message = typeof raw?.message === "string" ? raw.message.slice(0, 280) : undefined;
     const streamText = typeof raw?.streamText === "string" ? raw.streamText.slice(0, 8000) : undefined;
     const chatNote = typeof raw?.chatNote === "string" ? raw.chatNote.slice(0, 20000) : undefined;
     const source = typeof raw?.source === "string" ? raw.source.slice(0, 60) : "mcp";
-    const ttlSec = typeof raw?.ttlSec === "number" && raw.ttlSec > 0 ? Math.min(3600, raw.ttlSec) : 180;
+    const isState = ["working", "thinking", "waiting", "failed", "done", "error", "idle"].includes(status);
+    if (isState) {
+      const session = typeof raw?.session === "string" ? raw.session : "";
+      const known = sessions.get(character) ?? new Set();
+      sessions.set(character, known);
+      const ending = status === "done" || status === "error" || status === "idle";
+      // an unknown session (such as an agent's own background chore) can't finish work that others are doing
+      if (ending && session && activeExternal.has(character) && known.size && !known.has(session)) {
+        return { character, status, ignored: true };
+      }
+      if (!session && ending) known.clear();
+      else if (ending) known.delete(session);
+      else if (session) known.add(session);
+      const asking = settleWaits(character, status, message || "I need you for a moment!", raw);
+      if (asking) {
+        status = "waiting";
+        message = asking;
+      }
+    }
+    // people can take a while to come back, so a question stays up for an hour
+    const ttlSec = typeof raw?.ttlSec === "number" && raw.ttlSec > 0 ? Math.min(3600, raw.ttlSec) : status === "waiting" ? 3600 : 180;
 
-    if (status === "working" || status === "thinking") {
+    if (["working", "thinking", "waiting", "failed"].includes(status)) {
       activeExternal.set(character, {
         character,
-        status,
+        // a failed build is a moment, not a state: she is back at work after it
+        status: status === "failed" ? "working" : status,
         message: message ?? "",
         source,
         updatedAt: Date.now(),
@@ -303,7 +401,7 @@ export function aichanBridgePlugin() {
     {
       name: "aichan_set_status",
       description:
-        "Control an AI-chan character's live working status and animation in the AI-chan Room web app. Use status='working' when starting or running work (e.g. Antigravity -> character='gemini') so she walks to her desk and types with live text on her PC monitor; use status='done' when finished so she presents with confetti; use 'idle' to stop quietly or 'error' on failure.",
+        "Control an AI-chan character's live working status and animation in the AI-chan Room web app. Use status='working' when starting or running work (e.g. Antigravity -> character='gemini') so she walks to her desk and types with live text on her PC monitor; use status='waiting' when you need the user's approval or an answer, so she comes to the front and asks for them until the next status; use 'failed' when a build or test breaks but you carry on; use status='done' when finished so she presents with confetti; use 'idle' to stop quietly or 'error' on failure.",
       inputSchema: {
         type: "object",
         properties: {
@@ -314,7 +412,7 @@ export function aichanBridgePlugin() {
           },
           status: {
             type: "string",
-            description: "Target status or animation: working, thinking, done, error, idle, wave, cheer, dance, or say.",
+            description: "Target status or animation: working, thinking, waiting, failed, done, error, idle, wave, cheer, dance, or say.",
             enum: [...VALID_STATUS],
           },
           message: { type: "string", description: "Optional short speech bubble or status line shown over the character." },
@@ -512,7 +610,7 @@ export function aichanBridgePlugin() {
       res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
       res.setHeader("Cache-Control", "no-cache, no-transform");
       res.setHeader("Connection", "keep-alive");
-      res.write(`data: ${JSON.stringify({ type: "init", clis, hooks: hookStatus(), mcp: mcpStatus(), activeExternal: [...activeExternal.values()] })}\n\n`);
+      res.write(`data: ${JSON.stringify({ type: "init", clis, hooks: hookStatus(), hooksStale: staleHooks(), mcp: mcpStatus(), activeExternal: [...activeExternal.values()] })}\n\n`);
       clients.add(res);
       req.on("close", () => clients.delete(res));
     });
@@ -559,10 +657,10 @@ export function aichanBridgePlugin() {
             const r = installOrRemoveHook(t, action);
             files.push(r.file);
           }
-          return sendJson(res, 200, { ok: true, installed: targets, files, hooks: hookStatus() });
+          return sendJson(res, 200, { ok: true, installed: targets, files, hooks: hookStatus(), hooksStale: staleHooks() });
         }
         const result = installOrRemoveHook(target, action);
-        sendJson(res, 200, { ok: true, ...result });
+        sendJson(res, 200, { ok: true, ...result, hooksStale: staleHooks() });
       } catch (e) {
         sendJson(res, 400, { error: e.message });
       }

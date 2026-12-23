@@ -5,6 +5,8 @@ export interface BridgeState {
   connected: boolean;
   clis: { agy: boolean; claude: boolean; codex: boolean };
   hooks: { agy: boolean; claude: boolean; codex: boolean };
+  /** hooks set up by an older version, missing the newer events */
+  hooksStale: { agy: boolean; claude: boolean; codex: boolean };
   mcp: { agy: boolean; claude: boolean; codex: boolean };
 }
 
@@ -12,6 +14,7 @@ export const bridgeState: BridgeState = {
   connected: false,
   clis: { agy: false, claude: false, codex: false },
   hooks: { agy: false, claude: false, codex: false },
+  hooksStale: { agy: false, claude: false, codex: false },
   mcp: { agy: false, claude: false, codex: false },
 };
 
@@ -50,6 +53,7 @@ export function connectBridge(game: Game, onUpdate?: () => void) {
       if (msg.type === "init") {
         if (msg.clis) bridgeState.clis = msg.clis;
         if (msg.hooks) bridgeState.hooks = msg.hooks;
+        if (msg.hooksStale) bridgeState.hooksStale = msg.hooksStale;
         if (msg.mcp) bridgeState.mcp = msg.mcp;
         bridgeState.connected = true;
         if (Array.isArray(msg.activeExternal)) {
