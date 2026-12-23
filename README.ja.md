@@ -122,8 +122,11 @@ npm run dev
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],
+    "PreToolUse": [
+      { "matcher": "ask_question", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreToolUse" }] }
+    ],
     "PostToolUse": [
-      { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }] }
     ],
     "Stop": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs Stop" }
@@ -143,6 +146,15 @@ npm run dev
   }
 }
 ```
+
+**キャラの反応**
+
+| エージェントの状態 | キャラの動き | Claude Code | Codex | Antigravity |
+| --- | --- | --- | --- | --- |
+| 承認や回答を待っている（`waiting`） | 前に出てきて手を振り、部屋・キャラバー・タブのタイトルにオレンジの `!` が出ます | ✓ | ✓ | 質問のみ（承認プロンプトのイベントがありません） |
+| ビルド・テスト・lint が失敗（`failed`） | 雨雲の下でしょんぼりして、また作業に戻ります | ✓ | ✓（コマンド出力から判定） | ✓（コマンド出力から判定） |
+
+上の JSON は基本構成です。**設定 → AI 連携** のワンクリックボタンなら、お使いのバージョンが対応する全イベントを導入します。以前に Hook を接続した方は、そこで一度 **Hook を更新** を押してください。Codex では一度 `/hooks` を実行して新しい Hook を信頼してください。エージェントは承認したコマンドが*終わる*まで次の通知を送らないため、長いコマンドの間も手を振っているときはカードの **✓ 返事したよ** を押してください。
 
 その他のエージェント（Codex・Cursor・Gemini CLI・自作スクリプト）も同じコマンドで `AICHAN_CHARACTER=<id>`（`Start` / `PostToolUse` / `Stop`）を指定するか、`POST /api/aichan/status` を呼び出せます。
 
@@ -164,7 +176,7 @@ npm run dev
 }
 ```
 
-利用可能なツール：`aichan_get_status`（部屋の状態を取得）、`aichan_set_status`（キャラを `working` / `done` / `error` / `idle` に設定）。
+利用可能なツール：`aichan_get_status`（部屋の状態を取得）、`aichan_set_status`（キャラを `working` / `waiting` / `failed` / `done` / `error` / `idle` に設定）。
 
 ### 4. HTTP API を直接呼び出す（独自スクリプトやフック向け）
 

@@ -122,8 +122,11 @@ npm run dev
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],
+    "PreToolUse": [
+      { "matcher": "ask_question", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreToolUse" }] }
+    ],
     "PostToolUse": [
-      { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }] }
     ],
     "Stop": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs Stop" }
@@ -143,6 +146,15 @@ npm run dev
   }
 }
 ```
+
+**캐릭터 반응**
+
+| 에이전트 상태 | 캐릭터 | Claude Code | Codex | Antigravity |
+| --- | --- | --- | --- | --- |
+| 승인이나 답변을 기다림 (`waiting`) | 앞으로 나와 손을 흔들고, 방·캐릭터 바·탭 제목에 주황색 `!`가 표시됩니다 | ✓ | ✓ | 질문만 (승인 프롬프트 이벤트가 없음) |
+| 빌드·테스트·lint 실패 (`failed`) | 비구름 아래에서 축 처졌다가 다시 일합니다 | ✓ | ✓ (명령 출력으로 판단) | ✓ (명령 출력으로 판단) |
+
+위 JSON은 기본 구성입니다. **설정 → AI 연결**의 원클릭 버튼은 사용 중인 버전이 지원하는 모든 이벤트를 설치합니다. 이전에 훅을 연결했다면 그곳에서 **훅 업데이트**를 한 번 눌러 주세요. Codex에서는 `/hooks`를 한 번 실행해 새 훅을 신뢰해야 합니다. 에이전트는 승인된 명령이 *끝나야* 다시 알리므로, 긴 명령 중에도 손을 흔들고 있으면 카드의 **✓ 답했어요**를 누르세요.
 
 기타 에이전트(Codex, Cursor, Gemini CLI, 커스텀 스크립트)도 같은 명령에 `AICHAN_CHARACTER=<id>` (`Start` / `PostToolUse` / `Stop`)를 지정하거나 `POST /api/aichan/status`로 연동할 수 있습니다.
 
@@ -164,7 +176,7 @@ npm run dev
 }
 ```
 
-사용 가능한 도구: `aichan_get_status`(방 상태 조회), `aichan_set_status`(캐릭터 상태를 `working` / `done` / `error` / `idle`로 설정).
+사용 가능한 도구: `aichan_get_status`(방 상태 조회), `aichan_set_status`(캐릭터 상태를 `working` / `waiting` / `failed` / `done` / `error` / `idle`로 설정).
 
 ### 4. HTTP API 직접 호출 (커스텀 스크립트 / IDE 훅용)
 

@@ -122,8 +122,11 @@ npm run dev
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],
+    "PreToolUse": [
+      { "matcher": "ask_question", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreToolUse" }] }
+    ],
     "PostToolUse": [
-      { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }] }
     ],
     "Stop": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs Stop" }
@@ -143,6 +146,15 @@ npm run dev
   }
 }
 ```
+
+**角色會這樣表現**
+
+| 你的 Agent 正在… | 角色會… | Claude Code | Codex | Antigravity |
+| --- | --- | --- | --- | --- |
+| 等待批准或回答（`waiting`） | 走到前面揮手，房間、角色列和分頁標題都會出現橘色 `!` | ✓ | ✓ | 僅提問（沒有批准提示事件） |
+| 遇到建置、測試或 lint 失敗（`failed`） | 在雨雲下垂頭喪氣，然後繼續工作 | ✓ | ✓（依指令輸出判斷） | ✓（依指令輸出判斷） |
+
+上面的 JSON 是基本設定。**設定 → AI 連線** 裡的一鍵按鈕會安裝你的 Agent 版本支援的全部事件；如果以前連接過 Hook，請在那裡點一次 **更新 Hook**。Codex 需要執行一次 `/hooks` 來信任新的 Hook。Agent 要等已批准的指令*結束*後才會再次回報，如果長指令期間她還在揮手，請點角色卡片上的 **✓ 已回覆**。
 
 其他代理（Codex、Cursor、Gemini CLI 或自訂腳本）也能直接呼叫同一指令並設定 `AICHAN_CHARACTER=<角色ID>`（`Start` / `PostToolUse` / `Stop`），或直接 `POST /api/aichan/status`。
 
@@ -164,7 +176,7 @@ npm run dev
 }
 ```
 
-可用 MCP 工具：`aichan_get_status`（查詢房間狀態）與 `aichan_set_status`（設定角色 `working` / `done` / `error` / `idle` 狀態）。
+可用 MCP 工具：`aichan_get_status`（查詢房間狀態）與 `aichan_set_status`（設定角色 `working` / `waiting` / `failed` / `done` / `error` / `idle` 狀態）。
 
 ### 4. 直接呼叫 HTTP API（適用於任意自訂腳本或 IDE Hook）
 

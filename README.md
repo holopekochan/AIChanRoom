@@ -80,7 +80,7 @@ Open `http://localhost:5173` (or the port printed by Vite) and press **Enter the
 
 ### Option 2: Your Own API Keys
 
-Open **Settings → AI keys**, pick a character, choose a provider, and paste your API key. Keys are stored only in your browser's `localStorage` and are never committed to the repo.
+Open **Settings → AI Connection**, pick a character, choose a provider, and paste your API key. Keys are stored only in your browser's `localStorage` and are never committed to the repo.
 
 Supported providers: OpenAI, Anthropic (Claude), Google Gemini, DeepSeek, Z.ai (GLM), Baidu Qianfan (ERNIE), Alibaba Model Studio (Qwen), Moonshot (Kimi), Volcengine Ark (Doubao), MiniMax, xAI (Grok), OpenRouter, and any OpenAI-compatible endpoint (including local Ollama).
 
@@ -122,8 +122,11 @@ Keep the room open in your browser (default `http://localhost:5173`, or `5174` i
     "PreInvocation": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreInvocation" }
     ],
+    "PreToolUse": [
+      { "matcher": "ask_question", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PreToolUse" }] }
+    ],
     "PostToolUse": [
-      { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }
+      { "matcher": "*", "hooks": [{ "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs PostToolUse" }] }
     ],
     "Stop": [
       { "type": "command", "command": "node /path/to/AIChanRoom/tools/agy-hook.mjs Stop" }
@@ -143,6 +146,15 @@ Keep the room open in your browser (default `http://localhost:5173`, or `5174` i
   }
 }
 ```
+
+**What she shows**
+
+| Your agent is… | She… | Claude Code | Codex | Antigravity |
+| --- | --- | --- | --- | --- |
+| waiting for approval or an answer (`waiting`) | comes to the front and waves, with an amber `!` in the room, the character bar and the tab title | ✓ | ✓ | questions only (it has no event for approval prompts) |
+| hit by a failed build, test or lint (`failed`) | slumps under a rain cloud, then goes back to work | ✓ | ✓ (read from the command output) | ✓ (read from the command output) |
+
+The JSON above is the basic set. The one-click button in **Settings → AI Connection** installs everything your agent version supports; if you connected the hook before, press **Update Hook** there once. In Codex, run `/hooks` once to trust the new hooks. Agents only report again when an approved command *ends*, so use **✓ I answered** on her card if she is still waving during a long one.
 
 Other agents (Codex, Cursor, Gemini CLI, custom scripts) can run the same command with `AICHAN_CHARACTER=<id>` (`Start` / `PostToolUse` / `Stop`) or `POST /api/aichan/status`.
 
@@ -166,7 +178,7 @@ By default this drives **Gemini** (`AICHAN_CHAR=gemini`). Set `AICHAN_CHAR=claud
 
 Available MCP tools:
 - `aichan_get_status` — inspect who is in the room and what each character is doing.
-- `aichan_set_status` — set a character's state (`working`, `done`, `error`, or `idle`) with a short task label.
+- `aichan_set_status` — set a character's state (`working`, `waiting`, `failed`, `done`, `error`, or `idle`) with a short task label.
 
 ### 4. Direct HTTP API (for any custom script or IDE hook)
 

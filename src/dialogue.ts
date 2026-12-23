@@ -752,6 +752,20 @@ const ACTION_LINES: Record<string, L5> = {
     ja: ["うーん…うまくいかなかったみたい。", "エ、エラー…"],
     ko: ["음… 뭔가 오류가 났어.", "오, 오류야…"],
   },
+  ask: {
+    en: ["I need you for a moment!"],
+    "zh-CN": ["需要你来看一下！"],
+    "zh-TW": ["需要你來看一下！"],
+    ja: ["ちょっと確認してほしいな！"],
+    ko: ["잠깐 확인해 줄래?"],
+  },
+  flop: {
+    en: ["The build broke…"],
+    "zh-CN": ["构建失败了……"],
+    "zh-TW": ["建置失敗了……"],
+    ja: ["ビルドが失敗しちゃった…"],
+    ko: ["빌드가 깨졌어…"],
+  },
   face2: {
     en: ["…", "Hehe… tokens…", "B-buffering…"],
     "zh-CN": ["……", "嘿嘿……Token……", "缓、缓冲中……"],

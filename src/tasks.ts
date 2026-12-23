@@ -19,6 +19,10 @@ export class Task {
   meeting: boolean;
   cancelled = false;
   external = false;
+  /** what the agent is asking the player, while it waits for approval or an answer */
+  waiting: string | null = null;
+  /** a build or test just broke: she reacts once, then carries on */
+  flop: string | null = null;
   private listeners: ((t: Task) => void)[] = [];
 
   static createExternal(charId: string, prompt: string): Task {
@@ -27,6 +31,11 @@ export class Task {
     t.state = "running";
     t.started = performance.now();
     return t;
+  }
+
+  /** the open question, if this task is still running */
+  get asking(): string | null {
+    return this.state === "running" ? this.waiting : null;
   }
 
   feedExternal(chunk: string) {
