@@ -34,11 +34,11 @@ def normalized(frame, scale, keyed):
     return im.crop(im.getchannel("A").getbbox())
 
 
-def dance_center(im):
+def dance_center(im, band=.06):
     # A median can jump across the gap between shoes when one knee bends.
     # Use both edges of the planted stance and ignore isolated alpha specks.
     mask = np.asarray(im.getchannel("A")) >= 128
-    x = np.nonzero(mask[-round(im.height * .06):])[1]
+    x = np.nonzero(mask[-round(im.height * band):])[1]
     return round(float(np.mean(np.percentile(x, [1, 99]))))
 
 
@@ -108,7 +108,14 @@ def build(char, action, strips, manifest):
     # Align stationary heads to one crown line and horizontal center. For
     # moving poses keep the ground fixed and register on the supporting feet.
     if action in ("dance", "face2_dance"):
-        anchors = [dance_center(im) for im in frames]
+        # Grok's trailing hem enters the normal shoe band during the dip.
+        band = .03 if char == "grok" else .06
+        anchors = [dance_center(im, band) for im in frames]
+        if char == "gpt" and action == "dance":
+            # The gown touches the floor. Register the shoe seams measured
+            # relative to the hem midpoint in these eight normalized frames.
+            offsets = (1, -15, -16, -9, 2, -16, -18, -8)
+            anchors = [x + dx for x, dx in zip(anchors, offsets, strict=True)]
     else:
         anchors = [center(im, seated) for im in frames]
     radius = max(max(x, im.width-x) for x, im in zip(anchors, frames))
