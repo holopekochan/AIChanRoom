@@ -61,22 +61,44 @@ DESCRIPTIONS = {
     ),
     "water": "in left profile facing left holding a small watering can",
 }
+CONTINUITY = (
+    "This is ONE continuous, smooth 8-frame animation cycle — adjacent frames must be "
+    "closely related in-between steps of the same rhythmic left-right hip-sway dance, "
+    "NOT unrelated random poses. Keep torso, head size, and foot placement tightly "
+    "consistent so the loop plays smoothly at 8 FPS. "
+    "Directions are screen directions. The hands travel together on a compact U-shaped "
+    "arc, fingers pointing up, elbows bent. Mirror the motion only, preserving all "
+    "asymmetric costume and hair details. No spins, jumps or outstretched arms."
+)
+
 POSES = {
     "dance": [
-        "swaying right with arms raised happily to her right and hip tilted right",
-        "stepping center with arms crossed playfully in front and knees softly bent",
-        "swaying left with arms raised happily to her left and hip tilted left",
-        "arms out wide with one foot lifted playfully",
-        "playful spin-step right with skirt/hair flowing",
-        "hands clasped near cheek with happy wink",
-        "energetic step left with arms sweeping out",
-        "upbeat finish pose landing back on both feet",
+        "RIGHT peak, weight and hips right, straight knees, hands together at right cheek, "
+        "head tilting right with a bright smile, hair and skirt trailing left",
+        "RIGHT dip, still leaning right, knees bending in a cute bounce, elbows and hands "
+        "lowering toward the right shoulder, hair and skirt settling",
+        "low CENTER pass, knees bent, hips centered, both hands sweeping right to left "
+        "across the lower chest, sparkling eyes",
+        "rising LEFT, weight shifting onto left foot, knees straightening, hips moving left, "
+        "both hands arcing up toward left shoulder",
+        "LEFT peak, weight and hips left, straight knees, hands together at left cheek, "
+        "head tilting left with a bright smile, hair and skirt trailing right",
+        "LEFT dip, still leaning left, knees bending in a cute bounce, elbows and hands "
+        "lowering toward the left shoulder, hair and skirt settling",
+        "low CENTER pass, knees bent, hips centered, both hands sweeping left to right "
+        "across the lower chest, sparkling eyes",
+        "rising RIGHT, weight shifting onto right foot, knees straightening, hips moving right, "
+        "hands arcing up toward right shoulder leading directly into the right peak",
     ],
     "seat_dance": [
-        "swaying left with arms up", "center hands clapping",
-        "swaying right with arms up", "center arms wide",
-        "swaying left with both hands waving", "center hands clasped near cheek with a wink",
-        "swaying right with arms sweeping out", "center with a happy finishing flourish",
+        "RIGHT peak, torso and head sway right, both hands raised happily by right cheek",
+        "RIGHT bounce-dip, shoulders and elbows dip softly right, hands at right shoulder, smiling",
+        "CENTER pass toward left, hands gently clapping at chest",
+        "rising toward LEFT, hands arcing upward-left",
+        "LEFT peak, torso and head sway left, both hands raised happily by left cheek",
+        "LEFT bounce-dip, shoulders and elbows dip softly left, eyes closed, happy smile",
+        "CENTER pass toward right, hands gently clapping at chest",
+        "rising toward RIGHT, hands arcing upward-right into the right peak",
     ],
     "eat": [
         "holding snack up happily", "bringing snack toward mouth to take a bite",
@@ -140,7 +162,7 @@ def jobs(*, all_views=False):
             game = "face2_" + action if char == "gpt" and action in ("dance", "type_front") else action
             poses = POSES[key]
             if game == "face2_dance":
-                poses = poses[:3] + [poses[4], poses[5], poses[7]]
+                poses = poses[:3] + poses[4:7]
             if char == "minimax" and action == "whiteboard":
                 poses = ["right hand writing near the head", "right hand slightly farther out",
                          "right hand extended a little farther right"]
@@ -162,6 +184,16 @@ def jobs(*, all_views=False):
                     f"({refs[0].stem}, size reference). Remaining figures show {DESCRIPTIONS[key]}: "
                     f"{steps}. {STYLE}"
                 )
+                if action == "dance":
+                    motion = CONTINUITY.replace("8-frame", f"{len(poses)}-frame")
+                    lock = ("Wheelchair, wheels and legs remain completely stationary."
+                            if key == "seat_dance" else
+                            "Keep both shoes planted at the same shoulder-width spacing throughout.")
+                    prompt = (
+                        f"Landscape 1536x1024 transparent PNG. {motion} {lock} "
+                        f"This strip covers dance frames {start+1}–{start+width} of {len(poses)}. "
+                        f"{prompt}"
+                    )
                 yield {
                     "char": char, "action": game, "strip": strip,
                     "names": [f"{game}_{n}" for n in range(start + 1, start + width + 1)],
