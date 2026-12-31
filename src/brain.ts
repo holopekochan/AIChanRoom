@@ -272,7 +272,7 @@ export class Brain {
           if (p) yield* this.walk(p[0], p[1], face);
           continue;
         }
-        const near = this.w.brains().find((b) => b !== this && (b.coName === "chat" || b.coName === "present" || b.a.poseName === "dance") && fl.metres(b.a.x, b.a.y, this.a.x, this.a.y) < 3.5);
+        const near = this.w.brains().find((b) => b !== this && (b.coName === "chat" || b.coName === "present" || b.a.poseName.startsWith("dance") || b.a.poseName.startsWith("face2_dance")) && fl.metres(b.a.x, b.a.y, this.a.x, this.a.y) < 3.5);
         if (near && !this.a.walking && !this.seat && this.a.lift === 0) {
           this.standPose(near.a.x > this.a.x ? "right" : "left");
           yield* this.wait(rand(1.2, 2));
@@ -299,8 +299,40 @@ export class Brain {
     return this.time < this.face2Until;
   }
 
+  private lastDance = "";
+
   private dancePose() {
     return this.face2Active() && this.a.has("face2_dance") ? "face2_dance" : "dance";
+  }
+
+  private hasOrLazy(pose: string): boolean {
+    return this.a.has(pose) || !!this.a.sheet.hasLazyPose?.(pose);
+  }
+
+  private *playRandomDance(dur: number, opts?: { line?: string }): Co {
+    const base = this.dancePose();
+    const extras = this.face2Active()
+      ? ["face2_dance_hop", "face2_dance_spin", "dance_hop", "dance_spin"]
+      : ["dance_hop", "dance_spin"];
+    const pool = [base, ...extras.filter((p) => this.hasOrLazy(p))];
+    const dedup = [...new Set(pool)];
+    const nonRepeat = dedup.length > 1 ? dedup.filter((p) => p !== this.lastDance) : dedup;
+    let chosen = pick(nonRepeat);
+
+    if (!this.a.has(chosen) && this.a.sheet.hasLazyPose?.(chosen) && this.a.sheet.loadPose) {
+      let ready = false;
+      void this.a.sheet.loadPose(chosen).then((ok) => {
+        ready = ok;
+      });
+      let waited = 0;
+      while (!ready && waited < 0.45) {
+        waited += yield;
+      }
+      if (!ready || !this.a.has(chosen)) chosen = base;
+    }
+
+    this.lastDance = chosen;
+    yield* this.pose(chosen, dur, opts);
   }
 
   private typePoseFor(basePose: string) {
@@ -992,7 +1024,7 @@ export class Brain {
       this.standPose("front");
       this.say(actionLine("music"), 2.6);
       yield* this.wait(0.8);
-      if (this.a.has("dance")) yield* this.pose(this.dancePose(), rand(9, 15) * this.activityMul());
+      if (this.a.has("dance")) yield* this.playRandomDance(rand(9, 15) * this.activityMul());
       this.standPose("front");
     } finally {
       if (s.taken === this.a.id) s.taken = undefined;
@@ -1290,14 +1322,15 @@ export class Brain {
       // dance near the record player while the music plays
       const p = this.roomyPoint(2);
       if (p && this.w.floor.metres(p[0], p[1], m.x, m.y + 40) < 4.5) yield* this.walk(p[0], p[1], "front");
-      yield* this.pose(this.dancePose(), rand(5, 9), { line: Math.random() < 0.4 ? actionLine("dance") : undefined });
+      yield* this.playRandomDance(rand(5, 9), { line: Math.random() < 0.4 ? actionLine("dance") : undefined });
       this.standPose("front");
       return;
     }
     const opts = ["dance", "cheer"].filter((p) => a.has(p));
     if (!opts.length) return yield* this.fidget();
     const p = pick(opts);
-    yield* this.pose(p === "dance" ? this.dancePose() : p, p === "dance" ? rand(4, 7) : 2.5, { line: p === "dance" ? actionLine("dance") : cheerLine(this.a.id) });
+    if (p === "dance") yield* this.playRandomDance(rand(4, 7), { line: actionLine("dance") });
+    else yield* this.pose(p, 2.5, { line: cheerLine(this.a.id) });
     this.standPose("front");
   }
 
@@ -1376,7 +1409,7 @@ export class Brain {
       else if (f.a.has("wave")) f.a.setPose("wave", { mirror: false });
       f.a.hopT = 0.35;
     }
-    if (this.a.has("dance")) yield* this.pose(this.dancePose(), 2.6);
+    if (this.a.has("dance")) yield* this.playRandomDance(2.6);
     else if (this.a.has("cheer")) yield* this.pose("cheer", 2.2);
     else yield* this.wait(2.0);
     this.standPose("front");
