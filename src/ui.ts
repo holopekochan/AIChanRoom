@@ -97,7 +97,34 @@ export class UI {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") this.closeAll();
     });
+    this.initTopbar();
     void detectProxy();
+  }
+
+  /** on narrow screens the top bar scrolls sideways: fade the edge that has more, and let a mouse wheel move it */
+  private initTopbar() {
+    const row = $("topbar-row");
+    const sync = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      row.classList.toggle("more-l", row.scrollLeft > 4);
+      row.classList.toggle("more-r", row.scrollLeft < max - 4);
+    };
+    row.addEventListener("scroll", sync, { passive: true });
+    const ro = new ResizeObserver(sync);
+    for (const el of [row, $("roster"), $("topright")]) {
+      ro.observe(el);
+      el.addEventListener("scroll", () => this.gpu.close(), { passive: true }); // its card points at the pill
+      el.addEventListener(
+        "wheel",
+        (e) => {
+          if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+          if (!["auto", "scroll"].includes(getComputedStyle(el).overflowX)) return;
+          e.preventDefault();
+          el.scrollLeft += e.deltaY;
+        },
+        { passive: false },
+      );
+    }
   }
 
   private baseTitle = document.title;
