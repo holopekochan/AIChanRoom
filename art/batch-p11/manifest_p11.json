@@ -1,0 +1,977 @@
+{
+ "characters": {
+  "doubao": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/doubao/full/gift_flowers_1.png",
+       "sprites/doubao/full/gift_flowers_2.png",
+       "sprites/doubao/full/gift_flowers_3.png",
+       "sprites/doubao/full/gift_flowers_4.png",
+       "sprites/doubao/full/gift_flowers_5.png",
+       "sprites/doubao/full/gift_flowers_6.png"
+      ],
+      "width": 172,
+      "height": 400,
+      "feet_x": 86,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/doubao/full/gift_plushie_1.png",
+       "sprites/doubao/full/gift_plushie_2.png",
+       "sprites/doubao/full/gift_plushie_3.png",
+       "sprites/doubao/full/gift_plushie_4.png",
+       "sprites/doubao/full/gift_plushie_5.png",
+       "sprites/doubao/full/gift_plushie_6.png"
+      ],
+      "width": 170,
+      "height": 400,
+      "feet_x": 85,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/doubao/full/gift_music_box_1.png",
+       "sprites/doubao/full/gift_music_box_2.png",
+       "sprites/doubao/full/gift_music_box_3.png",
+       "sprites/doubao/full/gift_music_box_4.png",
+       "sprites/doubao/full/gift_music_box_5.png",
+       "sprites/doubao/full/gift_music_box_6.png"
+      ],
+      "width": 156,
+      "height": 400,
+      "feet_x": 78,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/doubao/full/gift_star_1.png",
+       "sprites/doubao/full/gift_star_2.png",
+       "sprites/doubao/full/gift_star_3.png",
+       "sprites/doubao/full/gift_star_4.png",
+       "sprites/doubao/full/gift_star_5.png",
+       "sprites/doubao/full/gift_star_6.png"
+      ],
+      "width": 160,
+      "height": 400,
+      "feet_x": 80,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/doubao/full/gift_ribbon_1.png",
+       "sprites/doubao/full/gift_ribbon_2.png",
+       "sprites/doubao/full/gift_ribbon_3.png",
+       "sprites/doubao/full/gift_ribbon_4.png",
+       "sprites/doubao/full/gift_ribbon_5.png",
+       "sprites/doubao/full/gift_ribbon_6.png"
+      ],
+      "width": 160,
+      "height": 401,
+      "feet_x": 80,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "petted": {
+      "frames": [
+       "sprites/deepseek/full/petted_1.png",
+       "sprites/deepseek/full/petted_2.png",
+       "sprites/deepseek/full/petted_3.png",
+       "sprites/deepseek/full/petted_4.png",
+       "sprites/deepseek/full/petted_5.png",
+       "sprites/deepseek/full/petted_6.png"
+      ],
+      "width": 194,
+      "height": 400,
+      "feet_x": 97,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 6
+     },
+     "gift_flowers": {
+      "frames": [
+       "sprites/deepseek/full/gift_flowers_1.png",
+       "sprites/deepseek/full/gift_flowers_2.png",
+       "sprites/deepseek/full/gift_flowers_3.png",
+       "sprites/deepseek/full/gift_flowers_4.png",
+       "sprites/deepseek/full/gift_flowers_5.png",
+       "sprites/deepseek/full/gift_flowers_6.png"
+      ],
+      "width": 196,
+      "height": 400,
+      "feet_x": 98,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/deepseek/full/gift_plushie_1.png",
+       "sprites/deepseek/full/gift_plushie_2.png",
+       "sprites/deepseek/full/gift_plushie_3.png",
+       "sprites/deepseek/full/gift_plushie_4.png",
+       "sprites/deepseek/full/gift_plushie_5.png",
+       "sprites/deepseek/full/gift_plushie_6.png"
+      ],
+      "width": 186,
+      "height": 401,
+      "feet_x": 93,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/deepseek/full/gift_star_1.png",
+       "sprites/deepseek/full/gift_star_2.png",
+       "sprites/deepseek/full/gift_star_3.png",
+       "sprites/deepseek/full/gift_star_4.png",
+       "sprites/deepseek/full/gift_star_5.png",
+       "sprites/deepseek/full/gift_star_6.png"
+      ],
+      "width": 184,
+      "height": 401,
+      "feet_x": 92,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/deepseek/full/gift_ribbon_1.png",
+       "sprites/deepseek/full/gift_ribbon_2.png",
+       "sprites/deepseek/full/gift_ribbon_3.png",
+       "sprites/deepseek/full/gift_ribbon_4.png",
+       "sprites/deepseek/full/gift_ribbon_5.png",
+       "sprites/deepseek/full/gift_ribbon_6.png"
+      ],
+      "width": 192,
+      "height": 401,
+      "feet_x": 96,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/deepseek/full/gift_music_box_1.png",
+       "sprites/deepseek/full/gift_music_box_2.png",
+       "sprites/deepseek/full/gift_music_box_3.png",
+       "sprites/deepseek/full/gift_music_box_4.png",
+       "sprites/deepseek/full/gift_music_box_5.png",
+       "sprites/deepseek/full/gift_music_box_6.png"
+      ],
+      "width": 192,
+      "height": 402,
+      "feet_x": 96,
+      "floor_y": 402,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "claude": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/claude/full/gift_flowers_1.png",
+       "sprites/claude/full/gift_flowers_2.png",
+       "sprites/claude/full/gift_flowers_3.png",
+       "sprites/claude/full/gift_flowers_4.png",
+       "sprites/claude/full/gift_flowers_5.png",
+       "sprites/claude/full/gift_flowers_6.png"
+      ],
+      "width": 192,
+      "height": 400,
+      "feet_x": 96,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/claude/full/gift_plushie_1.png",
+       "sprites/claude/full/gift_plushie_2.png",
+       "sprites/claude/full/gift_plushie_3.png",
+       "sprites/claude/full/gift_plushie_4.png",
+       "sprites/claude/full/gift_plushie_5.png",
+       "sprites/claude/full/gift_plushie_6.png"
+      ],
+      "width": 182,
+      "height": 401,
+      "feet_x": 91,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/claude/full/gift_star_1.png",
+       "sprites/claude/full/gift_star_2.png",
+       "sprites/claude/full/gift_star_3.png",
+       "sprites/claude/full/gift_star_4.png",
+       "sprites/claude/full/gift_star_5.png",
+       "sprites/claude/full/gift_star_6.png"
+      ],
+      "width": 192,
+      "height": 400,
+      "feet_x": 96,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/claude/full/gift_ribbon_1.png",
+       "sprites/claude/full/gift_ribbon_2.png",
+       "sprites/claude/full/gift_ribbon_3.png",
+       "sprites/claude/full/gift_ribbon_4.png",
+       "sprites/claude/full/gift_ribbon_5.png",
+       "sprites/claude/full/gift_ribbon_6.png"
+      ],
+      "width": 186,
+      "height": 400,
+      "feet_x": 93,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/claude/full/gift_music_box_1.png",
+       "sprites/claude/full/gift_music_box_2.png",
+       "sprites/claude/full/gift_music_box_3.png",
+       "sprites/claude/full/gift_music_box_4.png",
+       "sprites/claude/full/gift_music_box_5.png",
+       "sprites/claude/full/gift_music_box_6.png"
+      ],
+      "width": 182,
+      "height": 400,
+      "feet_x": 91,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "glm": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/glm/full/gift_flowers_1.png",
+       "sprites/glm/full/gift_flowers_2.png",
+       "sprites/glm/full/gift_flowers_3.png",
+       "sprites/glm/full/gift_flowers_4.png",
+       "sprites/glm/full/gift_flowers_5.png",
+       "sprites/glm/full/gift_flowers_6.png"
+      ],
+      "width": 220,
+      "height": 401,
+      "feet_x": 110,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/glm/full/gift_plushie_1.png",
+       "sprites/glm/full/gift_plushie_2.png",
+       "sprites/glm/full/gift_plushie_3.png",
+       "sprites/glm/full/gift_plushie_4.png",
+       "sprites/glm/full/gift_plushie_5.png",
+       "sprites/glm/full/gift_plushie_6.png"
+      ],
+      "width": 204,
+      "height": 400,
+      "feet_x": 102,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/glm/full/gift_star_1.png",
+       "sprites/glm/full/gift_star_2.png",
+       "sprites/glm/full/gift_star_3.png",
+       "sprites/glm/full/gift_star_4.png",
+       "sprites/glm/full/gift_star_5.png",
+       "sprites/glm/full/gift_star_6.png"
+      ],
+      "width": 202,
+      "height": 400,
+      "feet_x": 101,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/glm/full/gift_ribbon_1.png",
+       "sprites/glm/full/gift_ribbon_2.png",
+       "sprites/glm/full/gift_ribbon_3.png",
+       "sprites/glm/full/gift_ribbon_4.png",
+       "sprites/glm/full/gift_ribbon_5.png",
+       "sprites/glm/full/gift_ribbon_6.png"
+      ],
+      "width": 208,
+      "height": 401,
+      "feet_x": 104,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/glm/full/gift_music_box_1.png",
+       "sprites/glm/full/gift_music_box_2.png",
+       "sprites/glm/full/gift_music_box_3.png",
+       "sprites/glm/full/gift_music_box_4.png",
+       "sprites/glm/full/gift_music_box_5.png",
+       "sprites/glm/full/gift_music_box_6.png"
+      ],
+      "width": 210,
+      "height": 401,
+      "feet_x": 105,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/minimax/full/gift_flowers_1.png",
+       "sprites/minimax/full/gift_flowers_2.png",
+       "sprites/minimax/full/gift_flowers_3.png",
+       "sprites/minimax/full/gift_flowers_4.png",
+       "sprites/minimax/full/gift_flowers_5.png",
+       "sprites/minimax/full/gift_flowers_6.png"
+      ],
+      "width": 164,
+      "height": 400,
+      "feet_x": 82,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/minimax/full/gift_plushie_1.png",
+       "sprites/minimax/full/gift_plushie_2.png",
+       "sprites/minimax/full/gift_plushie_3.png",
+       "sprites/minimax/full/gift_plushie_4.png",
+       "sprites/minimax/full/gift_plushie_5.png",
+       "sprites/minimax/full/gift_plushie_6.png"
+      ],
+      "width": 158,
+      "height": 401,
+      "feet_x": 79,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/minimax/full/gift_star_1.png",
+       "sprites/minimax/full/gift_star_2.png",
+       "sprites/minimax/full/gift_star_3.png",
+       "sprites/minimax/full/gift_star_4.png",
+       "sprites/minimax/full/gift_star_5.png",
+       "sprites/minimax/full/gift_star_6.png"
+      ],
+      "width": 164,
+      "height": 400,
+      "feet_x": 82,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/minimax/full/gift_ribbon_1.png",
+       "sprites/minimax/full/gift_ribbon_2.png",
+       "sprites/minimax/full/gift_ribbon_3.png",
+       "sprites/minimax/full/gift_ribbon_4.png",
+       "sprites/minimax/full/gift_ribbon_5.png",
+       "sprites/minimax/full/gift_ribbon_6.png"
+      ],
+      "width": 160,
+      "height": 400,
+      "feet_x": 80,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/minimax/full/gift_music_box_1.png",
+       "sprites/minimax/full/gift_music_box_2.png",
+       "sprites/minimax/full/gift_music_box_3.png",
+       "sprites/minimax/full/gift_music_box_4.png",
+       "sprites/minimax/full/gift_music_box_5.png",
+       "sprites/minimax/full/gift_music_box_6.png"
+      ],
+      "width": 168,
+      "height": 400,
+      "feet_x": 84,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "qwen": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/qwen/full/gift_flowers_1.png",
+       "sprites/qwen/full/gift_flowers_2.png",
+       "sprites/qwen/full/gift_flowers_3.png",
+       "sprites/qwen/full/gift_flowers_4.png",
+       "sprites/qwen/full/gift_flowers_5.png",
+       "sprites/qwen/full/gift_flowers_6.png"
+      ],
+      "width": 172,
+      "height": 400,
+      "feet_x": 86,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/qwen/full/gift_plushie_1.png",
+       "sprites/qwen/full/gift_plushie_2.png",
+       "sprites/qwen/full/gift_plushie_3.png",
+       "sprites/qwen/full/gift_plushie_4.png",
+       "sprites/qwen/full/gift_plushie_5.png",
+       "sprites/qwen/full/gift_plushie_6.png"
+      ],
+      "width": 168,
+      "height": 401,
+      "feet_x": 84,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/qwen/full/gift_star_1.png",
+       "sprites/qwen/full/gift_star_2.png",
+       "sprites/qwen/full/gift_star_3.png",
+       "sprites/qwen/full/gift_star_4.png",
+       "sprites/qwen/full/gift_star_5.png",
+       "sprites/qwen/full/gift_star_6.png"
+      ],
+      "width": 162,
+      "height": 400,
+      "feet_x": 81,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/qwen/full/gift_ribbon_1.png",
+       "sprites/qwen/full/gift_ribbon_2.png",
+       "sprites/qwen/full/gift_ribbon_3.png",
+       "sprites/qwen/full/gift_ribbon_4.png",
+       "sprites/qwen/full/gift_ribbon_5.png",
+       "sprites/qwen/full/gift_ribbon_6.png"
+      ],
+      "width": 190,
+      "height": 401,
+      "feet_x": 95,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/qwen/full/gift_music_box_1.png",
+       "sprites/qwen/full/gift_music_box_2.png",
+       "sprites/qwen/full/gift_music_box_3.png",
+       "sprites/qwen/full/gift_music_box_4.png",
+       "sprites/qwen/full/gift_music_box_5.png",
+       "sprites/qwen/full/gift_music_box_6.png"
+      ],
+      "width": 172,
+      "height": 401,
+      "feet_x": 86,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "ernie": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/ernie/full/gift_flowers_1.png",
+       "sprites/ernie/full/gift_flowers_2.png",
+       "sprites/ernie/full/gift_flowers_3.png",
+       "sprites/ernie/full/gift_flowers_4.png",
+       "sprites/ernie/full/gift_flowers_5.png",
+       "sprites/ernie/full/gift_flowers_6.png"
+      ],
+      "width": 174,
+      "height": 286,
+      "feet_x": 87,
+      "floor_y": 286,
+      "stand_ref_px": 286,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/ernie/full/gift_plushie_1.png",
+       "sprites/ernie/full/gift_plushie_2.png",
+       "sprites/ernie/full/gift_plushie_3.png",
+       "sprites/ernie/full/gift_plushie_4.png",
+       "sprites/ernie/full/gift_plushie_5.png",
+       "sprites/ernie/full/gift_plushie_6.png"
+      ],
+      "width": 164,
+      "height": 286,
+      "feet_x": 82,
+      "floor_y": 286,
+      "stand_ref_px": 286,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/ernie/full/gift_star_1.png",
+       "sprites/ernie/full/gift_star_2.png",
+       "sprites/ernie/full/gift_star_3.png",
+       "sprites/ernie/full/gift_star_4.png",
+       "sprites/ernie/full/gift_star_5.png",
+       "sprites/ernie/full/gift_star_6.png"
+      ],
+      "width": 156,
+      "height": 286,
+      "feet_x": 78,
+      "floor_y": 286,
+      "stand_ref_px": 286,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/ernie/full/gift_ribbon_1.png",
+       "sprites/ernie/full/gift_ribbon_2.png",
+       "sprites/ernie/full/gift_ribbon_3.png",
+       "sprites/ernie/full/gift_ribbon_4.png",
+       "sprites/ernie/full/gift_ribbon_5.png",
+       "sprites/ernie/full/gift_ribbon_6.png"
+      ],
+      "width": 172,
+      "height": 286,
+      "feet_x": 86,
+      "floor_y": 286,
+      "stand_ref_px": 286,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/ernie/full/gift_music_box_1.png",
+       "sprites/ernie/full/gift_music_box_2.png",
+       "sprites/ernie/full/gift_music_box_3.png",
+       "sprites/ernie/full/gift_music_box_4.png",
+       "sprites/ernie/full/gift_music_box_5.png",
+       "sprites/ernie/full/gift_music_box_6.png"
+      ],
+      "width": 156,
+      "height": 286,
+      "feet_x": 78,
+      "floor_y": 286,
+      "stand_ref_px": 286,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "kimi": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/kimi/full/gift_flowers_1.png",
+       "sprites/kimi/full/gift_flowers_2.png",
+       "sprites/kimi/full/gift_flowers_3.png",
+       "sprites/kimi/full/gift_flowers_4.png",
+       "sprites/kimi/full/gift_flowers_5.png",
+       "sprites/kimi/full/gift_flowers_6.png"
+      ],
+      "width": 178,
+      "height": 400,
+      "feet_x": 89,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/kimi/full/gift_plushie_1.png",
+       "sprites/kimi/full/gift_plushie_2.png",
+       "sprites/kimi/full/gift_plushie_3.png",
+       "sprites/kimi/full/gift_plushie_4.png",
+       "sprites/kimi/full/gift_plushie_5.png",
+       "sprites/kimi/full/gift_plushie_6.png"
+      ],
+      "width": 168,
+      "height": 400,
+      "feet_x": 84,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/kimi/full/gift_star_1.png",
+       "sprites/kimi/full/gift_star_2.png",
+       "sprites/kimi/full/gift_star_3.png",
+       "sprites/kimi/full/gift_star_4.png",
+       "sprites/kimi/full/gift_star_5.png",
+       "sprites/kimi/full/gift_star_6.png"
+      ],
+      "width": 182,
+      "height": 400,
+      "feet_x": 91,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/kimi/full/gift_ribbon_1.png",
+       "sprites/kimi/full/gift_ribbon_2.png",
+       "sprites/kimi/full/gift_ribbon_3.png",
+       "sprites/kimi/full/gift_ribbon_4.png",
+       "sprites/kimi/full/gift_ribbon_5.png",
+       "sprites/kimi/full/gift_ribbon_6.png"
+      ],
+      "width": 180,
+      "height": 400,
+      "feet_x": 90,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/kimi/full/gift_music_box_1.png",
+       "sprites/kimi/full/gift_music_box_2.png",
+       "sprites/kimi/full/gift_music_box_3.png",
+       "sprites/kimi/full/gift_music_box_4.png",
+       "sprites/kimi/full/gift_music_box_5.png",
+       "sprites/kimi/full/gift_music_box_6.png"
+      ],
+      "width": 194,
+      "height": 401,
+      "feet_x": 97,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "grok": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/grok/full/gift_flowers_1.png",
+       "sprites/grok/full/gift_flowers_2.png",
+       "sprites/grok/full/gift_flowers_3.png",
+       "sprites/grok/full/gift_flowers_4.png",
+       "sprites/grok/full/gift_flowers_5.png",
+       "sprites/grok/full/gift_flowers_6.png"
+      ],
+      "width": 204,
+      "height": 402,
+      "feet_x": 102,
+      "floor_y": 402,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/grok/full/gift_plushie_1.png",
+       "sprites/grok/full/gift_plushie_2.png",
+       "sprites/grok/full/gift_plushie_3.png",
+       "sprites/grok/full/gift_plushie_4.png",
+       "sprites/grok/full/gift_plushie_5.png",
+       "sprites/grok/full/gift_plushie_6.png"
+      ],
+      "width": 192,
+      "height": 401,
+      "feet_x": 96,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/grok/full/gift_star_1.png",
+       "sprites/grok/full/gift_star_2.png",
+       "sprites/grok/full/gift_star_3.png",
+       "sprites/grok/full/gift_star_4.png",
+       "sprites/grok/full/gift_star_5.png",
+       "sprites/grok/full/gift_star_6.png"
+      ],
+      "width": 196,
+      "height": 399,
+      "feet_x": 98,
+      "floor_y": 399,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/grok/full/gift_ribbon_1.png",
+       "sprites/grok/full/gift_ribbon_2.png",
+       "sprites/grok/full/gift_ribbon_3.png",
+       "sprites/grok/full/gift_ribbon_4.png",
+       "sprites/grok/full/gift_ribbon_5.png",
+       "sprites/grok/full/gift_ribbon_6.png"
+      ],
+      "width": 196,
+      "height": 400,
+      "feet_x": 98,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/grok/full/gift_music_box_1.png",
+       "sprites/grok/full/gift_music_box_2.png",
+       "sprites/grok/full/gift_music_box_3.png",
+       "sprites/grok/full/gift_music_box_4.png",
+       "sprites/grok/full/gift_music_box_5.png",
+       "sprites/grok/full/gift_music_box_6.png"
+      ],
+      "width": 200,
+      "height": 401,
+      "feet_x": 100,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "gemini": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_star": {
+      "frames": [
+       "sprites/gemini/full/gift_star_1.png",
+       "sprites/gemini/full/gift_star_2.png",
+       "sprites/gemini/full/gift_star_3.png",
+       "sprites/gemini/full/gift_star_4.png",
+       "sprites/gemini/full/gift_star_5.png",
+       "sprites/gemini/full/gift_star_6.png"
+      ],
+      "width": 178,
+      "height": 400,
+      "feet_x": 89,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_flowers": {
+      "frames": [
+       "sprites/gemini/full/gift_flowers_1.png",
+       "sprites/gemini/full/gift_flowers_2.png",
+       "sprites/gemini/full/gift_flowers_3.png",
+       "sprites/gemini/full/gift_flowers_4.png",
+       "sprites/gemini/full/gift_flowers_5.png",
+       "sprites/gemini/full/gift_flowers_6.png"
+      ],
+      "width": 184,
+      "height": 401,
+      "feet_x": 92,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/gemini/full/gift_ribbon_1.png",
+       "sprites/gemini/full/gift_ribbon_2.png",
+       "sprites/gemini/full/gift_ribbon_3.png",
+       "sprites/gemini/full/gift_ribbon_4.png",
+       "sprites/gemini/full/gift_ribbon_5.png",
+       "sprites/gemini/full/gift_ribbon_6.png"
+      ],
+      "width": 180,
+      "height": 400,
+      "feet_x": 90,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/gemini/full/gift_music_box_1.png",
+       "sprites/gemini/full/gift_music_box_2.png",
+       "sprites/gemini/full/gift_music_box_3.png",
+       "sprites/gemini/full/gift_music_box_4.png",
+       "sprites/gemini/full/gift_music_box_5.png",
+       "sprites/gemini/full/gift_music_box_6.png"
+      ],
+      "width": 178,
+      "height": 401,
+      "feet_x": 89,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/gemini/full/gift_plushie_1.png",
+       "sprites/gemini/full/gift_plushie_2.png",
+       "sprites/gemini/full/gift_plushie_3.png",
+       "sprites/gemini/full/gift_plushie_4.png",
+       "sprites/gemini/full/gift_plushie_5.png",
+       "sprites/gemini/full/gift_plushie_6.png"
+      ],
+      "width": 192,
+      "height": 400,
+      "feet_x": 96,
+      "floor_y": 400,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "gpt": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "gift_flowers": {
+      "frames": [
+       "sprites/gpt/full/gift_flowers_1.png",
+       "sprites/gpt/full/gift_flowers_2.png",
+       "sprites/gpt/full/gift_flowers_3.png",
+       "sprites/gpt/full/gift_flowers_4.png",
+       "sprites/gpt/full/gift_flowers_5.png",
+       "sprites/gpt/full/gift_flowers_6.png"
+      ],
+      "width": 198,
+      "height": 402,
+      "feet_x": 99,
+      "floor_y": 402,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_ribbon": {
+      "frames": [
+       "sprites/gpt/full/gift_ribbon_1.png",
+       "sprites/gpt/full/gift_ribbon_2.png",
+       "sprites/gpt/full/gift_ribbon_3.png",
+       "sprites/gpt/full/gift_ribbon_4.png",
+       "sprites/gpt/full/gift_ribbon_5.png",
+       "sprites/gpt/full/gift_ribbon_6.png"
+      ],
+      "width": 196,
+      "height": 402,
+      "feet_x": 98,
+      "floor_y": 402,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_music_box": {
+      "frames": [
+       "sprites/gpt/full/gift_music_box_1.png",
+       "sprites/gpt/full/gift_music_box_2.png",
+       "sprites/gpt/full/gift_music_box_3.png",
+       "sprites/gpt/full/gift_music_box_4.png",
+       "sprites/gpt/full/gift_music_box_5.png",
+       "sprites/gpt/full/gift_music_box_6.png"
+      ],
+      "width": 206,
+      "height": 401,
+      "feet_x": 103,
+      "floor_y": 401,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_plushie": {
+      "frames": [
+       "sprites/gpt/full/gift_plushie_1.png",
+       "sprites/gpt/full/gift_plushie_2.png",
+       "sprites/gpt/full/gift_plushie_3.png",
+       "sprites/gpt/full/gift_plushie_4.png",
+       "sprites/gpt/full/gift_plushie_5.png",
+       "sprites/gpt/full/gift_plushie_6.png"
+      ],
+      "width": 202,
+      "height": 403,
+      "feet_x": 101,
+      "floor_y": 403,
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "gift_star": {
+      "frames": [
+       "sprites/gpt/full/gift_star_1.png",
+       "sprites/gpt/full/gift_star_2.png",
+       "sprites/gpt/full/gift_star_3.png",
+       "sprites/gpt/full/gift_star_4.png",
+       "sprites/gpt/full/gift_star_5.png",
+       "sprites/gpt/full/gift_star_6.png"
+      ],
+      "width": 210,
+      "height": 402,
+      "feet_x": 105,
+      "floor_y": 402,
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   }
+  }
+ }
+}

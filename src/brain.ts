@@ -1458,13 +1458,28 @@ export class Brain {
     if (kind === "gift") this.w.fx.confetti(this.a.x, head + 6, this.a.color, 34);
     this.a.say(rewardLine(kind, this.a.id, icon), 3.2);
     if (this.mode === "idle" && !this.away && !this.seat && this.a.lift === 0) {
-      this.interrupt(this.rewardCo(kind), "reward");
+      this.interrupt(this.rewardCo(kind, icon), "reward");
     }
   }
 
-  private *rewardCo(kind: "pat" | "food" | "gift"): Co {
+  private *rewardCo(kind: "pat" | "food" | "gift", icon: string): Co {
+    const GIFT_POSES: Record<string, string> = {
+      "💐": "gift_flowers",
+      "🧸": "gift_plushie",
+      "⭐": "gift_star",
+      "🎀": "gift_ribbon",
+      "🎵": "gift_music_box",
+    };
     this.standPose("front");
-    const pose =
+    const specificGift = kind === "gift" ? GIFT_POSES[icon] : undefined;
+    const fallbackGift = this.a.has("gift")
+      ? "gift"
+      : this.a.has("cheer")
+        ? "cheer"
+        : this.a.has("happy_jump")
+          ? "happy_jump"
+          : "wave";
+    let pose =
       kind === "pat"
         ? this.a.has("petted")
           ? "petted"
@@ -1481,13 +1496,24 @@ export class Brain {
               : this.a.has("cheer")
                 ? "cheer"
                 : "wave"
-          : this.a.has("gift")
-            ? "gift"
-            : this.a.has("cheer")
-              ? "cheer"
-              : this.a.has("happy_jump")
-                ? "happy_jump"
-                : "wave";
+          : specificGift && this.a.has(specificGift)
+            ? specificGift
+            : fallbackGift;
+
+    // If a per-gift animation is declared as lazy-loaded, fetch its WebP on demand (0 KB initial load)
+    if (specificGift && !this.a.has(specificGift) && this.a.sheet.hasLazyPose?.(specificGift) && this.a.sheet.loadPose) {
+      let ready = false;
+      void this.a.sheet.loadPose(specificGift).then((ok) => {
+        ready = ok;
+      });
+      // Wait briefly (up to 0.45s) so fast local/CDN fetches start directly on the specific gift pose
+      let waited = 0;
+      while (!ready && waited < 0.45) {
+        waited += yield;
+      }
+      if (ready && this.a.has(specificGift)) pose = specificGift;
+    }
+
     this.a.setPose(pose, { mirror: false });
     yield* this.wait(3.2);
     this.standPose("front");
