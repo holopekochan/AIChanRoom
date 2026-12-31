@@ -14,10 +14,10 @@
     },
     "loops": {
      "dance": {
-      "width": 262,
-      "height": 423,
+      "width": 200,
+      "height": 402,
       "stand_ref_px": 400,
-      "feet_x": 131,
+      "feet_x": 100,
       "frames": [
        "sprites/doubao/full/dance_1.png",
        "sprites/doubao/full/dance_2.png",
@@ -29,7 +29,7 @@
        "sprites/doubao/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 423
+      "floor_y": 402
      },
      "eat": {
       "width": 202,
@@ -158,10 +158,10 @@
     },
     "loops": {
      "dance": {
-      "width": 268,
-      "height": 405,
+      "width": 196,
+      "height": 402,
       "stand_ref_px": 400,
-      "feet_x": 134,
+      "feet_x": 98,
       "frames": [
        "sprites/kimi/full/dance_1.png",
        "sprites/kimi/full/dance_2.png",
@@ -173,7 +173,7 @@
        "sprites/kimi/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 405
+      "floor_y": 402
      },
      "eat": {
       "width": 204,
@@ -286,10 +286,10 @@
     },
     "loops": {
      "dance": {
-      "width": 254,
-      "height": 403,
+      "width": 182,
+      "height": 402,
       "stand_ref_px": 400,
-      "feet_x": 127,
+      "feet_x": 91,
       "frames": [
        "sprites/qwen/full/dance_1.png",
        "sprites/qwen/full/dance_2.png",
@@ -301,7 +301,7 @@
        "sprites/qwen/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 403
+      "floor_y": 402
      },
      "eat": {
       "width": 196,
@@ -421,10 +421,10 @@
     "sprites": {},
     "loops": {
      "face2_dance": {
-      "width": 284,
-      "height": 403,
+      "width": 208,
+      "height": 408,
       "stand_ref_px": 400,
-      "feet_x": 142,
+      "feet_x": 104,
       "frames": [
        "sprites/gpt/full/face2_dance_1.png",
        "sprites/gpt/full/face2_dance_2.png",
@@ -434,7 +434,7 @@
        "sprites/gpt/full/face2_dance_6.png"
       ],
       "fps": 8,
-      "floor_y": 403
+      "floor_y": 408
      },
      "gift": {
       "width": 220,
@@ -484,10 +484,10 @@
     },
     "loops": {
      "dance": {
-      "width": 304,
-      "height": 411,
+      "width": 194,
+      "height": 400,
       "stand_ref_px": 400,
-      "feet_x": 152,
+      "feet_x": 97,
       "frames": [
        "sprites/claude/full/dance_1.png",
        "sprites/claude/full/dance_2.png",
@@ -499,7 +499,7 @@
        "sprites/claude/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 411
+      "floor_y": 400
      },
      "eat": {
       "width": 208,
@@ -619,10 +619,10 @@
     "sprites": {},
     "loops": {
      "dance": {
-      "width": 352,
-      "height": 400,
+      "width": 220,
+      "height": 401,
       "stand_ref_px": 400,
-      "feet_x": 176,
+      "feet_x": 110,
       "frames": [
        "sprites/glm/full/dance_1.png",
        "sprites/glm/full/dance_2.png",
@@ -634,7 +634,7 @@
        "sprites/glm/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 400
+      "floor_y": 401
      },
      "eat": {
       "width": 224,
@@ -722,10 +722,10 @@
     "sprites": {},
     "loops": {
      "dance": {
-      "width": 174,
+      "width": 150,
       "height": 287,
       "stand_ref_px": 286,
-      "feet_x": 87,
+      "feet_x": 75,
       "frames": [
        "sprites/ernie/full/dance_1.png",
        "sprites/ernie/full/dance_2.png",
@@ -864,10 +864,10 @@
     },
     "loops": {
      "dance": {
-      "width": 340,
+      "width": 246,
       "height": 401,
       "stand_ref_px": 400,
-      "feet_x": 170,
+      "feet_x": 123,
       "frames": [
        "sprites/minimax/full/dance_1.png",
        "sprites/minimax/full/dance_2.png",
@@ -1005,10 +1005,10 @@
     },
     "loops": {
      "dance": {
-      "width": 236,
-      "height": 403,
+      "width": 214,
+      "height": 404,
       "stand_ref_px": 400,
-      "feet_x": 118,
+      "feet_x": 107,
       "frames": [
        "sprites/gemini/full/dance_1.png",
        "sprites/gemini/full/dance_2.png",
@@ -1020,7 +1020,7 @@
        "sprites/gemini/full/dance_8.png"
       ],
       "fps": 8,
-      "floor_y": 403
+      "floor_y": 404
      },
      "eat": {
       "width": 240,

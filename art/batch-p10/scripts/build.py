@@ -34,6 +34,14 @@ def normalized(frame, scale, keyed):
     return im.crop(im.getchannel("A").getbbox())
 
 
+def dance_center(im):
+    # A median can jump across the gap between shoes when one knee bends.
+    # Use both edges of the planted stance and ignore isolated alpha specks.
+    mask = np.asarray(im.getchannel("A")) >= 128
+    x = np.nonzero(mask[-round(im.height * .06):])[1]
+    return round(float(np.mean(np.percentile(x, [1, 99]))))
+
+
 def center(im, head=False):
     mask = np.asarray(im.getchannel("A")) >= 128
     region = mask[:round(im.height * .22)] if head else mask[round(im.height * .85):]
@@ -99,7 +107,10 @@ def build(char, action, strips, manifest):
 
     # Align stationary heads to one crown line and horizontal center. For
     # moving poses keep the ground fixed and register on the supporting feet.
-    anchors = [center(im, seated) for im in frames]
+    if action in ("dance", "face2_dance"):
+        anchors = [dance_center(im) for im in frames]
+    else:
+        anchors = [center(im, seated) for im in frames]
     radius = max(max(x, im.width-x) for x, im in zip(anchors, frames))
     height = max(im.height for im in frames)
     aligned = []
