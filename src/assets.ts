@@ -26,6 +26,10 @@ export interface CharSheet {
   poseScale: Record<string, number>;
   /** true when `stand` was set from her face size rather than her height */
   faceSized: boolean;
+  /** true if a pose is declared as lazy-loaded (downloaded on demand when triggered) */
+  hasLazyPose?: (name: string) => boolean;
+  /** load a lazy pose's WebP page on demand and attach it to `poses` */
+  loadPose?: (name: string) => Promise<boolean>;
 }
 
 export interface FurnFrame {
@@ -126,9 +130,11 @@ export function loadChar(id: string, style: string): Promise<CharSheet> {
         faceSized?: boolean;
         frames: Record<string, RawFrame>;
         poses: Record<string, { frames: string[]; fps: number }>;
+        lazyPoses?: Record<string, { page: string; fps: number; frames: RawFrame[] }>;
       };
       const pages = await Promise.all(data.pages.map((pg) => texture(dir + pg)));
-      if (rid !== "pet") charPages.set(key, data.pages.map((pg) => dir + pg));
+      const trackedPages = data.pages.map((pg) => dir + pg);
+      if (rid !== "pet") charPages.set(key, trackedPages);
       const frames = new Map<string, Frame>();
       for (const [name, f] of Object.entries(data.frames)) {
         const [pg, x, y, w, h, ax, ay, seat, hand, hx] = f;
@@ -139,7 +145,39 @@ export function loadChar(id: string, style: string): Promise<CharSheet> {
       for (const [name, pz] of Object.entries(data.poses)) {
         poses[name] = { frames: pz.frames.map((n) => frames.get(n)!).filter(Boolean), fps: pz.fps };
       }
-      return { stand: data.stand, poses, poseScale: data.poseScale ?? {}, faceSized: !!data.faceSized };
+      const lazyDefs = data.lazyPoses ?? {};
+      const lazyInflight = new Map<string, Promise<boolean>>();
+      const hasLazyPose = (name: string) => !!lazyDefs[name];
+      const loadPose = (name: string): Promise<boolean> => {
+        if (poses[name]) return Promise.resolve(true);
+        const def = lazyDefs[name];
+        if (!def) return Promise.resolve(false);
+        let inflight = lazyInflight.get(name);
+        if (!inflight) {
+          inflight = (async () => {
+            try {
+              const pageRel = dir + def.page;
+              const texPage = await texture(pageRel);
+              if (rid !== "pet" && !trackedPages.includes(pageRel)) trackedPages.push(pageRel);
+              const built: Frame[] = def.frames.map((f) => {
+                const [, x, y, w, h, ax, ay, seat, hand, hx] = f;
+                const tex = new Texture({ source: texPage.source, frame: new Rectangle(x, y, w, h) });
+                return { tex, w, h, ax, ay, seat, hand, hx: hx ?? null };
+              });
+              if (built.length > 0) {
+                poses[name] = { frames: built, fps: def.fps };
+                return true;
+              }
+              return false;
+            } catch {
+              return false;
+            }
+          })();
+          lazyInflight.set(name, inflight);
+        }
+        return inflight;
+      };
+      return { stand: data.stand, poses, poseScale: data.poseScale ?? {}, faceSized: !!data.faceSized, hasLazyPose, loadPose };
     })();
     charCache.set(key, p);
   }
