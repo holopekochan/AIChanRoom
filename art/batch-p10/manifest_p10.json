@@ -466,6 +466,24 @@
       ],
       "fps": 8,
       "floor_y": 334
+     },
+     "dance": {
+      "width": 250,
+      "height": 403,
+      "stand_ref_px": 400,
+      "feet_x": 125,
+      "frames": [
+       "sprites/gpt/full/dance_1.png",
+       "sprites/gpt/full/dance_2.png",
+       "sprites/gpt/full/dance_3.png",
+       "sprites/gpt/full/dance_4.png",
+       "sprites/gpt/full/dance_5.png",
+       "sprites/gpt/full/dance_6.png",
+       "sprites/gpt/full/dance_7.png",
+       "sprites/gpt/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 403
      }
     }
    }
@@ -1154,6 +1172,24 @@
       ],
       "fps": 6,
       "floor_y": 401
+     },
+     "dance": {
+      "width": 198,
+      "height": 403,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "frames": [
+       "sprites/deepseek/full/dance_1.png",
+       "sprites/deepseek/full/dance_2.png",
+       "sprites/deepseek/full/dance_3.png",
+       "sprites/deepseek/full/dance_4.png",
+       "sprites/deepseek/full/dance_5.png",
+       "sprites/deepseek/full/dance_6.png",
+       "sprites/deepseek/full/dance_7.png",
+       "sprites/deepseek/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 403
      }
     }
    }
@@ -1255,6 +1291,24 @@
       ],
       "fps": 6,
       "floor_y": 400
+     },
+     "dance": {
+      "width": 246,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 123,
+      "frames": [
+       "sprites/grok/full/dance_1.png",
+       "sprites/grok/full/dance_2.png",
+       "sprites/grok/full/dance_3.png",
+       "sprites/grok/full/dance_4.png",
+       "sprites/grok/full/dance_5.png",
+       "sprites/grok/full/dance_6.png",
+       "sprites/grok/full/dance_7.png",
+       "sprites/grok/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 402
      }
     }
    }

@@ -6,7 +6,8 @@ ART = Path(__file__).resolve().parents[2]
 PHASE_ONE = {"gpt", "claude", "gemini", "deepseek"}
 
 CAST = {
-    "dance": "doubao minimax ernie qwen glm kimi claude gemini gpt",
+    "dance": "doubao minimax ernie qwen glm kimi claude gemini gpt deepseek grok",
+    "face2_dance": "gpt",
     "eat": "deepseek glm minimax doubao qwen kimi claude gemini grok ernie",
     "gift": "gpt deepseek doubao minimax qwen kimi claude glm gemini grok ernie",
     "petted": "doubao minimax qwen glm kimi claude gemini grok ernie",
@@ -154,12 +155,13 @@ def references(char, action):
 
 def jobs(*, all_views=False):
     """Yield Doubao's two dance strips first, followed by the remaining priorities."""
-    for action, cast in CAST.items():
+    for variant, cast in CAST.items():
+        action = variant.removeprefix("face2_")
         for char in cast.split():
             if not all_views and action in OVERSIZED and char not in OVERSIZED[action]:
                 continue
             key = "seat_dance" if char == "ernie" and action == "dance" else action
-            game = "face2_" + action if char == "gpt" and action in ("dance", "type_front") else action
+            game = "face2_type_front" if char == "gpt" and action == "type_front" else variant
             poses = POSES[key]
             if game == "face2_dance":
                 poses = poses[:3] + poses[4:7]

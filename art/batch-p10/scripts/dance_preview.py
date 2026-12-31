@@ -57,7 +57,7 @@ def grid(loops, labels, cols, scale=1):
                                           fill="#ffdece", font_size=13)
             row.append(tile)
         cells.append(row)
-    # GPT cycles through six frames while the other characters use eight.
+    # The original poses can have different lengths from the redraws.
     w, h = cells[0][0].size
     result = []
     for t in range(math.lcm(*map(len, cells))):
@@ -72,13 +72,17 @@ def main():
     cast = CAST["dance"].split()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--char", choices=cast)
+    parser.add_argument("--face2", action="store_true", help="Preview GPT’s six-frame alternate dance")
     parser.add_argument("--out", type=Path, default=BATCH / "review")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     data = json.loads((BATCH / "manifest_p10.json").read_text())["characters"]
+    action = "face2_dance" if args.face2 else "dance"
+    cast = CAST[action].split()
+    if args.char and args.char not in cast:
+        parser.error(f"{args.char} has no {action}")
     loops = []
     for char in [args.char] if args.char else cast:
-        action = "face2_dance" if char == "gpt" else "dance"
         entry = data[char]["full"]["loops"][action]
         current = []
         for path in entry["frames"]:
@@ -87,15 +91,15 @@ def main():
         loops.append(current)
         solo = grid([current], [], 1)
         for fps in (8, 7):
-            save(args.out / f"{char}_dance_{fps}fps.gif", solo, fps)
+            save(args.out / f"{char}_{action}_{fps}fps.gif", solo, fps)
         old, _ = previous(char, action)
         atlas = json.loads(baseline(char, "full.json"))
         keys = atlas["poses"][action]["frames"]
-        before = [(im, *atlas["frames"][k][5:7]) for im, k in zip(old, keys)]
+        before = [(im, *map(round, atlas["frames"][k][5:7])) for im, k in zip(old, keys)]
         pair = grid([before, current], ["Before", "Redraw"], 2)
-        save(args.out / f"{char}_dance_compare.gif", pair, entry["fps"])
+        save(args.out / f"{char}_{action}_compare.gif", pair, entry["fps"])
     if not args.char:
-        save(args.out / "dance_all.gif", grid(loops, cast, 3, 0.58), entry["fps"])
+        save(args.out / f"{action}_all.gif", grid(loops, cast, 3, 0.58), entry["fps"])
 
 
 if __name__ == "__main__":
