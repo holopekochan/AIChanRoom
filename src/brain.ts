@@ -272,7 +272,7 @@ export class Brain {
           if (p) yield* this.walk(p[0], p[1], face);
           continue;
         }
-        const near = this.w.brains().find((b) => b !== this && (b.coName === "chat" || b.coName === "present" || b.a.poseName === "dance") && fl.metres(b.a.x, b.a.y, this.a.x, this.a.y) < 3.5);
+        const near = this.w.brains().find((b) => b !== this && (b.coName === "chat" || b.coName === "present" || b.a.poseName.startsWith("dance") || b.a.poseName.startsWith("face2_dance")) && fl.metres(b.a.x, b.a.y, this.a.x, this.a.y) < 3.5);
         if (near && !this.a.walking && !this.seat && this.a.lift === 0) {
           this.standPose(near.a.x > this.a.x ? "right" : "left");
           yield* this.wait(rand(1.2, 2));
@@ -299,8 +299,40 @@ export class Brain {
     return this.time < this.face2Until;
   }
 
+  private lastDance = "";
+
   private dancePose() {
     return this.face2Active() && this.a.has("face2_dance") ? "face2_dance" : "dance";
+  }
+
+  private hasOrLazy(pose: string): boolean {
+    return this.a.has(pose) || !!this.a.sheet.hasLazyPose?.(pose);
+  }
+
+  private *playRandomDance(dur: number, opts?: { line?: string }): Co {
+    const base = this.dancePose();
+    const extras = this.face2Active()
+      ? ["face2_dance_hop", "face2_dance_spin", "dance_hop", "dance_spin"]
+      : ["dance_hop", "dance_spin"];
+    const pool = [base, ...extras.filter((p) => this.hasOrLazy(p))];
+    const dedup = [...new Set(pool)];
+    const nonRepeat = dedup.length > 1 ? dedup.filter((p) => p !== this.lastDance) : dedup;
+    let chosen = pick(nonRepeat);
+
+    if (!this.a.has(chosen) && this.a.sheet.hasLazyPose?.(chosen) && this.a.sheet.loadPose) {
+      let ready = false;
+      void this.a.sheet.loadPose(chosen).then((ok) => {
+        ready = ok;
+      });
+      let waited = 0;
+      while (!ready && waited < 0.45) {
+        waited += yield;
+      }
+      if (!ready || !this.a.has(chosen)) chosen = base;
+    }
+
+    this.lastDance = chosen;
+    yield* this.pose(chosen, dur, opts);
   }
 
   private typePoseFor(basePose: string) {
@@ -992,7 +1024,7 @@ export class Brain {
       this.standPose("front");
       this.say(actionLine("music"), 2.6);
       yield* this.wait(0.8);
-      if (this.a.has("dance")) yield* this.pose(this.dancePose(), rand(9, 15) * this.activityMul());
+      if (this.a.has("dance")) yield* this.playRandomDance(rand(9, 15) * this.activityMul());
       this.standPose("front");
     } finally {
       if (s.taken === this.a.id) s.taken = undefined;
@@ -1290,14 +1322,15 @@ export class Brain {
       // dance near the record player while the music plays
       const p = this.roomyPoint(2);
       if (p && this.w.floor.metres(p[0], p[1], m.x, m.y + 40) < 4.5) yield* this.walk(p[0], p[1], "front");
-      yield* this.pose(this.dancePose(), rand(5, 9), { line: Math.random() < 0.4 ? actionLine("dance") : undefined });
+      yield* this.playRandomDance(rand(5, 9), { line: Math.random() < 0.4 ? actionLine("dance") : undefined });
       this.standPose("front");
       return;
     }
     const opts = ["dance", "cheer"].filter((p) => a.has(p));
     if (!opts.length) return yield* this.fidget();
     const p = pick(opts);
-    yield* this.pose(p === "dance" ? this.dancePose() : p, p === "dance" ? rand(4, 7) : 2.5, { line: p === "dance" ? actionLine("dance") : cheerLine(this.a.id) });
+    if (p === "dance") yield* this.playRandomDance(rand(4, 7), { line: actionLine("dance") });
+    else yield* this.pose(p, 2.5, { line: cheerLine(this.a.id) });
     this.standPose("front");
   }
 
@@ -1376,7 +1409,7 @@ export class Brain {
       else if (f.a.has("wave")) f.a.setPose("wave", { mirror: false });
       f.a.hopT = 0.35;
     }
-    if (this.a.has("dance")) yield* this.pose(this.dancePose(), 2.6);
+    if (this.a.has("dance")) yield* this.playRandomDance(2.6);
     else if (this.a.has("cheer")) yield* this.pose("cheer", 2.2);
     else yield* this.wait(2.0);
     this.standPose("front");
@@ -1458,13 +1491,28 @@ export class Brain {
     if (kind === "gift") this.w.fx.confetti(this.a.x, head + 6, this.a.color, 34);
     this.a.say(rewardLine(kind, this.a.id, icon), 3.2);
     if (this.mode === "idle" && !this.away && !this.seat && this.a.lift === 0) {
-      this.interrupt(this.rewardCo(kind), "reward");
+      this.interrupt(this.rewardCo(kind, icon), "reward");
     }
   }
 
-  private *rewardCo(kind: "pat" | "food" | "gift"): Co {
+  private *rewardCo(kind: "pat" | "food" | "gift", icon: string): Co {
+    const GIFT_POSES: Record<string, string> = {
+      "💐": "gift_flowers",
+      "🧸": "gift_plushie",
+      "⭐": "gift_star",
+      "🎀": "gift_ribbon",
+      "🎵": "gift_music_box",
+    };
     this.standPose("front");
-    const pose =
+    const specificGift = kind === "gift" ? GIFT_POSES[icon] : undefined;
+    const fallbackGift = this.a.has("gift")
+      ? "gift"
+      : this.a.has("cheer")
+        ? "cheer"
+        : this.a.has("happy_jump")
+          ? "happy_jump"
+          : "wave";
+    let pose =
       kind === "pat"
         ? this.a.has("petted")
           ? "petted"
@@ -1481,13 +1529,24 @@ export class Brain {
               : this.a.has("cheer")
                 ? "cheer"
                 : "wave"
-          : this.a.has("gift")
-            ? "gift"
-            : this.a.has("cheer")
-              ? "cheer"
-              : this.a.has("happy_jump")
-                ? "happy_jump"
-                : "wave";
+          : specificGift && this.a.has(specificGift)
+            ? specificGift
+            : fallbackGift;
+
+    // If a per-gift animation is declared as lazy-loaded, fetch its WebP on demand (0 KB initial load)
+    if (specificGift && !this.a.has(specificGift) && this.a.sheet.hasLazyPose?.(specificGift) && this.a.sheet.loadPose) {
+      let ready = false;
+      void this.a.sheet.loadPose(specificGift).then((ok) => {
+        ready = ok;
+      });
+      // Wait briefly (up to 0.45s) so fast local/CDN fetches start directly on the specific gift pose
+      let waited = 0;
+      while (!ready && waited < 0.45) {
+        waited += yield;
+      }
+      if (ready && this.a.has(specificGift)) pose = specificGift;
+    }
+
     this.a.setPose(pose, { mirror: false });
     yield* this.wait(3.2);
     this.standPose("front");

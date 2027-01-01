@@ -1,0 +1,1317 @@
+{
+ "characters": {
+  "doubao": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 188,
+      "height": 327,
+      "stand_ref_px": 400,
+      "feet_x": 94,
+      "seat_h": 127,
+      "file": "sprites/doubao/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 200,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 100,
+      "frames": [
+       "sprites/doubao/full/dance_1.png",
+       "sprites/doubao/full/dance_2.png",
+       "sprites/doubao/full/dance_3.png",
+       "sprites/doubao/full/dance_4.png",
+       "sprites/doubao/full/dance_5.png",
+       "sprites/doubao/full/dance_6.png",
+       "sprites/doubao/full/dance_7.png",
+       "sprites/doubao/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 402
+     },
+     "eat": {
+      "width": 202,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 101,
+      "frames": [
+       "sprites/doubao/full/eat_1.png",
+       "sprites/doubao/full/eat_2.png",
+       "sprites/doubao/full/eat_3.png",
+       "sprites/doubao/full/eat_4.png",
+       "sprites/doubao/full/eat_5.png",
+       "sprites/doubao/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "gift": {
+      "width": 190,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 95,
+      "frames": [
+       "sprites/doubao/full/gift_1.png",
+       "sprites/doubao/full/gift_2.png",
+       "sprites/doubao/full/gift_3.png",
+       "sprites/doubao/full/gift_4.png",
+       "sprites/doubao/full/gift_5.png",
+       "sprites/doubao/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "petted": {
+      "width": 198,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "frames": [
+       "sprites/doubao/full/petted_1.png",
+       "sprites/doubao/full/petted_2.png",
+       "sprites/doubao/full/petted_3.png",
+       "sprites/doubao/full/petted_4.png",
+       "sprites/doubao/full/petted_5.png",
+       "sprites/doubao/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "read": {
+      "width": 154,
+      "height": 318,
+      "stand_ref_px": 400,
+      "feet_x": 77,
+      "seat_h": 116.0,
+      "frames": [
+       "sprites/doubao/full/read_1.png",
+       "sprites/doubao/full/read_2.png",
+       "sprites/doubao/full/read_3.png",
+       "sprites/doubao/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 318
+     },
+     "type_front": {
+      "width": 162,
+      "height": 338,
+      "stand_ref_px": 400,
+      "feet_x": 81,
+      "seat_h": 123.0,
+      "frames": [
+       "sprites/doubao/full/type_front_1.png",
+       "sprites/doubao/full/type_front_2.png",
+       "sprites/doubao/full/type_front_3.png",
+       "sprites/doubao/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 338
+     },
+     "whiteboard": {
+      "width": 210,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 105,
+      "frames": [
+       "sprites/doubao/full/whiteboard_1.png",
+       "sprites/doubao/full/whiteboard_2.png",
+       "sprites/doubao/full/whiteboard_3.png",
+       "sprites/doubao/full/whiteboard_4.png",
+       "sprites/doubao/full/whiteboard_5.png",
+       "sprites/doubao/full/whiteboard_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "water": {
+      "width": 222,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 111,
+      "frames": [
+       "sprites/doubao/full/water_1.png",
+       "sprites/doubao/full/water_2.png",
+       "sprites/doubao/full/water_3.png",
+       "sprites/doubao/full/water_4.png",
+       "sprites/doubao/full/water_5.png",
+       "sprites/doubao/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "kimi": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 198,
+      "height": 323,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "seat_h": 94,
+      "file": "sprites/kimi/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 196,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 98,
+      "frames": [
+       "sprites/kimi/full/dance_1.png",
+       "sprites/kimi/full/dance_2.png",
+       "sprites/kimi/full/dance_3.png",
+       "sprites/kimi/full/dance_4.png",
+       "sprites/kimi/full/dance_5.png",
+       "sprites/kimi/full/dance_6.png",
+       "sprites/kimi/full/dance_7.png",
+       "sprites/kimi/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 402
+     },
+     "eat": {
+      "width": 204,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 102,
+      "frames": [
+       "sprites/kimi/full/eat_1.png",
+       "sprites/kimi/full/eat_2.png",
+       "sprites/kimi/full/eat_3.png",
+       "sprites/kimi/full/eat_4.png",
+       "sprites/kimi/full/eat_5.png",
+       "sprites/kimi/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 402
+     },
+     "gift": {
+      "width": 202,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 101,
+      "frames": [
+       "sprites/kimi/full/gift_1.png",
+       "sprites/kimi/full/gift_2.png",
+       "sprites/kimi/full/gift_3.png",
+       "sprites/kimi/full/gift_4.png",
+       "sprites/kimi/full/gift_5.png",
+       "sprites/kimi/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "petted": {
+      "width": 196,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 98,
+      "frames": [
+       "sprites/kimi/full/petted_1.png",
+       "sprites/kimi/full/petted_2.png",
+       "sprites/kimi/full/petted_3.png",
+       "sprites/kimi/full/petted_4.png",
+       "sprites/kimi/full/petted_5.png",
+       "sprites/kimi/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "read": {
+      "width": 170,
+      "height": 331,
+      "stand_ref_px": 400,
+      "feet_x": 85,
+      "seat_h": 77.0,
+      "frames": [
+       "sprites/kimi/full/read_1.png",
+       "sprites/kimi/full/read_2.png",
+       "sprites/kimi/full/read_3.png",
+       "sprites/kimi/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 331
+     },
+     "type_front": {
+      "width": 170,
+      "height": 330,
+      "stand_ref_px": 400,
+      "feet_x": 85,
+      "seat_h": 92.0,
+      "frames": [
+       "sprites/kimi/full/type_front_1.png",
+       "sprites/kimi/full/type_front_2.png",
+       "sprites/kimi/full/type_front_3.png",
+       "sprites/kimi/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 330
+     },
+     "whiteboard": {
+      "width": 222,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 111,
+      "frames": [
+       "sprites/kimi/full/whiteboard_1.png",
+       "sprites/kimi/full/whiteboard_2.png",
+       "sprites/kimi/full/whiteboard_3.png",
+       "sprites/kimi/full/whiteboard_4.png",
+       "sprites/kimi/full/whiteboard_5.png",
+       "sprites/kimi/full/whiteboard_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "qwen": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 186,
+      "height": 335,
+      "stand_ref_px": 400,
+      "feet_x": 93,
+      "seat_h": 115,
+      "file": "sprites/qwen/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 182,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 91,
+      "frames": [
+       "sprites/qwen/full/dance_1.png",
+       "sprites/qwen/full/dance_2.png",
+       "sprites/qwen/full/dance_3.png",
+       "sprites/qwen/full/dance_4.png",
+       "sprites/qwen/full/dance_5.png",
+       "sprites/qwen/full/dance_6.png",
+       "sprites/qwen/full/dance_7.png",
+       "sprites/qwen/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 402
+     },
+     "eat": {
+      "width": 196,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 98,
+      "frames": [
+       "sprites/qwen/full/eat_1.png",
+       "sprites/qwen/full/eat_2.png",
+       "sprites/qwen/full/eat_3.png",
+       "sprites/qwen/full/eat_4.png",
+       "sprites/qwen/full/eat_5.png",
+       "sprites/qwen/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "gift": {
+      "width": 188,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 94,
+      "frames": [
+       "sprites/qwen/full/gift_1.png",
+       "sprites/qwen/full/gift_2.png",
+       "sprites/qwen/full/gift_3.png",
+       "sprites/qwen/full/gift_4.png",
+       "sprites/qwen/full/gift_5.png",
+       "sprites/qwen/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "petted": {
+      "width": 200,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 100,
+      "frames": [
+       "sprites/qwen/full/petted_1.png",
+       "sprites/qwen/full/petted_2.png",
+       "sprites/qwen/full/petted_3.png",
+       "sprites/qwen/full/petted_4.png",
+       "sprites/qwen/full/petted_5.png",
+       "sprites/qwen/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "read": {
+      "width": 164,
+      "height": 336,
+      "stand_ref_px": 400,
+      "feet_x": 82,
+      "seat_h": 132.0,
+      "frames": [
+       "sprites/qwen/full/read_1.png",
+       "sprites/qwen/full/read_2.png",
+       "sprites/qwen/full/read_3.png",
+       "sprites/qwen/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 336
+     },
+     "type_front": {
+      "width": 170,
+      "height": 323,
+      "stand_ref_px": 400,
+      "feet_x": 85,
+      "seat_h": 132.0,
+      "frames": [
+       "sprites/qwen/full/type_front_1.png",
+       "sprites/qwen/full/type_front_2.png",
+       "sprites/qwen/full/type_front_3.png",
+       "sprites/qwen/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 323
+     },
+     "whiteboard": {
+      "width": 186,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 93,
+      "frames": [
+       "sprites/qwen/full/whiteboard_1.png",
+       "sprites/qwen/full/whiteboard_2.png",
+       "sprites/qwen/full/whiteboard_3.png",
+       "sprites/qwen/full/whiteboard_4.png",
+       "sprites/qwen/full/whiteboard_5.png",
+       "sprites/qwen/full/whiteboard_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "water": {
+      "width": 204,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 102,
+      "frames": [
+       "sprites/qwen/full/water_1.png",
+       "sprites/qwen/full/water_2.png",
+       "sprites/qwen/full/water_3.png",
+       "sprites/qwen/full/water_4.png",
+       "sprites/qwen/full/water_5.png",
+       "sprites/qwen/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "gpt": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "face2_dance": {
+      "width": 208,
+      "height": 408,
+      "stand_ref_px": 400,
+      "feet_x": 104,
+      "frames": [
+       "sprites/gpt/full/face2_dance_1.png",
+       "sprites/gpt/full/face2_dance_2.png",
+       "sprites/gpt/full/face2_dance_3.png",
+       "sprites/gpt/full/face2_dance_4.png",
+       "sprites/gpt/full/face2_dance_5.png",
+       "sprites/gpt/full/face2_dance_6.png"
+      ],
+      "fps": 8,
+      "floor_y": 408
+     },
+     "gift": {
+      "width": 220,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 110,
+      "frames": [
+       "sprites/gpt/full/gift_1.png",
+       "sprites/gpt/full/gift_2.png",
+       "sprites/gpt/full/gift_3.png",
+       "sprites/gpt/full/gift_4.png",
+       "sprites/gpt/full/gift_5.png",
+       "sprites/gpt/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 402
+     },
+     "face2_type_front": {
+      "width": 170,
+      "height": 334,
+      "stand_ref_px": 400,
+      "feet_x": 85,
+      "seat_h": 155.0,
+      "frames": [
+       "sprites/gpt/full/face2_type_front_1.png",
+       "sprites/gpt/full/face2_type_front_2.png",
+       "sprites/gpt/full/face2_type_front_3.png",
+       "sprites/gpt/full/face2_type_front_4.png"
+      ],
+      "fps": 8,
+      "floor_y": 334
+     },
+     "dance": {
+      "width": 250,
+      "height": 403,
+      "stand_ref_px": 400,
+      "feet_x": 125,
+      "frames": [
+       "sprites/gpt/full/dance_1.png",
+       "sprites/gpt/full/dance_2.png",
+       "sprites/gpt/full/dance_3.png",
+       "sprites/gpt/full/dance_4.png",
+       "sprites/gpt/full/dance_5.png",
+       "sprites/gpt/full/dance_6.png",
+       "sprites/gpt/full/dance_7.png",
+       "sprites/gpt/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 403
+     }
+    }
+   }
+  },
+  "claude": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 194,
+      "height": 339,
+      "stand_ref_px": 400,
+      "feet_x": 97,
+      "seat_h": 108,
+      "file": "sprites/claude/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 194,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 97,
+      "frames": [
+       "sprites/claude/full/dance_1.png",
+       "sprites/claude/full/dance_2.png",
+       "sprites/claude/full/dance_3.png",
+       "sprites/claude/full/dance_4.png",
+       "sprites/claude/full/dance_5.png",
+       "sprites/claude/full/dance_6.png",
+       "sprites/claude/full/dance_7.png",
+       "sprites/claude/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 400
+     },
+     "eat": {
+      "width": 208,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 104,
+      "frames": [
+       "sprites/claude/full/eat_1.png",
+       "sprites/claude/full/eat_2.png",
+       "sprites/claude/full/eat_3.png",
+       "sprites/claude/full/eat_4.png",
+       "sprites/claude/full/eat_5.png",
+       "sprites/claude/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "gift": {
+      "width": 214,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 107,
+      "frames": [
+       "sprites/claude/full/gift_1.png",
+       "sprites/claude/full/gift_2.png",
+       "sprites/claude/full/gift_3.png",
+       "sprites/claude/full/gift_4.png",
+       "sprites/claude/full/gift_5.png",
+       "sprites/claude/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "petted": {
+      "width": 198,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "frames": [
+       "sprites/claude/full/petted_1.png",
+       "sprites/claude/full/petted_2.png",
+       "sprites/claude/full/petted_3.png",
+       "sprites/claude/full/petted_4.png",
+       "sprites/claude/full/petted_5.png",
+       "sprites/claude/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "read": {
+      "width": 180,
+      "height": 330,
+      "stand_ref_px": 400,
+      "feet_x": 90,
+      "seat_h": 128.0,
+      "frames": [
+       "sprites/claude/full/read_1.png",
+       "sprites/claude/full/read_2.png",
+       "sprites/claude/full/read_3.png",
+       "sprites/claude/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 330
+     },
+     "type_front": {
+      "width": 178,
+      "height": 339,
+      "stand_ref_px": 400,
+      "feet_x": 89,
+      "seat_h": 125.0,
+      "frames": [
+       "sprites/claude/full/type_front_1.png",
+       "sprites/claude/full/type_front_2.png",
+       "sprites/claude/full/type_front_3.png",
+       "sprites/claude/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 339
+     },
+     "whiteboard": {
+      "width": 206,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 103,
+      "frames": [
+       "sprites/claude/full/whiteboard_1.png",
+       "sprites/claude/full/whiteboard_2.png",
+       "sprites/claude/full/whiteboard_3.png",
+       "sprites/claude/full/whiteboard_4.png",
+       "sprites/claude/full/whiteboard_5.png",
+       "sprites/claude/full/whiteboard_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "water": {
+      "width": 244,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 122,
+      "frames": [
+       "sprites/claude/full/water_1.png",
+       "sprites/claude/full/water_2.png",
+       "sprites/claude/full/water_3.png",
+       "sprites/claude/full/water_4.png",
+       "sprites/claude/full/water_5.png",
+       "sprites/claude/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "glm": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "dance": {
+      "width": 220,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 110,
+      "frames": [
+       "sprites/glm/full/dance_1.png",
+       "sprites/glm/full/dance_2.png",
+       "sprites/glm/full/dance_3.png",
+       "sprites/glm/full/dance_4.png",
+       "sprites/glm/full/dance_5.png",
+       "sprites/glm/full/dance_6.png",
+       "sprites/glm/full/dance_7.png",
+       "sprites/glm/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 401
+     },
+     "eat": {
+      "width": 224,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 112,
+      "frames": [
+       "sprites/glm/full/eat_1.png",
+       "sprites/glm/full/eat_2.png",
+       "sprites/glm/full/eat_3.png",
+       "sprites/glm/full/eat_4.png",
+       "sprites/glm/full/eat_5.png",
+       "sprites/glm/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "gift": {
+      "width": 198,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "frames": [
+       "sprites/glm/full/gift_1.png",
+       "sprites/glm/full/gift_2.png",
+       "sprites/glm/full/gift_3.png",
+       "sprites/glm/full/gift_4.png",
+       "sprites/glm/full/gift_5.png",
+       "sprites/glm/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "petted": {
+      "width": 208,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 104,
+      "frames": [
+       "sprites/glm/full/petted_1.png",
+       "sprites/glm/full/petted_2.png",
+       "sprites/glm/full/petted_3.png",
+       "sprites/glm/full/petted_4.png",
+       "sprites/glm/full/petted_5.png",
+       "sprites/glm/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "read": {
+      "width": 168,
+      "height": 356,
+      "stand_ref_px": 400,
+      "feet_x": 84,
+      "seat_h": 161.5,
+      "frames": [
+       "sprites/glm/full/read_1.png",
+       "sprites/glm/full/read_2.png",
+       "sprites/glm/full/read_3.png",
+       "sprites/glm/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 356
+     },
+     "type_front": {
+      "width": 176,
+      "height": 368,
+      "stand_ref_px": 400,
+      "feet_x": 88,
+      "seat_h": 175.0,
+      "frames": [
+       "sprites/glm/full/type_front_1.png",
+       "sprites/glm/full/type_front_2.png",
+       "sprites/glm/full/type_front_3.png",
+       "sprites/glm/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 368
+     }
+    }
+   }
+  },
+  "ernie": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "dance": {
+      "width": 150,
+      "height": 287,
+      "stand_ref_px": 286,
+      "feet_x": 75,
+      "frames": [
+       "sprites/ernie/full/dance_1.png",
+       "sprites/ernie/full/dance_2.png",
+       "sprites/ernie/full/dance_3.png",
+       "sprites/ernie/full/dance_4.png",
+       "sprites/ernie/full/dance_5.png",
+       "sprites/ernie/full/dance_6.png",
+       "sprites/ernie/full/dance_7.png",
+       "sprites/ernie/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 287
+     },
+     "eat": {
+      "width": 172,
+      "height": 286,
+      "stand_ref_px": 286,
+      "feet_x": 86,
+      "frames": [
+       "sprites/ernie/full/eat_1.png",
+       "sprites/ernie/full/eat_2.png",
+       "sprites/ernie/full/eat_3.png",
+       "sprites/ernie/full/eat_4.png",
+       "sprites/ernie/full/eat_5.png",
+       "sprites/ernie/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 286
+     },
+     "gift": {
+      "width": 180,
+      "height": 286,
+      "stand_ref_px": 286,
+      "feet_x": 90,
+      "frames": [
+       "sprites/ernie/full/gift_1.png",
+       "sprites/ernie/full/gift_2.png",
+       "sprites/ernie/full/gift_3.png",
+       "sprites/ernie/full/gift_4.png",
+       "sprites/ernie/full/gift_5.png",
+       "sprites/ernie/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 286
+     },
+     "petted": {
+      "width": 180,
+      "height": 286,
+      "stand_ref_px": 286,
+      "feet_x": 90,
+      "frames": [
+       "sprites/ernie/full/petted_1.png",
+       "sprites/ernie/full/petted_2.png",
+       "sprites/ernie/full/petted_3.png",
+       "sprites/ernie/full/petted_4.png",
+       "sprites/ernie/full/petted_5.png",
+       "sprites/ernie/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 286
+     },
+     "read": {
+      "width": 170,
+      "height": 287,
+      "stand_ref_px": 286,
+      "feet_x": 85,
+      "frames": [
+       "sprites/ernie/full/read_1.png",
+       "sprites/ernie/full/read_2.png",
+       "sprites/ernie/full/read_3.png",
+       "sprites/ernie/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 287
+     },
+     "type_front": {
+      "width": 164,
+      "height": 286,
+      "stand_ref_px": 286,
+      "feet_x": 82,
+      "frames": [
+       "sprites/ernie/full/type_front_1.png",
+       "sprites/ernie/full/type_front_2.png",
+       "sprites/ernie/full/type_front_3.png",
+       "sprites/ernie/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 286
+     },
+     "whiteboard": {
+      "width": 202,
+      "height": 287,
+      "stand_ref_px": 286,
+      "feet_x": 101,
+      "frames": [
+       "sprites/ernie/full/whiteboard_1.png",
+       "sprites/ernie/full/whiteboard_2.png",
+       "sprites/ernie/full/whiteboard_3.png",
+       "sprites/ernie/full/whiteboard_4.png",
+       "sprites/ernie/full/whiteboard_5.png",
+       "sprites/ernie/full/whiteboard_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 287
+     },
+     "water": {
+      "width": 194,
+      "height": 286,
+      "stand_ref_px": 286,
+      "feet_x": 97,
+      "frames": [
+       "sprites/ernie/full/water_1.png",
+       "sprites/ernie/full/water_2.png",
+       "sprites/ernie/full/water_3.png",
+       "sprites/ernie/full/water_4.png",
+       "sprites/ernie/full/water_5.png",
+       "sprites/ernie/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 286
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 222,
+      "height": 361,
+      "stand_ref_px": 400,
+      "feet_x": 111,
+      "seat_h": 132,
+      "file": "sprites/minimax/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 246,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 123,
+      "frames": [
+       "sprites/minimax/full/dance_1.png",
+       "sprites/minimax/full/dance_2.png",
+       "sprites/minimax/full/dance_3.png",
+       "sprites/minimax/full/dance_4.png",
+       "sprites/minimax/full/dance_5.png",
+       "sprites/minimax/full/dance_6.png",
+       "sprites/minimax/full/dance_7.png",
+       "sprites/minimax/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 401
+     },
+     "eat": {
+      "width": 208,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 104,
+      "frames": [
+       "sprites/minimax/full/eat_1.png",
+       "sprites/minimax/full/eat_2.png",
+       "sprites/minimax/full/eat_3.png",
+       "sprites/minimax/full/eat_4.png",
+       "sprites/minimax/full/eat_5.png",
+       "sprites/minimax/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "gift": {
+      "width": 202,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 101,
+      "frames": [
+       "sprites/minimax/full/gift_1.png",
+       "sprites/minimax/full/gift_2.png",
+       "sprites/minimax/full/gift_3.png",
+       "sprites/minimax/full/gift_4.png",
+       "sprites/minimax/full/gift_5.png",
+       "sprites/minimax/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "petted": {
+      "width": 210,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 105,
+      "frames": [
+       "sprites/minimax/full/petted_1.png",
+       "sprites/minimax/full/petted_2.png",
+       "sprites/minimax/full/petted_3.png",
+       "sprites/minimax/full/petted_4.png",
+       "sprites/minimax/full/petted_5.png",
+       "sprites/minimax/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "read": {
+      "width": 190,
+      "height": 347,
+      "stand_ref_px": 400,
+      "feet_x": 95,
+      "seat_h": 121.0,
+      "frames": [
+       "sprites/minimax/full/read_1.png",
+       "sprites/minimax/full/read_2.png",
+       "sprites/minimax/full/read_3.png",
+       "sprites/minimax/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 347
+     },
+     "type_front": {
+      "width": 184,
+      "height": 371,
+      "stand_ref_px": 400,
+      "feet_x": 92,
+      "seat_h": 133.0,
+      "frames": [
+       "sprites/minimax/full/type_front_1.png",
+       "sprites/minimax/full/type_front_2.png",
+       "sprites/minimax/full/type_front_3.png",
+       "sprites/minimax/full/type_front_4.png"
+      ],
+      "fps": 8,
+      "floor_y": 371
+     },
+     "whiteboard": {
+      "width": 200,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 100,
+      "frames": [
+       "sprites/minimax/full/whiteboard_1.png",
+       "sprites/minimax/full/whiteboard_2.png",
+       "sprites/minimax/full/whiteboard_3.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "water": {
+      "width": 250,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 125,
+      "frames": [
+       "sprites/minimax/full/water_1.png",
+       "sprites/minimax/full/water_2.png",
+       "sprites/minimax/full/water_3.png",
+       "sprites/minimax/full/water_4.png",
+       "sprites/minimax/full/water_5.png",
+       "sprites/minimax/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "gemini": {
+   "full": {
+    "sprites": {
+     "sit_relax": {
+      "width": 224,
+      "height": 366,
+      "stand_ref_px": 400,
+      "feet_x": 112,
+      "seat_h": 160,
+      "file": "sprites/gemini/full/sit_relax_1.png"
+     }
+    },
+    "loops": {
+     "dance": {
+      "width": 214,
+      "height": 404,
+      "stand_ref_px": 400,
+      "feet_x": 107,
+      "frames": [
+       "sprites/gemini/full/dance_1.png",
+       "sprites/gemini/full/dance_2.png",
+       "sprites/gemini/full/dance_3.png",
+       "sprites/gemini/full/dance_4.png",
+       "sprites/gemini/full/dance_5.png",
+       "sprites/gemini/full/dance_6.png",
+       "sprites/gemini/full/dance_7.png",
+       "sprites/gemini/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 404
+     },
+     "eat": {
+      "width": 240,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 120,
+      "frames": [
+       "sprites/gemini/full/eat_1.png",
+       "sprites/gemini/full/eat_2.png",
+       "sprites/gemini/full/eat_3.png",
+       "sprites/gemini/full/eat_4.png",
+       "sprites/gemini/full/eat_5.png",
+       "sprites/gemini/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "gift": {
+      "width": 200,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 100,
+      "frames": [
+       "sprites/gemini/full/gift_1.png",
+       "sprites/gemini/full/gift_2.png",
+       "sprites/gemini/full/gift_3.png",
+       "sprites/gemini/full/gift_4.png",
+       "sprites/gemini/full/gift_5.png",
+       "sprites/gemini/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "petted": {
+      "width": 206,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 103,
+      "frames": [
+       "sprites/gemini/full/petted_1.png",
+       "sprites/gemini/full/petted_2.png",
+       "sprites/gemini/full/petted_3.png",
+       "sprites/gemini/full/petted_4.png",
+       "sprites/gemini/full/petted_5.png",
+       "sprites/gemini/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "read": {
+      "width": 166,
+      "height": 374,
+      "stand_ref_px": 400,
+      "feet_x": 83,
+      "seat_h": 153.0,
+      "frames": [
+       "sprites/gemini/full/read_1.png",
+       "sprites/gemini/full/read_2.png",
+       "sprites/gemini/full/read_3.png",
+       "sprites/gemini/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 374
+     },
+     "type_front": {
+      "width": 164,
+      "height": 367,
+      "stand_ref_px": 400,
+      "feet_x": 82,
+      "seat_h": 156.5,
+      "frames": [
+       "sprites/gemini/full/type_front_1.png",
+       "sprites/gemini/full/type_front_2.png",
+       "sprites/gemini/full/type_front_3.png",
+       "sprites/gemini/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 367
+     },
+     "water": {
+      "width": 180,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 90,
+      "frames": [
+       "sprites/gemini/full/water_1.png",
+       "sprites/gemini/full/water_2.png",
+       "sprites/gemini/full/water_3.png",
+       "sprites/gemini/full/water_4.png",
+       "sprites/gemini/full/water_5.png",
+       "sprites/gemini/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "eat": {
+      "width": 218,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 109,
+      "frames": [
+       "sprites/deepseek/full/eat_1.png",
+       "sprites/deepseek/full/eat_2.png",
+       "sprites/deepseek/full/eat_3.png",
+       "sprites/deepseek/full/eat_4.png",
+       "sprites/deepseek/full/eat_5.png",
+       "sprites/deepseek/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "gift": {
+      "width": 222,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 111,
+      "frames": [
+       "sprites/deepseek/full/gift_1.png",
+       "sprites/deepseek/full/gift_2.png",
+       "sprites/deepseek/full/gift_3.png",
+       "sprites/deepseek/full/gift_4.png",
+       "sprites/deepseek/full/gift_5.png",
+       "sprites/deepseek/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "dance": {
+      "width": 198,
+      "height": 403,
+      "stand_ref_px": 400,
+      "feet_x": 99,
+      "frames": [
+       "sprites/deepseek/full/dance_1.png",
+       "sprites/deepseek/full/dance_2.png",
+       "sprites/deepseek/full/dance_3.png",
+       "sprites/deepseek/full/dance_4.png",
+       "sprites/deepseek/full/dance_5.png",
+       "sprites/deepseek/full/dance_6.png",
+       "sprites/deepseek/full/dance_7.png",
+       "sprites/deepseek/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 403
+     }
+    }
+   }
+  },
+  "grok": {
+   "full": {
+    "sprites": {},
+    "loops": {
+     "eat": {
+      "width": 216,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 108,
+      "frames": [
+       "sprites/grok/full/eat_1.png",
+       "sprites/grok/full/eat_2.png",
+       "sprites/grok/full/eat_3.png",
+       "sprites/grok/full/eat_4.png",
+       "sprites/grok/full/eat_5.png",
+       "sprites/grok/full/eat_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "gift": {
+      "width": 222,
+      "height": 401,
+      "stand_ref_px": 400,
+      "feet_x": 111,
+      "frames": [
+       "sprites/grok/full/gift_1.png",
+       "sprites/grok/full/gift_2.png",
+       "sprites/grok/full/gift_3.png",
+       "sprites/grok/full/gift_4.png",
+       "sprites/grok/full/gift_5.png",
+       "sprites/grok/full/gift_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 401
+     },
+     "petted": {
+      "width": 228,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 114,
+      "frames": [
+       "sprites/grok/full/petted_1.png",
+       "sprites/grok/full/petted_2.png",
+       "sprites/grok/full/petted_3.png",
+       "sprites/grok/full/petted_4.png",
+       "sprites/grok/full/petted_5.png",
+       "sprites/grok/full/petted_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "read": {
+      "width": 182,
+      "height": 383,
+      "stand_ref_px": 400,
+      "feet_x": 91,
+      "seat_h": 160.5,
+      "frames": [
+       "sprites/grok/full/read_1.png",
+       "sprites/grok/full/read_2.png",
+       "sprites/grok/full/read_3.png",
+       "sprites/grok/full/read_4.png"
+      ],
+      "fps": 4,
+      "floor_y": 383
+     },
+     "type_front": {
+      "width": 178,
+      "height": 395,
+      "stand_ref_px": 400,
+      "feet_x": 89,
+      "seat_h": 182.0,
+      "frames": [
+       "sprites/grok/full/type_front_1.png",
+       "sprites/grok/full/type_front_2.png",
+       "sprites/grok/full/type_front_3.png",
+       "sprites/grok/full/type_front_4.png"
+      ],
+      "fps": 10,
+      "floor_y": 395
+     },
+     "water": {
+      "width": 282,
+      "height": 400,
+      "stand_ref_px": 400,
+      "feet_x": 141,
+      "frames": [
+       "sprites/grok/full/water_1.png",
+       "sprites/grok/full/water_2.png",
+       "sprites/grok/full/water_3.png",
+       "sprites/grok/full/water_4.png",
+       "sprites/grok/full/water_5.png",
+       "sprites/grok/full/water_6.png"
+      ],
+      "fps": 6,
+      "floor_y": 400
+     },
+     "dance": {
+      "width": 246,
+      "height": 402,
+      "stand_ref_px": 400,
+      "feet_x": 123,
+      "frames": [
+       "sprites/grok/full/dance_1.png",
+       "sprites/grok/full/dance_2.png",
+       "sprites/grok/full/dance_3.png",
+       "sprites/grok/full/dance_4.png",
+       "sprites/grok/full/dance_5.png",
+       "sprites/grok/full/dance_6.png",
+       "sprites/grok/full/dance_7.png",
+       "sprites/grok/full/dance_8.png"
+      ],
+      "fps": 8,
+      "floor_y": 402
+     }
+    }
+   }
+  }
+ }
+}

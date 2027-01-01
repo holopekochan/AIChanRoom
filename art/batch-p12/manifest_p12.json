@@ -1,0 +1,1654 @@
+{
+ "characters": {
+  "doubao": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/doubao/full/dance_hop_1.png",
+       "sprites/doubao/full/dance_hop_2.png",
+       "sprites/doubao/full/dance_hop_3.png",
+       "sprites/doubao/full/dance_hop_4.png",
+       "sprites/doubao/full/dance_hop_5.png",
+       "sprites/doubao/full/dance_hop_6.png",
+       "sprites/doubao/full/dance_hop_7.png",
+       "sprites/doubao/full/dance_hop_8.png"
+      ],
+      "width": 218,
+      "height": 422,
+      "feet_x": 109,
+      "floor_y": 422,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/doubao/full/dance_spin_1.png",
+       "sprites/doubao/full/dance_spin_2.png",
+       "sprites/doubao/full/dance_spin_3.png",
+       "sprites/doubao/full/dance_spin_4.png",
+       "sprites/doubao/full/dance_spin_5.png",
+       "sprites/doubao/full/dance_spin_6.png",
+       "sprites/doubao/full/dance_spin_7.png",
+       "sprites/doubao/full/dance_spin_8.png"
+      ],
+      "width": 260,
+      "height": 432,
+      "feet_x": 130,
+      "floor_y": 432,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/doubao/chibi/dance_1.png",
+       "sprites/doubao/chibi/dance_2.png",
+       "sprites/doubao/chibi/dance_3.png",
+       "sprites/doubao/chibi/dance_4.png",
+       "sprites/doubao/chibi/dance_5.png",
+       "sprites/doubao/chibi/dance_6.png",
+       "sprites/doubao/chibi/dance_7.png",
+       "sprites/doubao/chibi/dance_8.png"
+      ],
+      "width": 214,
+      "height": 304,
+      "feet_x": 107,
+      "floor_y": 304,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/doubao/chibi/dance_spin_1.png",
+       "sprites/doubao/chibi/dance_spin_2.png",
+       "sprites/doubao/chibi/dance_spin_3.png",
+       "sprites/doubao/chibi/dance_spin_4.png",
+       "sprites/doubao/chibi/dance_spin_5.png",
+       "sprites/doubao/chibi/dance_spin_6.png",
+       "sprites/doubao/chibi/dance_spin_7.png",
+       "sprites/doubao/chibi/dance_spin_8.png"
+      ],
+      "width": 244,
+      "height": 305,
+      "feet_x": 122,
+      "floor_y": 305,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/doubao/chibi/dance_hop_1.png",
+       "sprites/doubao/chibi/dance_hop_2.png",
+       "sprites/doubao/chibi/dance_hop_3.png",
+       "sprites/doubao/chibi/dance_hop_4.png",
+       "sprites/doubao/chibi/dance_hop_5.png",
+       "sprites/doubao/chibi/dance_hop_6.png",
+       "sprites/doubao/chibi/dance_hop_7.png",
+       "sprites/doubao/chibi/dance_hop_8.png"
+      ],
+      "width": 224,
+      "height": 326,
+      "feet_x": 112,
+      "floor_y": 326,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "claude": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/claude/full/dance_hop_1.png",
+       "sprites/claude/full/dance_hop_2.png",
+       "sprites/claude/full/dance_hop_3.png",
+       "sprites/claude/full/dance_hop_4.png",
+       "sprites/claude/full/dance_hop_5.png",
+       "sprites/claude/full/dance_hop_6.png",
+       "sprites/claude/full/dance_hop_7.png",
+       "sprites/claude/full/dance_hop_8.png"
+      ],
+      "width": 220,
+      "height": 416,
+      "feet_x": 110,
+      "floor_y": 416,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/claude/full/dance_spin_1.png",
+       "sprites/claude/full/dance_spin_2.png",
+       "sprites/claude/full/dance_spin_3.png",
+       "sprites/claude/full/dance_spin_4.png",
+       "sprites/claude/full/dance_spin_5.png",
+       "sprites/claude/full/dance_spin_6.png",
+       "sprites/claude/full/dance_spin_7.png",
+       "sprites/claude/full/dance_spin_8.png"
+      ],
+      "width": 336,
+      "height": 430,
+      "feet_x": 168,
+      "floor_y": 430,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/claude/chibi/dance_1.png",
+       "sprites/claude/chibi/dance_2.png",
+       "sprites/claude/chibi/dance_3.png",
+       "sprites/claude/chibi/dance_4.png",
+       "sprites/claude/chibi/dance_5.png",
+       "sprites/claude/chibi/dance_6.png",
+       "sprites/claude/chibi/dance_7.png",
+       "sprites/claude/chibi/dance_8.png"
+      ],
+      "width": 198,
+      "height": 306,
+      "feet_x": 99,
+      "floor_y": 306,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/claude/chibi/dance_hop_1.png",
+       "sprites/claude/chibi/dance_hop_2.png",
+       "sprites/claude/chibi/dance_hop_3.png",
+       "sprites/claude/chibi/dance_hop_4.png",
+       "sprites/claude/chibi/dance_hop_5.png",
+       "sprites/claude/chibi/dance_hop_6.png",
+       "sprites/claude/chibi/dance_hop_7.png",
+       "sprites/claude/chibi/dance_hop_8.png"
+      ],
+      "width": 200,
+      "height": 326,
+      "feet_x": 100,
+      "floor_y": 326,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/claude/chibi/dance_spin_1.png",
+       "sprites/claude/chibi/dance_spin_2.png",
+       "sprites/claude/chibi/dance_spin_3.png",
+       "sprites/claude/chibi/dance_spin_4.png",
+       "sprites/claude/chibi/dance_spin_5.png",
+       "sprites/claude/chibi/dance_spin_6.png",
+       "sprites/claude/chibi/dance_spin_7.png",
+       "sprites/claude/chibi/dance_spin_8.png"
+      ],
+      "width": 264,
+      "height": 302,
+      "feet_x": 132,
+      "floor_y": 302,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "ernie": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/ernie/full/dance_hop_1.png",
+       "sprites/ernie/full/dance_hop_2.png",
+       "sprites/ernie/full/dance_hop_3.png",
+       "sprites/ernie/full/dance_hop_4.png",
+       "sprites/ernie/full/dance_hop_5.png",
+       "sprites/ernie/full/dance_hop_6.png",
+       "sprites/ernie/full/dance_hop_7.png",
+       "sprites/ernie/full/dance_hop_8.png"
+      ],
+      "width": 162,
+      "height": 290,
+      "feet_x": 81,
+      "floor_y": 290,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 286,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/ernie/full/dance_spin_1.png",
+       "sprites/ernie/full/dance_spin_2.png",
+       "sprites/ernie/full/dance_spin_3.png",
+       "sprites/ernie/full/dance_spin_4.png",
+       "sprites/ernie/full/dance_spin_5.png",
+       "sprites/ernie/full/dance_spin_6.png",
+       "sprites/ernie/full/dance_spin_7.png",
+       "sprites/ernie/full/dance_spin_8.png"
+      ],
+      "width": 196,
+      "height": 298,
+      "feet_x": 98,
+      "floor_y": 298,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 286,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/ernie/chibi/dance_1.png",
+       "sprites/ernie/chibi/dance_2.png",
+       "sprites/ernie/chibi/dance_3.png",
+       "sprites/ernie/chibi/dance_4.png",
+       "sprites/ernie/chibi/dance_5.png",
+       "sprites/ernie/chibi/dance_6.png",
+       "sprites/ernie/chibi/dance_7.png",
+       "sprites/ernie/chibi/dance_8.png"
+      ],
+      "width": 138,
+      "height": 216,
+      "feet_x": 69,
+      "floor_y": 216,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 215,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/ernie/chibi/dance_hop_1.png",
+       "sprites/ernie/chibi/dance_hop_2.png",
+       "sprites/ernie/chibi/dance_hop_3.png",
+       "sprites/ernie/chibi/dance_hop_4.png",
+       "sprites/ernie/chibi/dance_hop_5.png",
+       "sprites/ernie/chibi/dance_hop_6.png",
+       "sprites/ernie/chibi/dance_hop_7.png",
+       "sprites/ernie/chibi/dance_hop_8.png"
+      ],
+      "width": 150,
+      "height": 220,
+      "feet_x": 75,
+      "floor_y": 220,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 215,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/ernie/chibi/dance_spin_1.png",
+       "sprites/ernie/chibi/dance_spin_2.png",
+       "sprites/ernie/chibi/dance_spin_3.png",
+       "sprites/ernie/chibi/dance_spin_4.png",
+       "sprites/ernie/chibi/dance_spin_5.png",
+       "sprites/ernie/chibi/dance_spin_6.png",
+       "sprites/ernie/chibi/dance_spin_7.png",
+       "sprites/ernie/chibi/dance_spin_8.png"
+      ],
+      "width": 136,
+      "height": 216,
+      "feet_x": 68,
+      "floor_y": 216,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 215,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "gemini": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/gemini/full/dance_hop_1.png",
+       "sprites/gemini/full/dance_hop_2.png",
+       "sprites/gemini/full/dance_hop_3.png",
+       "sprites/gemini/full/dance_hop_4.png",
+       "sprites/gemini/full/dance_hop_5.png",
+       "sprites/gemini/full/dance_hop_6.png",
+       "sprites/gemini/full/dance_hop_7.png",
+       "sprites/gemini/full/dance_hop_8.png"
+      ],
+      "width": 228,
+      "height": 418,
+      "feet_x": 114,
+      "floor_y": 418,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/gemini/full/dance_spin_1.png",
+       "sprites/gemini/full/dance_spin_2.png",
+       "sprites/gemini/full/dance_spin_3.png",
+       "sprites/gemini/full/dance_spin_4.png",
+       "sprites/gemini/full/dance_spin_5.png",
+       "sprites/gemini/full/dance_spin_6.png",
+       "sprites/gemini/full/dance_spin_7.png",
+       "sprites/gemini/full/dance_spin_8.png"
+      ],
+      "width": 324,
+      "height": 408,
+      "feet_x": 162,
+      "floor_y": 408,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/gemini/chibi/dance_1.png",
+       "sprites/gemini/chibi/dance_2.png",
+       "sprites/gemini/chibi/dance_3.png",
+       "sprites/gemini/chibi/dance_4.png",
+       "sprites/gemini/chibi/dance_5.png",
+       "sprites/gemini/chibi/dance_6.png",
+       "sprites/gemini/chibi/dance_7.png",
+       "sprites/gemini/chibi/dance_8.png"
+      ],
+      "width": 202,
+      "height": 303,
+      "feet_x": 101,
+      "floor_y": 303,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/gemini/chibi/dance_hop_1.png",
+       "sprites/gemini/chibi/dance_hop_2.png",
+       "sprites/gemini/chibi/dance_hop_3.png",
+       "sprites/gemini/chibi/dance_hop_4.png",
+       "sprites/gemini/chibi/dance_hop_5.png",
+       "sprites/gemini/chibi/dance_hop_6.png",
+       "sprites/gemini/chibi/dance_hop_7.png",
+       "sprites/gemini/chibi/dance_hop_8.png"
+      ],
+      "width": 218,
+      "height": 312,
+      "feet_x": 109,
+      "floor_y": 312,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/gemini/chibi/dance_spin_1.png",
+       "sprites/gemini/chibi/dance_spin_2.png",
+       "sprites/gemini/chibi/dance_spin_3.png",
+       "sprites/gemini/chibi/dance_spin_4.png",
+       "sprites/gemini/chibi/dance_spin_5.png",
+       "sprites/gemini/chibi/dance_spin_6.png",
+       "sprites/gemini/chibi/dance_spin_7.png",
+       "sprites/gemini/chibi/dance_spin_8.png"
+      ],
+      "width": 240,
+      "height": 303,
+      "feet_x": 120,
+      "floor_y": 303,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "grok": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/grok/full/dance_hop_1.png",
+       "sprites/grok/full/dance_hop_2.png",
+       "sprites/grok/full/dance_hop_3.png",
+       "sprites/grok/full/dance_hop_4.png",
+       "sprites/grok/full/dance_hop_5.png",
+       "sprites/grok/full/dance_hop_6.png",
+       "sprites/grok/full/dance_hop_7.png",
+       "sprites/grok/full/dance_hop_8.png"
+      ],
+      "width": 236,
+      "height": 423,
+      "feet_x": 118,
+      "floor_y": 423,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/grok/full/dance_spin_1.png",
+       "sprites/grok/full/dance_spin_2.png",
+       "sprites/grok/full/dance_spin_3.png",
+       "sprites/grok/full/dance_spin_4.png",
+       "sprites/grok/full/dance_spin_5.png",
+       "sprites/grok/full/dance_spin_6.png",
+       "sprites/grok/full/dance_spin_7.png",
+       "sprites/grok/full/dance_spin_8.png"
+      ],
+      "width": 344,
+      "height": 422,
+      "feet_x": 172,
+      "floor_y": 422,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/grok/chibi/dance_1.png",
+       "sprites/grok/chibi/dance_2.png",
+       "sprites/grok/chibi/dance_3.png",
+       "sprites/grok/chibi/dance_4.png",
+       "sprites/grok/chibi/dance_5.png",
+       "sprites/grok/chibi/dance_6.png",
+       "sprites/grok/chibi/dance_7.png",
+       "sprites/grok/chibi/dance_8.png"
+      ],
+      "width": 212,
+      "height": 297,
+      "feet_x": 106,
+      "floor_y": 297,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/grok/chibi/dance_hop_1.png",
+       "sprites/grok/chibi/dance_hop_2.png",
+       "sprites/grok/chibi/dance_hop_3.png",
+       "sprites/grok/chibi/dance_hop_4.png",
+       "sprites/grok/chibi/dance_hop_5.png",
+       "sprites/grok/chibi/dance_hop_6.png",
+       "sprites/grok/chibi/dance_hop_7.png",
+       "sprites/grok/chibi/dance_hop_8.png"
+      ],
+      "width": 210,
+      "height": 312,
+      "feet_x": 105,
+      "floor_y": 312,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/grok/chibi/dance_spin_1.png",
+       "sprites/grok/chibi/dance_spin_2.png",
+       "sprites/grok/chibi/dance_spin_3.png",
+       "sprites/grok/chibi/dance_spin_4.png",
+       "sprites/grok/chibi/dance_spin_5.png",
+       "sprites/grok/chibi/dance_spin_6.png",
+       "sprites/grok/chibi/dance_spin_7.png",
+       "sprites/grok/chibi/dance_spin_8.png"
+      ],
+      "width": 248,
+      "height": 303,
+      "feet_x": 124,
+      "floor_y": 303,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "minimax": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/minimax/full/dance_hop_1.png",
+       "sprites/minimax/full/dance_hop_2.png",
+       "sprites/minimax/full/dance_hop_3.png",
+       "sprites/minimax/full/dance_hop_4.png",
+       "sprites/minimax/full/dance_hop_5.png",
+       "sprites/minimax/full/dance_hop_6.png",
+       "sprites/minimax/full/dance_hop_7.png",
+       "sprites/minimax/full/dance_hop_8.png"
+      ],
+      "width": 214,
+      "height": 421,
+      "feet_x": 107,
+      "floor_y": 421,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/minimax/full/dance_spin_1.png",
+       "sprites/minimax/full/dance_spin_2.png",
+       "sprites/minimax/full/dance_spin_3.png",
+       "sprites/minimax/full/dance_spin_4.png",
+       "sprites/minimax/full/dance_spin_5.png",
+       "sprites/minimax/full/dance_spin_6.png",
+       "sprites/minimax/full/dance_spin_7.png",
+       "sprites/minimax/full/dance_spin_8.png"
+      ],
+      "width": 322,
+      "height": 412,
+      "feet_x": 161,
+      "floor_y": 412,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/minimax/chibi/dance_1.png",
+       "sprites/minimax/chibi/dance_2.png",
+       "sprites/minimax/chibi/dance_3.png",
+       "sprites/minimax/chibi/dance_4.png",
+       "sprites/minimax/chibi/dance_5.png",
+       "sprites/minimax/chibi/dance_6.png",
+       "sprites/minimax/chibi/dance_7.png",
+       "sprites/minimax/chibi/dance_8.png"
+      ],
+      "width": 176,
+      "height": 301,
+      "feet_x": 88,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/minimax/chibi/dance_hop_1.png",
+       "sprites/minimax/chibi/dance_hop_2.png",
+       "sprites/minimax/chibi/dance_hop_3.png",
+       "sprites/minimax/chibi/dance_hop_4.png",
+       "sprites/minimax/chibi/dance_hop_5.png",
+       "sprites/minimax/chibi/dance_hop_6.png",
+       "sprites/minimax/chibi/dance_hop_7.png",
+       "sprites/minimax/chibi/dance_hop_8.png"
+      ],
+      "width": 208,
+      "height": 321,
+      "feet_x": 104,
+      "floor_y": 321,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/minimax/chibi/dance_spin_1.png",
+       "sprites/minimax/chibi/dance_spin_2.png",
+       "sprites/minimax/chibi/dance_spin_3.png",
+       "sprites/minimax/chibi/dance_spin_4.png",
+       "sprites/minimax/chibi/dance_spin_5.png",
+       "sprites/minimax/chibi/dance_spin_6.png",
+       "sprites/minimax/chibi/dance_spin_7.png",
+       "sprites/minimax/chibi/dance_spin_8.png"
+      ],
+      "width": 230,
+      "height": 301,
+      "feet_x": 115,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "deepseek": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/deepseek/full/dance_hop_1.png",
+       "sprites/deepseek/full/dance_hop_2.png",
+       "sprites/deepseek/full/dance_hop_3.png",
+       "sprites/deepseek/full/dance_hop_4.png",
+       "sprites/deepseek/full/dance_hop_5.png",
+       "sprites/deepseek/full/dance_hop_6.png",
+       "sprites/deepseek/full/dance_hop_7.png",
+       "sprites/deepseek/full/dance_hop_8.png"
+      ],
+      "width": 216,
+      "height": 420,
+      "feet_x": 108,
+      "floor_y": 420,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/deepseek/full/dance_spin_1.png",
+       "sprites/deepseek/full/dance_spin_2.png",
+       "sprites/deepseek/full/dance_spin_3.png",
+       "sprites/deepseek/full/dance_spin_4.png",
+       "sprites/deepseek/full/dance_spin_5.png",
+       "sprites/deepseek/full/dance_spin_6.png",
+       "sprites/deepseek/full/dance_spin_7.png",
+       "sprites/deepseek/full/dance_spin_8.png"
+      ],
+      "width": 316,
+      "height": 410,
+      "feet_x": 158,
+      "floor_y": 410,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/deepseek/chibi/dance_1.png",
+       "sprites/deepseek/chibi/dance_2.png",
+       "sprites/deepseek/chibi/dance_3.png",
+       "sprites/deepseek/chibi/dance_4.png",
+       "sprites/deepseek/chibi/dance_5.png",
+       "sprites/deepseek/chibi/dance_6.png",
+       "sprites/deepseek/chibi/dance_7.png",
+       "sprites/deepseek/chibi/dance_8.png"
+      ],
+      "width": 208,
+      "height": 301,
+      "feet_x": 104,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/deepseek/chibi/dance_hop_1.png",
+       "sprites/deepseek/chibi/dance_hop_2.png",
+       "sprites/deepseek/chibi/dance_hop_3.png",
+       "sprites/deepseek/chibi/dance_hop_4.png",
+       "sprites/deepseek/chibi/dance_hop_5.png",
+       "sprites/deepseek/chibi/dance_hop_6.png",
+       "sprites/deepseek/chibi/dance_hop_7.png",
+       "sprites/deepseek/chibi/dance_hop_8.png"
+      ],
+      "width": 182,
+      "height": 316,
+      "feet_x": 91,
+      "floor_y": 316,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/deepseek/chibi/dance_spin_1.png",
+       "sprites/deepseek/chibi/dance_spin_2.png",
+       "sprites/deepseek/chibi/dance_spin_3.png",
+       "sprites/deepseek/chibi/dance_spin_4.png",
+       "sprites/deepseek/chibi/dance_spin_5.png",
+       "sprites/deepseek/chibi/dance_spin_6.png",
+       "sprites/deepseek/chibi/dance_spin_7.png",
+       "sprites/deepseek/chibi/dance_spin_8.png"
+      ],
+      "width": 214,
+      "height": 301,
+      "feet_x": 107,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "gpt": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/gpt/full/dance_hop_1.png",
+       "sprites/gpt/full/dance_hop_2.png",
+       "sprites/gpt/full/dance_hop_3.png",
+       "sprites/gpt/full/dance_hop_4.png",
+       "sprites/gpt/full/dance_hop_5.png",
+       "sprites/gpt/full/dance_hop_6.png",
+       "sprites/gpt/full/dance_hop_7.png",
+       "sprites/gpt/full/dance_hop_8.png"
+      ],
+      "width": 238,
+      "height": 423,
+      "feet_x": 119,
+      "floor_y": 423,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/gpt/full/dance_spin_1.png",
+       "sprites/gpt/full/dance_spin_2.png",
+       "sprites/gpt/full/dance_spin_3.png",
+       "sprites/gpt/full/dance_spin_4.png",
+       "sprites/gpt/full/dance_spin_5.png",
+       "sprites/gpt/full/dance_spin_6.png",
+       "sprites/gpt/full/dance_spin_7.png",
+       "sprites/gpt/full/dance_spin_8.png"
+      ],
+      "width": 306,
+      "height": 406,
+      "feet_x": 153,
+      "floor_y": 406,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/gpt/chibi/dance_1.png",
+       "sprites/gpt/chibi/dance_2.png",
+       "sprites/gpt/chibi/dance_3.png",
+       "sprites/gpt/chibi/dance_4.png",
+       "sprites/gpt/chibi/dance_5.png",
+       "sprites/gpt/chibi/dance_6.png",
+       "sprites/gpt/chibi/dance_7.png",
+       "sprites/gpt/chibi/dance_8.png"
+      ],
+      "width": 208,
+      "height": 300,
+      "feet_x": 104,
+      "floor_y": 300,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/gpt/chibi/dance_hop_1.png",
+       "sprites/gpt/chibi/dance_hop_2.png",
+       "sprites/gpt/chibi/dance_hop_3.png",
+       "sprites/gpt/chibi/dance_hop_4.png",
+       "sprites/gpt/chibi/dance_hop_5.png",
+       "sprites/gpt/chibi/dance_hop_6.png",
+       "sprites/gpt/chibi/dance_hop_7.png",
+       "sprites/gpt/chibi/dance_hop_8.png"
+      ],
+      "width": 216,
+      "height": 321,
+      "feet_x": 108,
+      "floor_y": 321,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/gpt/chibi/dance_spin_1.png",
+       "sprites/gpt/chibi/dance_spin_2.png",
+       "sprites/gpt/chibi/dance_spin_3.png",
+       "sprites/gpt/chibi/dance_spin_4.png",
+       "sprites/gpt/chibi/dance_spin_5.png",
+       "sprites/gpt/chibi/dance_spin_6.png",
+       "sprites/gpt/chibi/dance_spin_7.png",
+       "sprites/gpt/chibi/dance_spin_8.png"
+      ],
+      "width": 248,
+      "height": 303,
+      "feet_x": 124,
+      "floor_y": 303,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "kimi": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/kimi/full/dance_hop_1.png",
+       "sprites/kimi/full/dance_hop_2.png",
+       "sprites/kimi/full/dance_hop_3.png",
+       "sprites/kimi/full/dance_hop_4.png",
+       "sprites/kimi/full/dance_hop_5.png",
+       "sprites/kimi/full/dance_hop_6.png",
+       "sprites/kimi/full/dance_hop_7.png",
+       "sprites/kimi/full/dance_hop_8.png"
+      ],
+      "width": 210,
+      "height": 415,
+      "feet_x": 105,
+      "floor_y": 415,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/kimi/full/dance_spin_1.png",
+       "sprites/kimi/full/dance_spin_2.png",
+       "sprites/kimi/full/dance_spin_3.png",
+       "sprites/kimi/full/dance_spin_4.png",
+       "sprites/kimi/full/dance_spin_5.png",
+       "sprites/kimi/full/dance_spin_6.png",
+       "sprites/kimi/full/dance_spin_7.png",
+       "sprites/kimi/full/dance_spin_8.png"
+      ],
+      "width": 290,
+      "height": 412,
+      "feet_x": 145,
+      "floor_y": 412,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/kimi/chibi/dance_1.png",
+       "sprites/kimi/chibi/dance_2.png",
+       "sprites/kimi/chibi/dance_3.png",
+       "sprites/kimi/chibi/dance_4.png",
+       "sprites/kimi/chibi/dance_5.png",
+       "sprites/kimi/chibi/dance_6.png",
+       "sprites/kimi/chibi/dance_7.png",
+       "sprites/kimi/chibi/dance_8.png"
+      ],
+      "width": 214,
+      "height": 301,
+      "feet_x": 107,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/kimi/chibi/dance_hop_1.png",
+       "sprites/kimi/chibi/dance_hop_2.png",
+       "sprites/kimi/chibi/dance_hop_3.png",
+       "sprites/kimi/chibi/dance_hop_4.png",
+       "sprites/kimi/chibi/dance_hop_5.png",
+       "sprites/kimi/chibi/dance_hop_6.png",
+       "sprites/kimi/chibi/dance_hop_7.png",
+       "sprites/kimi/chibi/dance_hop_8.png"
+      ],
+      "width": 240,
+      "height": 311,
+      "feet_x": 120,
+      "floor_y": 311,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/kimi/chibi/dance_spin_1.png",
+       "sprites/kimi/chibi/dance_spin_2.png",
+       "sprites/kimi/chibi/dance_spin_3.png",
+       "sprites/kimi/chibi/dance_spin_4.png",
+       "sprites/kimi/chibi/dance_spin_5.png",
+       "sprites/kimi/chibi/dance_spin_6.png",
+       "sprites/kimi/chibi/dance_spin_7.png",
+       "sprites/kimi/chibi/dance_spin_8.png"
+      ],
+      "width": 248,
+      "height": 300,
+      "feet_x": 124,
+      "floor_y": 300,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "qwen": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/qwen/full/dance_hop_1.png",
+       "sprites/qwen/full/dance_hop_2.png",
+       "sprites/qwen/full/dance_hop_3.png",
+       "sprites/qwen/full/dance_hop_4.png",
+       "sprites/qwen/full/dance_hop_5.png",
+       "sprites/qwen/full/dance_hop_6.png",
+       "sprites/qwen/full/dance_hop_7.png",
+       "sprites/qwen/full/dance_hop_8.png"
+      ],
+      "width": 230,
+      "height": 420,
+      "feet_x": 115,
+      "floor_y": 420,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/qwen/full/dance_spin_1.png",
+       "sprites/qwen/full/dance_spin_2.png",
+       "sprites/qwen/full/dance_spin_3.png",
+       "sprites/qwen/full/dance_spin_4.png",
+       "sprites/qwen/full/dance_spin_5.png",
+       "sprites/qwen/full/dance_spin_6.png",
+       "sprites/qwen/full/dance_spin_7.png",
+       "sprites/qwen/full/dance_spin_8.png"
+      ],
+      "width": 324,
+      "height": 411,
+      "feet_x": 162,
+      "floor_y": 411,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/qwen/chibi/dance_1.png",
+       "sprites/qwen/chibi/dance_2.png",
+       "sprites/qwen/chibi/dance_3.png",
+       "sprites/qwen/chibi/dance_4.png",
+       "sprites/qwen/chibi/dance_5.png",
+       "sprites/qwen/chibi/dance_6.png",
+       "sprites/qwen/chibi/dance_7.png",
+       "sprites/qwen/chibi/dance_8.png"
+      ],
+      "width": 228,
+      "height": 301,
+      "feet_x": 114,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/qwen/chibi/dance_hop_1.png",
+       "sprites/qwen/chibi/dance_hop_2.png",
+       "sprites/qwen/chibi/dance_hop_3.png",
+       "sprites/qwen/chibi/dance_hop_4.png",
+       "sprites/qwen/chibi/dance_hop_5.png",
+       "sprites/qwen/chibi/dance_hop_6.png",
+       "sprites/qwen/chibi/dance_hop_7.png",
+       "sprites/qwen/chibi/dance_hop_8.png"
+      ],
+      "width": 234,
+      "height": 321,
+      "feet_x": 117,
+      "floor_y": 321,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/qwen/chibi/dance_spin_1.png",
+       "sprites/qwen/chibi/dance_spin_2.png",
+       "sprites/qwen/chibi/dance_spin_3.png",
+       "sprites/qwen/chibi/dance_spin_4.png",
+       "sprites/qwen/chibi/dance_spin_5.png",
+       "sprites/qwen/chibi/dance_spin_6.png",
+       "sprites/qwen/chibi/dance_spin_7.png",
+       "sprites/qwen/chibi/dance_spin_8.png"
+      ],
+      "width": 234,
+      "height": 301,
+      "feet_x": 117,
+      "floor_y": 301,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  },
+  "glm": {
+   "full": {
+    "loops": {
+     "dance_hop": {
+      "frames": [
+       "sprites/glm/full/dance_hop_1.png",
+       "sprites/glm/full/dance_hop_2.png",
+       "sprites/glm/full/dance_hop_3.png",
+       "sprites/glm/full/dance_hop_4.png",
+       "sprites/glm/full/dance_hop_5.png",
+       "sprites/glm/full/dance_hop_6.png",
+       "sprites/glm/full/dance_hop_7.png",
+       "sprites/glm/full/dance_hop_8.png"
+      ],
+      "width": 236,
+      "height": 425,
+      "feet_x": 118,
+      "floor_y": 425,
+      "offsets": [
+       0,
+       14,
+       0,
+       0,
+       0,
+       14,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/glm/full/dance_spin_1.png",
+       "sprites/glm/full/dance_spin_2.png",
+       "sprites/glm/full/dance_spin_3.png",
+       "sprites/glm/full/dance_spin_4.png",
+       "sprites/glm/full/dance_spin_5.png",
+       "sprites/glm/full/dance_spin_6.png",
+       "sprites/glm/full/dance_spin_7.png",
+       "sprites/glm/full/dance_spin_8.png"
+      ],
+      "width": 330,
+      "height": 422,
+      "feet_x": 165,
+      "floor_y": 422,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 400,
+      "fps": 8
+     }
+    }
+   },
+   "chibi": {
+    "loops": {
+     "dance": {
+      "frames": [
+       "sprites/glm/chibi/dance_1.png",
+       "sprites/glm/chibi/dance_2.png",
+       "sprites/glm/chibi/dance_3.png",
+       "sprites/glm/chibi/dance_4.png",
+       "sprites/glm/chibi/dance_5.png",
+       "sprites/glm/chibi/dance_6.png",
+       "sprites/glm/chibi/dance_7.png",
+       "sprites/glm/chibi/dance_8.png"
+      ],
+      "width": 216,
+      "height": 304,
+      "feet_x": 108,
+      "floor_y": 304,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_spin": {
+      "frames": [
+       "sprites/glm/chibi/dance_spin_1.png",
+       "sprites/glm/chibi/dance_spin_2.png",
+       "sprites/glm/chibi/dance_spin_3.png",
+       "sprites/glm/chibi/dance_spin_4.png",
+       "sprites/glm/chibi/dance_spin_5.png",
+       "sprites/glm/chibi/dance_spin_6.png",
+       "sprites/glm/chibi/dance_spin_7.png",
+       "sprites/glm/chibi/dance_spin_8.png"
+      ],
+      "width": 232,
+      "height": 302,
+      "feet_x": 116,
+      "floor_y": 302,
+      "offsets": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     },
+     "dance_hop": {
+      "frames": [
+       "sprites/glm/chibi/dance_hop_1.png",
+       "sprites/glm/chibi/dance_hop_2.png",
+       "sprites/glm/chibi/dance_hop_3.png",
+       "sprites/glm/chibi/dance_hop_4.png",
+       "sprites/glm/chibi/dance_hop_5.png",
+       "sprites/glm/chibi/dance_hop_6.png",
+       "sprites/glm/chibi/dance_hop_7.png",
+       "sprites/glm/chibi/dance_hop_8.png"
+      ],
+      "width": 216,
+      "height": 329,
+      "feet_x": 108,
+      "floor_y": 329,
+      "offsets": [
+       0,
+       11,
+       0,
+       0,
+       0,
+       11,
+       0,
+       0
+      ],
+      "stand_ref_px": 300,
+      "fps": 8
+     }
+    }
+   }
+  }
+ }
+}
