@@ -170,19 +170,72 @@ button {
   justify-content: flex-end;
 }
 
+/* ---------------------------------------------------------------- top bar: roster chips on the left, buttons on the right */
+#hud > .topbar {
+  position: absolute;
+  top: var(--safe-t);
+  left: env(safe-area-inset-left, 0px);
+  right: env(safe-area-inset-right, 0px);
+  container: topbar / inline-size;
+  zoom: var(--ui-scale, 1);
+  pointer-events: none;
+}
+.topbar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+}
+.topright > * {
+  pointer-events: auto;
+}
+/* too narrow for both side by side: one strip that swipes sideways (the padding leaves room for shadows and badges) */
+@container topbar (inline-size < 1080px) {
+  .topbar-row {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    align-items: center;
+    padding-bottom: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+  }
+  .topbar-row::-webkit-scrollbar {
+    display: none;
+  }
+  /* a swipe may start in the gap between two chips */
+  .topbar-row.more-l,
+  .topbar-row.more-r {
+    pointer-events: auto;
+  }
+  .topbar-row.more-l {
+    --fade-l: 28px;
+  }
+  .topbar-row.more-r {
+    --fade-r: 28px;
+  }
+  .topbar .roster {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+  .topbar .chip {
+    flex: none;
+  }
+  .topbar .topright > * {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
 /* ---------------------------------------------------------------- roster chips */
 .roster {
-  position: absolute;
-  top: calc(10px + var(--safe-t));
-  left: 10px;
-  right: 216px;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
   pointer-events: none;
-}
-#hud:has(.demo-pill) .roster {
-  right: 310px;
 }
 .chip {
   pointer-events: auto;
@@ -269,9 +322,9 @@ button {
 }
 
 .topright {
-  position: absolute;
-  top: calc(10px + var(--safe-t));
-  right: 10px;
+  position: relative;
+  flex: none;
+  margin-left: auto;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -1471,10 +1524,36 @@ input[type="number"] {
     min-width: 0;
     flex: 1;
   }
+  /* upright phones have the height for two rows; each one swipes on its own */
+  .topbar-row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+  .topright,
+  .roster {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  .topright::-webkit-scrollbar,
+  .roster::-webkit-scrollbar {
+    display: none;
+  }
   .topright {
-    top: calc(8px + var(--safe-t));
-    right: 10px;
+    max-width: 100%;
     gap: 6px;
+    padding: 8px 10px 20px;
+    margin-bottom: -20px;
+  }
+  .roster {
+    position: relative;
+    z-index: 1;
+    padding: 8px 10px 12px;
   }
   .round-btn {
     width: 36px;
@@ -1492,22 +1571,7 @@ input[type="number"] {
     padding: 0 10px;
     font-size: 11px;
   }
-  .roster,
-  #hud:has(.demo-pill) .roster {
-    top: calc(52px + var(--safe-t));
-    left: 10px;
-    right: 10px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    pointer-events: auto;
-    padding-bottom: 2px;
-  }
-  .roster::-webkit-scrollbar {
-    display: none;
-  }
   .chip {
-    flex: 0 0 auto;
     padding: 3px;
   }
   .chip .nm {
@@ -1650,12 +1714,6 @@ input[type="number"] {
   width: max-content;
   max-width: calc(100vw - 30px);
 }
-.roster {
-  left: calc(10px + env(safe-area-inset-left, 0px));
-}
-.topright {
-  right: calc(10px + env(safe-area-inset-right, 0px));
-}
 .dock {
   right: calc(12px + env(safe-area-inset-right, 0px));
 }
@@ -1666,11 +1724,8 @@ input[type="number"] {
   padding: calc(12px + var(--safe-t)) calc(12px + env(safe-area-inset-right, 0px)) calc(12px + var(--safe-b)) calc(12px + env(safe-area-inset-left, 0px));
 }
 @media (min-width: 641px) {
-  body.chat-open .topright {
-    right: calc(min(440px, 44dvw) + 20px + env(safe-area-inset-right, 0px));
-  }
-  body.chat-open .roster {
-    right: calc(min(440px, 44dvw) + 230px + env(safe-area-inset-right, 0px));
+  body.chat-open #hud > .topbar {
+    right: calc((min(440px, 44dvw) + 10px + env(safe-area-inset-right, 0px)) / var(--ui-scale, 1));
   }
 }
 @media (min-width: 641px) and (max-width: 1100px) {
@@ -1915,14 +1970,6 @@ input[type="number"] {
 .radio-state {
   font-size: 15px;
 }
-#hud > .roster {
-  transform: scale(var(--ui-scale, 1));
-  transform-origin: top left;
-}
-#hud > .topright {
-  transform: scale(var(--ui-scale, 1));
-  transform-origin: top right;
-}
 #hud > .dock {
   transform: scale(var(--ui-scale, 1));
   transform-origin: bottom right;
@@ -2139,8 +2186,9 @@ input[type="number"] {
   font-weight: 800;
 }
 @media (max-width: 640px) {
-  #hud > .roster,
-  #hud > .topright,
+  #hud > .topbar {
+    zoom: 1;
+  }
   #hud > .dock {
     transform: none;
   }
